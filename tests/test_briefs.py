@@ -81,8 +81,9 @@ class BriefBuildTests(unittest.TestCase):
                        "tools", "languages"):
             self.assertIn(f'id="{anchor}"', resume)
             self.assertIn(f'href="#{anchor}"', resume)
-        self.assertIn('href="mailto:', resume)
-        self.assertIn('href="tel:', resume)
+        self.assertIn('>LinkedIn</a>', resume)
+        self.assertNotIn('href="mailto:', resume)
+        self.assertNotIn('href="tel:', resume)
 
     def test_publish_then_revert_prunes_article_tags_and_assets(self):
         vision = self.issue("vision", "## An example\n\n![Synthetic diagram](./assets/chart.svg)",

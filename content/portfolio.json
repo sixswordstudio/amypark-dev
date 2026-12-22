@@ -28,16 +28,6 @@
     "meta": "Oshawa, Ontario",
     "contacts": [
       {
-        "label": "905-435-7011",
-        "url": "tel:+19054357011",
-        "accessibility": "Call 905-435-7011"
-      },
-      {
-        "label": "apark25560@gmail.com",
-        "url": "mailto:apark25560@gmail.com",
-        "accessibility": "Email apark25560@gmail.com"
-      },
-      {
         "label": "LinkedIn",
         "url": "https://linkedin.com/in/amy-park-",
         "accessibility": "Amy Park on LinkedIn"
