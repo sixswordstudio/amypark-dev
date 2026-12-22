@@ -76,11 +76,13 @@ class BriefBuildTests(unittest.TestCase):
                 self.assertIn('class="content-col"', view)
         self.assertIn("Selected work will be added here.", self.html("projects/index.html"))
         resume = self.html("resume/index.html")
-        for anchor in ("professional-summary", "competencies", "professional-experience",
-                       "selected-development-and-systems-projects", "education", "awards-and-publications",
-                       "tools", "languages"):
-            self.assertIn(f'id="{anchor}"', resume)
-            self.assertIn(f'href="#{anchor}"', resume)
+        order = ("professional-experience", "education", "competencies", "professional-summary",
+                 "selected-development-and-systems-projects", "awards-and-publications", "languages")
+        for attribute, prefix in (("id", ""), ("href", "#")):
+            positions = [resume.index(f'{attribute}="{prefix}{anchor}"') for anchor in order]
+            self.assertEqual(positions, sorted(positions))
+        self.assertIn("Competencies &amp; skills", resume)
+        self.assertIn('id="tools"', resume)
         self.assertIn('>LinkedIn</a>', resume)
         self.assertNotIn('href="mailto:', resume)
         self.assertNotIn('href="tel:', resume)

@@ -264,7 +264,7 @@ class PortfolioPage:
         return self.content.get("sections", ())
 
     def contents(self):
-        links = "".join(f'<li><a href="#{tag_slug(section["title"])}">{escape(section["title"])}</a></li>'
+        links = "".join(f'<li><a href="#{profile_anchor(section)}">{escape(section["title"])}</a></li>'
                         for section in self.sections)
         return f'''<aside class="right-rail" aria-label="Résumé contents">
           <div class="rail-heading">On this page</div><ul class="toc-list">{links}</ul>
@@ -274,7 +274,7 @@ class PortfolioPage:
         sections = []
         for section in self.sections:
             heading = escape(section["title"])
-            anchor = tag_slug(section["title"])
+            anchor = profile_anchor(section)
             body = render_profile_text(section)
             entries = "".join(map(render_profile_entry, section.get("entries", ())))
             sections.append(f'<section><h2 id="{anchor}">{heading}</h2>{body}{entries}</section>')
@@ -288,6 +288,10 @@ class PortfolioPage:
         <div class="prose"><p class="issue-deck">{escape(self.intro)}</p>{"".join(sections)}</div>'''
 
 
+def profile_anchor(section):
+    return section.get("id") or tag_slug(section["title"])
+
+
 def render_profile_text(content):
     paragraphs = "".join(f'<p>{escape(paragraph)}</p>' for paragraph in content.get("paragraphs", ()))
     bullets = "".join(f'<li>{escape(bullet)}</li>' for bullet in content.get("bullets", ()))
@@ -298,7 +302,8 @@ def render_profile_text(content):
 def render_profile_entry(entry):
     metadata = " · ".join(escape(entry[field]) for field in ("organization", "period") if field in entry)
     detail = f'<p class="profile-entry-meta">{metadata}</p>' if metadata else ""
-    return f'<h3>{escape(entry["title"])}</h3>{detail}{render_profile_text(entry)}'
+    anchor = f' id="{escape(entry["id"])}"' if "id" in entry else ""
+    return f'<h3{anchor}>{escape(entry["title"])}</h3>{detail}{render_profile_text(entry)}'
 
 
 def navigation_link(href, label, css, *, active=False, current=False):

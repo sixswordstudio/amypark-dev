@@ -35,71 +35,6 @@
     ],
     "sections": [
       {
-        "title": "Professional summary",
-        "paragraphs": [
-          "Systems-minded developer and documentation professional with seven years of technical-writing and knowledge-management experience in B2B SaaS, IT, security, compliance, telecom construction software, and customer support. Combines formal computer-programming studies with production experience translating complex systems into clear content, building documentation operations, analyzing user behaviour, automating repetitive work, and collaborating with engineers, product managers, designers, security specialists, and auditors. Experienced in remote and cross-functional environments, with a record of improving findability, adoption, handoffs, and trust in business-critical knowledge."
-        ]
-      },
-      {
-        "title": "Competencies",
-        "entries": [
-          {
-            "title": "Systems analysis",
-            "paragraphs": [
-              "Requirements discovery, stakeholder interviews, process mapping, use cases, activity flows, functional and non-functional requirements, feasibility thinking, traceability, and documentation of decisions and dependencies."
-            ]
-          },
-          {
-            "title": "Software development",
-            "paragraphs": [
-              "Object-oriented programming, web development, desktop applications, scripting, APIs, database-backed applications, debugging, version control, and iterative delivery."
-            ]
-          },
-          {
-            "title": "Languages and data",
-            "paragraphs": [
-              "Python, C#, Java, JavaScript and TypeScript, PHP, SQL, HTML, CSS, Markdown, JSON, CSV, PostgreSQL, and relational data modelling."
-            ]
-          },
-          {
-            "title": "Documentation engineering",
-            "paragraphs": [
-              "Docs-as-code, Git and GitHub workflows, information architecture, content models, publishing pipelines, templates, style guides, release notes, API and CLI-oriented content, and knowledge-base governance."
-            ]
-          },
-          {
-            "title": "Technical communication",
-            "paragraphs": [
-              "User guides, standard operating procedures, troubleshooting, onboarding, training modules, compliance evidence, reports, proposals, presentations, in-product text, error messages, tooltips, and video walkthroughs."
-            ]
-          },
-          {
-            "title": "User experience",
-            "paragraphs": [
-              "Plain-language design, progressive disclosure, usability feedback, in-app assistance, content design, search optimization, NPS and knowledge-base analytics, accessibility awareness, and support-debt reduction."
-            ]
-          },
-          {
-            "title": "Security and compliance",
-            "paragraphs": [
-              "IT and security documentation, SOC 2 and SOX-oriented auditor content, GDPR research, access and provisioning procedures, incident and disruption procedures, and controlled publishing to private portals."
-            ]
-          },
-          {
-            "title": "Operations and leadership",
-            "paragraphs": [
-              "Roadmap planning, vendor evaluation and negotiation, steering committees, stakeholder alignment, project coordination, change management, process improvement, training, and work across global time zones."
-            ]
-          },
-          {
-            "title": "Service and communication",
-            "paragraphs": [
-              "Technical support, issue triage, detailed case notes, sensitive client communication, public outreach, event coordination, editorial work, and professional service in high-trust settings."
-            ]
-          }
-        ]
-      },
-      {
         "title": "Professional experience",
         "entries": [
           {
@@ -211,6 +146,111 @@
         ]
       },
       {
+        "title": "Education",
+        "entries": [
+          {
+            "title": "Computer Programming",
+            "organization": "Durham College, Faculty of Business and Information Technology | Oshawa, Ontario",
+            "period": "2025–Present",
+            "bullets": [
+              "Current studies include object-oriented programming, databases, web development, systems development, automation, networking, hardware, mathematics, business, and IT career development.",
+              "College Honour Roll for Winter 2025."
+            ]
+          },
+          {
+            "title": "General Arts and Science Studies",
+            "organization": "Durham College | Oshawa, Ontario",
+            "period": "2025",
+            "bullets": [
+              "Coursework included communications, academic writing, sociology, history, conflict resolution, computer applications, and introductory programming."
+            ]
+          },
+          {
+            "title": "Liberal Studies and English Studies",
+            "organization": "Vancouver Island University | Nanaimo, British Columbia",
+            "period": "Beginning 2013, part-time",
+            "bullets": [
+              "Dean's List for Academic Achievement, 2014; June Jeffries Liberal Studies Scholarship Fund recognition; Kim Moews Award for writing."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Competencies & skills",
+        "id": "competencies",
+        "entries": [
+          {
+            "title": "Systems analysis",
+            "paragraphs": [
+              "I turn intake answers into requirements, use cases, and activity flows. At Six Sword Studio and Durham College, I designed templates that connect those decisions to deliverables, dependencies, and the evidence each report needs."
+            ]
+          },
+          {
+            "title": "Software development",
+            "paragraphs": [
+              "At Vitruvi Software, I wrote Python scripts and used service APIs to automate release-note and documentation tasks inside the existing development pipeline. At Six Sword Studio, I build and maintain web applications, small tools, and automations using Git."
+            ]
+          },
+          {
+            "title": "Languages and data",
+            "paragraphs": [
+              "I use Python and TypeScript for application work and SQL and PostgreSQL to model data. At Durham College, I built database-backed PHP applications and worked with object-oriented design and file handling in C# and Java."
+            ]
+          },
+          {
+            "title": "Documentation engineering",
+            "paragraphs": [
+              "At Shopify, I migrated a 135-page IT guide into a structured knowledge base that grew to roughly 500–550 documents. I introduced topic owners, verification status, and templates so teams could maintain the content as systems and processes changed."
+            ]
+          },
+          {
+            "title": "Technical communication",
+            "paragraphs": [
+              "At Vitruvi, I wrote in-product help, error messages, release notes, and work-method guides for a telecom construction platform. I also wrote a content style guide so developers could use consistent language across the product. At Shopify, I created onboarding, troubleshooting, and provisioning guides for IT and security teams."
+            ]
+          },
+          {
+            "title": "User experience",
+            "paragraphs": [
+              "At Vitruvi, I used search data and user behaviour to find gaps in the knowledge base and plan improvements. Search click-through rose 101 percent year over year. I also revised the knowledge base to align with the product interface and provided usability feedback during acceptance testing."
+            ]
+          },
+          {
+            "title": "Security and compliance",
+            "paragraphs": [
+              "At Shopify, I worked with security specialists to prepare SOC 2 and SOX-oriented evidence and explanations for auditors. I researched GDPR for compliance reporting and documented access, provisioning, and disruption procedures for internal audiences."
+            ]
+          },
+          {
+            "title": "Operations and leadership",
+            "paragraphs": [
+              "At Vitruvi, I led a committee for user-facing content and coordinated customer-feedback work so teams could avoid duplicating effort. I also evaluated and helped implement content and learning tools. At Shopify, I coordinated documentation work across time zones for a knowledge base used by eight groups."
+            ]
+          },
+          {
+            "title": "Service and communication",
+            "paragraphs": [
+              "As a Shopify Technical Support Advisor, I triaged account and storefront issues and wrote Zendesk case notes for reliable handoffs. I applied the same habits of clear communication and careful record-keeping in constituent outreach and in sensitive work with families."
+            ]
+          },
+          {
+            "title": "Tools and technologies",
+            "id": "tools",
+            "paragraphs": [
+              "Development and data: Python, JavaScript, TypeScript, C#, Java, PHP, SQL, PostgreSQL, HTML, CSS, Markdown, JSON, and CSV.",
+              "Delivery and collaboration: Git, GitHub, VS Code, Visual Studio, command-line tools, API clients, Jira, Zendesk, and Figma.",
+              "Content and publishing: WordPress, content and learning management systems, knowledge-base analytics, Google Workspace, Microsoft Office, Adobe Acrobat, and Adobe InDesign."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Professional summary",
+        "paragraphs": [
+          "Systems-minded developer and documentation professional with seven years of technical-writing and knowledge-management experience in B2B SaaS, IT, security, compliance, telecom construction software, and customer support. Combines formal computer-programming studies with production experience translating complex systems into clear content, building documentation operations, analyzing user behaviour, automating repetitive work, and collaborating with engineers, product managers, designers, security specialists, and auditors. Experienced in remote and cross-functional environments, with a record of improving findability, adoption, handoffs, and trust in business-critical knowledge."
+        ]
+      },
+      {
         "title": "Selected development and systems projects",
         "entries": [
           {
@@ -251,36 +291,6 @@
         ]
       },
       {
-        "title": "Education",
-        "entries": [
-          {
-            "title": "Computer Programming",
-            "organization": "Durham College, Faculty of Business and Information Technology | Oshawa, Ontario",
-            "period": "2025–Present",
-            "bullets": [
-              "Current studies include object-oriented programming, databases, web development, systems development, automation, networking, hardware, mathematics, business, and IT career development.",
-              "College Honour Roll for Winter 2025."
-            ]
-          },
-          {
-            "title": "General Arts and Science Studies",
-            "organization": "Durham College | Oshawa, Ontario",
-            "period": "2025",
-            "bullets": [
-              "Coursework included communications, academic writing, sociology, history, conflict resolution, computer applications, and introductory programming."
-            ]
-          },
-          {
-            "title": "Liberal Studies and English Studies",
-            "organization": "Vancouver Island University | Nanaimo, British Columbia",
-            "period": "Beginning 2013, part-time",
-            "bullets": [
-              "Dean's List for Academic Achievement, 2014; June Jeffries Liberal Studies Scholarship Fund recognition; Kim Moews Award for writing."
-            ]
-          }
-        ]
-      },
-      {
         "title": "Awards and publications",
         "bullets": [
           "Raymond D. Cohen Foundation Grant, 2014 — editorial internship and accessibility-media work.",
@@ -288,12 +298,6 @@
           "Dean's List, Vancouver Island University, 2014; Durham College Honour Roll, Winter 2025.",
           "Published and credited editorial work in BCS Group magazines, including an article for parents of children with special needs.",
           "Self-published Nowhereland, a book of poetry, after learning Adobe InDesign and managing the print-production process."
-        ]
-      },
-      {
-        "title": "Tools",
-        "paragraphs": [
-          "Git, GitHub, Visual Studio Code, Visual Studio, command-line interfaces, Jira, Zendesk, Figma, WordPress, content-management systems, learning-management systems, Google Workspace, Microsoft Office, Adobe Acrobat, Adobe InDesign, knowledge-base analytics, API clients, and remote collaboration tools."
         ]
       },
       {
