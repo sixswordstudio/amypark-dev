@@ -23,6 +23,11 @@ SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 IMAGE_FILE = r"[A-Za-z0-9][A-Za-z0-9._-]*\.(?:svg|png|jpe?g|webp|gif|avif)"
 MANAGED = ".dev-brief-generated"
 DESCRIPTION = "Writing on software development, documentation systems, deployment, and security."
+BRIEF_SEARCH_TITLE = "The Dev Brief: Software & Documentation"
+BRIEF_SEARCH_DESCRIPTION = (
+    "The Dev Brief is Amy Park’s publication on software development, documentation engineering, deployment, "
+    "and security. Read the latest issue or browse the archive."
+)
 KB_PATH = "/KnowledgeBase/Programming"
 PORTFOLIO_NAV = (("projects", "Projects"), ("about", "About"), ("resume", "Résumé"))
 SITE_NAV = (("brief", "/", "The Dev Brief"), ("kb", f"{KB_PATH}/", "Knowledge Base"),
@@ -267,25 +272,26 @@ class PortfolioPage:
     def search_description(self):
         return self.content.get("search", {}).get("description", self.intro)
 
-    def structured_data(self, canonical):
+    def structured_data(self, canonical, person_id):
         search = self.content.get("search")
         if not search:
             return None
 
         person = {
             "@type": "Person",
-            "@id": f"{canonical}#amy-park",
+            "@id": person_id,
             "name": self.content["title"],
             "description": self.search_description,
-            "knowsAbout": search["topics"],
         }
+        if topics := search.get("topics"):
+            person["knowsAbout"] = topics
         profiles = [contact["url"] for contact in self.content.get("contacts", ())
                     if contact["url"].startswith("https://")]
         if profiles:
             person["sameAs"] = profiles
         return {
             "@context": "https://schema.org",
-            "@type": "ProfilePage",
+            "@type": "AboutPage" if self.slug == "about" else "ProfilePage",
             "url": canonical,
             "name": f"{self.search_title} | {person['name']}",
             "description": self.search_description,
@@ -510,6 +516,33 @@ def feed(articles, domain):
 '''
 
 
+def render_home(catalog, latest_body, origin, author):
+    canonical = f"{origin}/"
+    blog = {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "@id": f"{canonical}#the-dev-brief",
+        "url": canonical,
+        "name": "The Dev Brief",
+        "description": BRIEF_SEARCH_DESCRIPTION,
+        "author": author,
+    }
+    latest = catalog.latest
+    if latest:
+        blog["blogPost"] = {
+            "@type": "BlogPosting",
+            "url": origin + latest.url,
+            "headline": latest.title,
+            "description": latest.summary,
+            "author": {"@id": author["@id"]},
+        }
+        body = render_article(latest, latest_body, catalog, featured=True)
+    else:
+        body = render_archive(catalog)
+    return page(BRIEF_SEARCH_TITLE, BRIEF_SEARCH_DESCRIPTION, "home", body, catalog,
+                canonical=canonical, drawer=latest is not None, structured_data=blog)
+
+
 def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
@@ -548,23 +581,17 @@ def build(source, public):
               page("Past issues", DESCRIPTION, "archive", render_archive(catalog), catalog))
         write(stage / "briefs" / MANAGED, "")
         write(stage / "briefs" / "feed.xml", feed(catalog.ordered, domain))
-        if latest := catalog.latest:
-            body = render_article(latest, latest_body, catalog, featured=True)
-            home = page("The Dev Brief", latest.summary, "home", body, catalog,
-                        canonical=canonical_origin + latest.url, drawer=True)
-        else:
-            home = page("The Dev Brief", DESCRIPTION, "home", render_archive(catalog), catalog)
-        write(stage / "index.html", home)
         portfolio = json.loads((ROOT / "content/portfolio.json").read_text(encoding="utf-8"))
+        person_id = f"{canonical_origin}/resume/#amy-park"
+        author = {"@type": "Person", "@id": person_id, "name": portfolio["about"]["title"]}
+        write(stage / "index.html", render_home(catalog, latest_body, canonical_origin, author))
         for slug, label in PORTFOLIO_NAV:
             profile = PortfolioPage(slug, label, portfolio[slug])
             canonical = f"{canonical_origin}/{slug}/"
             write(stage / slug / "index.html",
                   page(profile.search_title, profile.search_description, slug, profile.render(), catalog,
                        canonical=canonical, context_rail=profile.contents() if slug == "resume" else "",
-                       structured_data=profile.structured_data(canonical)))
-
-
+                       structured_data=profile.structured_data(canonical, person_id)))
 
         if briefs.exists():
             briefs.rename(stage / "previous")

@@ -109,7 +109,29 @@ class BriefBuildTests(unittest.TestCase):
         self.assertIn("Systems development", person["knowsAbout"])
         self.assertNotIn("email", person)
         self.assertNotIn("telephone", person)
-        self.assertNotIn("application/ld+json", self.html("about/index.html"))
+        self.assertNotIn("application/ld+json", self.html("projects/index.html"))
+
+    def test_brief_and_about_have_distinct_search_metadata(self):
+        self.issue("launch", "The latest article.")
+        self.build()
+        home = self.html("index.html")
+        about = self.html("about/index.html")
+        self.assertIn("<title>The Dev Brief: Software &amp; Documentation | Amy Park</title>", home)
+        self.assertIn("<title>About the Developer &amp; Writer | Amy Park</title>", about)
+        self.assertIn("Read the latest issue or browse the archive.", home)
+        self.assertIn("the programmer and systems thinker behind The Dev Brief", about)
+
+        pages = [json.loads(html.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0])
+                 for html in (home, about)]
+        blog, profile = pages
+        self.assertEqual(blog["@type"], "Blog")
+        self.assertEqual(blog["url"], "https://amypark.dev/")
+        self.assertEqual(blog["blogPost"]["@type"], "BlogPosting")
+        self.assertEqual(blog["blogPost"]["url"], "https://amypark.dev/briefs/launch/")
+        self.assertEqual(profile["@type"], "AboutPage")
+        self.assertEqual(profile["url"], "https://amypark.dev/about/")
+        self.assertEqual(profile["mainEntity"]["name"], "Amy Park")
+        self.assertEqual(profile["mainEntity"]["@id"], blog["author"]["@id"])
 
     def test_publish_then_revert_prunes_article_tags_and_assets(self):
         vision = self.issue("vision", "## An example\n\n![Synthetic diagram](./assets/chart.svg)",
@@ -135,7 +157,8 @@ class BriefBuildTests(unittest.TestCase):
         self.assertNotIn('/briefs/vision/', drawer)
         self.assertNotIn('issue-drawer', view)
         self.assertIn('src="/briefs/vision/assets/chart.svg"', home)
-        self.assertIn('href="https://amypark.dev/briefs/vision/"', home)
+        self.assertIn('href="https://amypark.dev/"', home)
+        self.assertIn('href="https://amypark.dev/briefs/vision/"', view)
         self.assertIn('href="/briefs/related/"><span>Older issue</span>', home)
         self.assertNotIn("Newer issue", home)
         self.assertIn('href="/briefs/vision/"><span>Newer issue</span>', self.html("briefs/related/index.html"))

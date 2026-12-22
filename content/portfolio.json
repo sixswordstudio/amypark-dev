@@ -20,7 +20,11 @@
           "I move between code, systems, storytelling, and visual design. The common thread is simple: take something tangled, understand what matters, and give it a shape people can use."
         ]
       }
-    ]
+    ],
+    "search": {
+      "title": "About the Developer & Writer",
+      "description": "Meet Amy Park, the programmer and systems thinker behind The Dev Brief. Her work brings together technical writing, software projects, and visual design."
+    }
   },
   "resume": {
     "title": "Amy Park",
