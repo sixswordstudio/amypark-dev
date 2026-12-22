@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en" data-base-path="/KnowledgeBase/Programming">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Separate server-side PHP from HTML · Knowledge Base · amypark.dev</title>
+  <meta name="description" content="Separate server-side PHP from HTML — PHP, PostgreSQL &amp; Linux (PHP)" />
+  <link rel="stylesheet" href="/KnowledgeBase/Programming/assets/kb.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <button id="menu-toggle" class="menu-btn" type="button" aria-label="Toggle navigation">☰</button>
+        <a class="wordmark" href="/KnowledgeBase/Programming/">amypark<span class="wordmark-dot">.</span>dev</a>
+      </div>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="/">The Dev Brief</a>
+        <a href="/KnowledgeBase/Programming/" class="active">Knowledge Base</a>
+        <a href="/projects">Projects</a>
+        <a href="/about">About</a>
+        <a href="/resume">Résumé</a>
+      </nav>
+      <div class="header-actions">
+        <button id="search-trigger" class="search-trigger" type="button">
+          <span>Search concepts…</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <button id="theme-toggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside id="kb-sidebar" class="sidebar" aria-label="Knowledge Base navigation">
+      <div class="sidebar-eyebrow">Programming</div>
+<a class="sidebar-home" href="/KnowledgeBase/Programming/">All Topics (293)</a>
+<details class="topic-group">
+<summary><span>C# &amp; .NET</span><span class="topic-count">24</span></summary>
+<div class="topic-body">
+<a class="topic-overview-link" href="/KnowledgeBase/Programming/csharp-and-dotnet/">Topic Overview</a>
+<details class="domain-group">
+<summary><span>C# logic and state</span><span class="topic-count">6</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/choose-a-collection-from-its-operations/">Choose a collection from its operations</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/implement-polymorphic-hierarchies-with-virtual-and-override-methods/">Implement polymorphic hierarchies with virtual and override methods</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/poll-local-http-json-apis-asynchronously-with-httpclient/">Poll local HTTP JSON APIs asynchronously with HttpClient</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/trace-loop-boundaries-before-coding/">Trace loop boundaries before coding</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/validate-custom-tls-certificates-safely-in-httpclienthandler/">Validate custom TLS certificates safely in HttpClientHandler</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/validate-form-input-before-using-it/">Validate form input before using it</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Delivery</span><span class="topic-count">1</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/document-c-sharp-code-for-its-section/">Document C Sharp code for its section</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Object design</span><span class="topic-count">4</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/choose-a-design-pattern-for-a-real-pressure/">Choose a design pattern for a real pressure</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/define-a-valid-model-class/">Define a valid model class</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/protect-a-relationship-between-properties/">Protect a relationship between properties</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/refactor-a-class-into-a-base-and-subclasses/">Refactor a class into a base and subclasses</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Persistence</span><span class="topic-count">1</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/save-and-reload-objects-without-losing-state/">Save and reload objects without losing state</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Reasoning and testing</span><span class="topic-count">5</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/debug-the-first-wrong-value/">Debug the first wrong value</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/predict-test-results-before-running-code/">Predict test results before running code</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/research-a-current-net-capability/">Research a current .NET capability</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/test-a-wpf-feature-at-its-boundaries/">Test a WPF feature at its boundaries</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/throw-and-handle-exceptions-across-classes/">Throw and handle exceptions across classes</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>WPF and desktop UI</span><span class="topic-count">1</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/build-borderless-draggable-wpf-overlay-windows/">Build borderless draggable WPF overlay windows</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>WPF workflow</span><span class="topic-count">6</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/create-and-run-a-wpf-project/">Create and run a WPF project</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/create-wpf-controls-from-model-objects/">Create WPF controls from model objects</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/keep-state-consistent-across-wpf-windows/">Keep state consistent across WPF windows</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/make-a-wpf-task-keyboard-usable/">Make a WPF task keyboard usable</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/update-timed-rules-in-the-ui/">Update timed rules in the UI</a></li>
+<li><a href="/KnowledgeBase/Programming/csharp-and-dotnet/wire-a-wpf-event-to-one-operation/">Wire a WPF event to one operation</a></li>
+</ul></details>
+</div></details>
+<details class="topic-group" open>
+<summary><span>PHP, PostgreSQL &amp; Linux</span><span class="topic-count">43</span></summary>
+<div class="topic-body">
+<a class="topic-overview-link" href="/KnowledgeBase/Programming/php-postgresql-and-linux/">Topic Overview</a>
+<details class="domain-group">
+<summary><span>Databases</span><span class="topic-count">8</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/create-hashed-password-records/">Create hashed password records</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/databases/">Databases</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/define-relational-keys-and-constraints/">Define relational keys and constraints</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/hash-passwords-in-postgresql-with-pgcrypto/">Hash passwords in PostgreSQL with pgcrypto</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/query-and-change-rows-with-sql/">Query and change rows with SQL</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/query-relational-tables-with-multi-table-joins-and-aggregates/">Query relational tables with multi-table JOINs and aggregates</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/run-and-verify-sql-scripts-with-psql/">Run and verify SQL scripts with psql</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/verify-constraints-and-cascading-deletes/">Verify constraints and cascading deletes</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Linux CLI</span><span class="topic-count">13</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/chain-shell-commands-by-exit-status/">Chain shell commands by exit status</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/distinguish-kernel-distribution-and-shell/">Distinguish kernel, distribution, and shell</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/find-command-usage-with-man/">Find command usage with man</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/inspect-aliases-and-shell-functions/">Inspect aliases and shell functions</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/interpret-unix-permissions/">Interpret Unix permissions</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/linux-cli/">Linux CLI</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/locate-a-command-with-type-and-path/">Locate a command with type and PATH</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/manage-files-and-directories-safely/">Manage files and directories safely</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/navigate-linux-paths/">Navigate Linux paths</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/read-shell-command-syntax-and-quoting/">Read shell command syntax and quoting</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/reuse-shell-history-safely/">Reuse shell history safely</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/select-files-with-shell-globs/">Select files with shell globs</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/set-shell-and-environment-variables/">Set shell and environment variables</a></li>
+</ul></details>
+<details class="domain-group" open>
+<summary><span>PHP</span><span class="topic-count">13</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/choose-between-cookies-sessions-and-hidden-fields/">Choose between cookies, sessions, and hidden fields</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/connect-php-to-postgresql/">Connect PHP to PostgreSQL</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/handle-files-with-php/">Handle files with PHP</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/keep-user-state-with-sessions/">Keep user state with sessions</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/php/">PHP</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/process-a-form-with-post/">Process a form with POST</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/redirect-after-form-processing/">Redirect after form processing</a></li>
+<li><a class="active" href="/KnowledgeBase/Programming/php-postgresql-and-linux/separate-server-side-php-from-html/">Separate server-side PHP from HTML</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/share-php-functions-with-includes/">Share PHP functions with includes</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/test-a-php-and-postgresql-site-locally/">Test a PHP and PostgreSQL site locally</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/use-php-arrays-for-collections/">Use PHP arrays for collections</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/validate-and-preserve-form-input/">Validate and preserve form input</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/write-append-only-application-activity-logs-in-php/">Write append-only application activity logs in PHP</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Web Foundations</span><span class="topic-count">4</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/choose-a-php-capable-host/">Choose a PHP-capable host</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/compare-xml-and-json-data/">Compare XML and JSON data</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/trace-a-request-through-the-three-tier-web-stack/">Trace a request through the three-tier web stack</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/web-foundations/">Web Foundations</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Web Security</span><span class="topic-count">5</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/distinguish-acceptable-use-privacy-and-cookie-policies/">Distinguish acceptable use, privacy, and cookie policies</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/distinguish-authentication-and-authorization/">Distinguish authentication and authorization</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/implement-secure-user-registration-and-login-flows-in-php/">Implement secure user registration and login flows in PHP</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/use-prepared-queries-for-user-input/">Use prepared queries for user input</a></li>
+<li><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/web-security/">Web Security</a></li>
+</ul></details>
+</div></details>
+<details class="topic-group">
+<summary><span>Systems Analysis &amp; Design</span><span class="topic-count">32</span></summary>
+<div class="topic-body">
+<a class="topic-overview-link" href="/KnowledgeBase/Programming/systems-analysis-and-design/">Topic Overview</a>
+<details class="domain-group">
+<summary><span>Activity Modelling and Use Case Narratives</span><span class="topic-count">3</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/06-activity-modelling-and-use-case-narratives/">Activity Modelling and Use Case Narratives</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/draw-an-activity-diagram-from-a-use-case/">Draw an activity diagram from a use case</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/write-a-use-case-narrative/">Write a use-case narrative</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Functional Modelling</span><span class="topic-count">3</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/draw-a-use-case-diagram/">Draw a use-case diagram</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/05-functional-modelling/">Functional Modelling</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/identify-actors-and-use-cases/">Identify actors and use cases</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Interaction Modelling</span><span class="topic-count">2</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/08-interaction-modelling/">Interaction Modelling</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/turn-a-use-case-into-a-sequence-diagram/">Turn a use case into a sequence diagram</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Project Initiation and Collaboration</span><span class="topic-count">3</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/establish-a-group-working-agreement/">Establish a group working agreement</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/04-project-initiation-and-collaboration/">Project Initiation and Collaboration</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/select-and-justify-a-project-case/">Select and justify a project case</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Project Management</span><span class="topic-count">6</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/assign-resources-to-project-tasks/">Assign resources to project tasks</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/author-mermaid-gantt-charts-and-wbs-mindmaps-in-markdown/">Author Mermaid Gantt charts and WBS mindmaps in Markdown</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/build-a-work-breakdown-structure/">Build a work breakdown structure</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/calculate-critical-path-and-task-float-in-project-schedules/">Calculate critical path and task float in project schedules</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/02-project-management/">Project Management</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/sequence-tasks-and-dependencies/">Sequence tasks and dependencies</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>State and Behaviour Validation</span><span class="topic-count">3</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/cross-check-object-interactions-with-crude/">Cross-check object interactions with CRUDE</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/model-an-object-lifecycle-with-a-state-machine/">Model an object lifecycle with a state machine</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/09-state-and-behaviour-validation/">State and Behaviour Validation</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Structural Modelling</span><span class="topic-count">5</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/define-class-attributes-and-operations/">Define class attributes and operations</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/identify-candidate-classes-from-a-scenario/">Identify candidate classes from a scenario</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/relate-classes-in-a-class-diagram/">Relate classes in a class diagram</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/07-structural-modelling/">Structural Modelling</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/write-a-crc-card/">Write a CRC card</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Sustainable Development Alignment</span><span class="topic-count">2</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/align-a-software-project-with-an-sdg/">Align a software project with an SDG</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/03-sustainable-development-alignment/">Sustainable Development Alignment</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>System Initiation and Feasibility</span><span class="topic-count">5</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/assess-project-feasibility/">Assess project feasibility</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/define-functional-and-non-functional-requirements/">Define functional and non-functional requirements</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/estimate-project-effort/">Estimate project effort</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/01-system-initiation-and-feasibility/">System Initiation and Feasibility</a></li>
+<li><a href="/KnowledgeBase/Programming/systems-analysis-and-design/write-a-system-request/">Write a system request</a></li>
+</ul></details>
+</div></details>
+<details class="topic-group">
+<summary><span>COBOL &amp; Mainframe Systems</span><span class="topic-count">99</span></summary>
+<div class="topic-body">
+<a class="topic-overview-link" href="/KnowledgeBase/Programming/cobol-and-mainframe/">Topic Overview</a>
+<details class="domain-group">
+<summary><span>COBOL-Data</span><span class="topic-count">14</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/77-level-standalone-variable/">77-level standalone variable</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/occurs-clause-arrays/">`OCCURS` clause (arrays in COBOL)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/redefines-for-lookup-tables/">`REDEFINES` for hardcoded lookup tables</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/cobol-data/">COBOL DATA DIVISION Skills</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/named-constants-discipline/">Named constants discipline (no literals in PROCEDURE)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/naming-convention-prefixes/">Naming conventions (`ws-`, `IR-`, `OR-`, `DL-` prefixes)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/pic-clauses-basics/">PIC clauses — alphanumeric vs numeric vs implied decimal</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/pic-parens-rule/">PIC parens rule (max 3 consecutive identical chars)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/reading-non-numeric-data-without-crash/">Reading non-numeric data without crashing (declare as PIC X)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/reference-modification/">Reference modification (`field(start:length)`)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/working-storage-01-group-with-filler-and-value/">Working-storage 01 group with FILLER + VALUE</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/write-environment-division-select-assign/">Write ENVIRONMENT DIVISION + SELECT/ASSIGN</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/write-file-section-and-fd/">Write FILE SECTION + FD</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/write-identification-division/">Write IDENTIFICATION DIVISION</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>COBOL-Editing</span><span class="topic-count">8</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/z-zero-suppression/">`Z` — zero suppression</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/blank-when-zero-override/">Blank-when-zero conditional formatting (`MOVE SPACES` override)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/cobol-editing/">COBOL Output Editing Skills</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/comma-insertion/">Comma insertion in PIC clauses</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/edited-percent-and-sign/">Edited percent (`%`) and trailing sign (`+`/`-`)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/edited-fields-cant-be-in-arithmetic/">Edited PIC fields can&#x27;t be used in arithmetic</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/floating-dollar-sign/">Floating `$` (and fixed `$`)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/leading-zero-rule/">Leading-zero rule (display `0.09`, not `.09`)</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>COBOL-Procedure</span><span class="topic-count">32</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/if-else-end-if/">`IF / ELSE / END-IF` (basics + AND/OR)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/move-statement/">`MOVE` — copy data between fields</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/perform-varying-indexed-loop/">`PERFORM VARYING` — indexed loop</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/perform-until-loop/">`PERFORM … UNTIL` loop</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/rounded-clause/">`ROUNDED` clause</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/stop-run/">`STOP RUN` — terminate the program</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/write-before-after-advancing/">`WRITE … BEFORE/AFTER ADVANCING`</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/write-from-ws-group-pattern/">`WRITE … FROM &lt;ws-group&gt;` pattern</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/arithmetic-verbs/">Arithmetic verbs (`COMPUTE` / `ADD` / `SUBTRACT` / `MULTIPLY` / `DIVIDE`)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/class-tests-is-numeric-is-alphabetic/">Class tests (`IS NUMERIC`, `IS ALPHABETIC`, `IS ALPHANUMERIC`)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/cobol-procedure/">COBOL PROCEDURE DIVISION Skills</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/statement-layout-rules/">COBOL statement layout (column 12, alignment, no blank lines)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/conditional-aggregation-skip-zero-pattern/">Conditional aggregation: skip-zero pattern</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/conditional-bonus-accumulator/">Conditional bonus / counter accumulator pattern</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/deductible-owing-percentage-calculation/">Deductible Owing — fixed-percent on amount + grand total</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/derive-a-sibling-program-from-a-sibling/">Derive a sibling program from a sibling (the A9-from-A8 trick)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/don-t-short-circuit-edit-rules/">Don&#x27;t short-circuit edit rules (collect ALL errors per record)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/index-lookup-with-early-exit/">Index lookup with early exit (find code → index)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/inline-read-at-end-not-at-end/">Inline `READ … AT END / NOT AT END` (alternative loop pattern)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/min-max-search-with-first-found-tie-break/">Min/max search with first-found tie-break</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/multi-output-dispatch-by-flag/">Multi-output dispatch by flag (route record to the right file)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/multi-output-fd-pattern/">Multi-output FD pattern (3+ output files in one program)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/nested-if-for-2d-classification/">Nested IF for 2D classification</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/open-and-close-pattern/">OPEN / CLOSE pattern</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/page-counting-pattern/">Page-counting pattern (`N lines per page`)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/per-element-aggregation-arrays/">Per-element aggregation arrays (parallel counts + amounts)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/per-page-reset-counters-pattern/">Per-page reset counters (independent from running totals)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/percentage-with-divide-by-zero-guard/">Percentage calculation with divide-by-zero guard</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/period-termination-trap/">Period termination — the trap</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/priming-read-trailing-read-loop-pattern/">Priming-read + trailing-read loop pattern</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/reconciliation-discipline/">Reconciliation discipline (counts must tie out)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/running-total-accumulator/">Running total accumulator</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>COBOL-Structure</span><span class="topic-count">6</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/cobol-column-rules/">COBOL column rules (Area A vs Area B)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/cobol-structure/">COBOL Structure Skills</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/comments-and-continuation/">Comments and continuation in COBOL</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/end-a-program-correctly/">End a program correctly (`STOP RUN` + `END PROGRAM`)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/paragraph-naming-and-structure/">Paragraph naming and structure</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/the-four-cobol-divisions/">The four COBOL divisions</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Datasets</span><span class="topic-count">10</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/allocate-dataset-via-3-2/">Allocate a new dataset via ISPF option 3.2</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/allocate-target-like-source-vs-custom/">Allocate a target dataset like-source vs custom (CO option 1 vs 2)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/browse-a-dataset/">Browse a dataset (`B` line command)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/compress-a-pds/">Compress a PDS (`Z` line command)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/copy-a-dataset/">Copy a dataset (`CO` line command)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/datasets/">Dataset Skills</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/edit-a-dataset-or-pds-member/">Edit a dataset or PDS member (`E` line command)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/list-datasets-by-qualifier-prefix/">List datasets by qualifier prefix (DSLIST / option 3.4)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/read-a-dataset-name-correctly/">Read a dataset name correctly</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/sequential-vs-pds/">Sequential vs Partitioned (PDS) datasets</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>ISPF</span><span class="topic-count">10</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/create-new-pds-member/">Create a new member inside an existing PDS</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/ispf-keyboard-basics/">ISPF keyboard basics</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/ispf/">ISPF Skills</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/launch-ispf-from-ready-prompt/">Launch ISPF from the TSO READY prompt</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/logon-to-tso-session/">Logon to a TSO/ISPF session</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/navigate-primary-option-menu/">Navigate the ISPF Primary Option Menu</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/reconnect-to-stuck-session/">Reconnect to a stuck session</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/remap-pc-enter-to-tso-enter/">Remap PC Enter to TSO Enter (one-time Vista setup)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/turn-on-hilite-cobol/">Turn on COBOL syntax highlighting in the editor (`HILITE COBOL`)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/turn-on-cols-ruler/">Turn on the column ruler in the ISPF editor (`COLS`)</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>JCL</span><span class="topic-count">5</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/disp-parameter/">`DISP=` parameter — what happens to a dataset before/after a step</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/jcl-dd-vs-cobol-assign-to-matching/">JCL DD ↔ COBOL ASSIGN TO matching</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/jcl/">JCL Skills</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/read-a-jcl-job-job-exec-dd-basics/">Read a JCL job (JOB / EXEC / DD basics)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/submit-a-jcl-job/">Submit a JCL job (`SUB` command)</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>SDSF</span><span class="topic-count">6</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/interpret-return-codes/">Interpret return codes (`RC=`)</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/reach-sdsf/">Reach SDSF</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/read-sysprint-for-compile-errors/">Read SYSPRINT for compile errors</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/sdsf-line-commands/">SDSF line commands inside spool files</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/sdsf/">SDSF Skills</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/view-jobs-and-return-codes-st-panel/">View jobs and return codes (`ST` panel)</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Submission</span><span class="topic-count">4</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/pre-allocate-before-transferring-to-mainframe/">Pre-allocate dataset attributes before transferring TO mainframe</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/single-quote-convention-for-dataset-names/">Single-quote convention for fully-qualified dataset names</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/structure-chart-deliverable/">Structure chart deliverable</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/transfer-mainframe-to-pc/">Transfer mainframe → PC (Vista Receive from Host)</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Zowe</span><span class="topic-count">4</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/map-zowe-folders-to-mainframe-datasets/">Map Zowe folders to mainframe datasets</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/submit-jcl-from-zowe-explorer/">Submit JCL from Zowe Explorer</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/use-zowe-dataset-filters-deliberately/">Use Zowe dataset filters deliberately</a></li>
+<li><a href="/KnowledgeBase/Programming/cobol-and-mainframe/zowe/">Zowe Skills</a></li>
+</ul></details>
+</div></details>
+<details class="topic-group">
+<summary><span>Enterprise Web Development</span><span class="topic-count">34</span></summary>
+<div class="topic-body">
+<a class="topic-overview-link" href="/KnowledgeBase/Programming/enterprise-web-development/">Topic Overview</a>
+<details class="domain-group">
+<summary><span>API-Routing</span><span class="topic-count">5</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/api-routing/">API Routing &amp; Request Lifecycle</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/dispatch-an-endpoint-by-request-method/">Dispatch an endpoint by request method</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/return-json-through-a-response-helper/">Return JSON through a response helper</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/separate-collection-and-item-endpoints/">Separate collection and item endpoints</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/validate-required-api-input/">Validate required API input</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Authentication-Authorization</span><span class="topic-count">4</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/authentication-authorization/">Authentication, Authorization &amp; RBAC</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/enforce-role-and-ownership-rules/">Enforce role and ownership rules</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/issue-and-verify-a-jwt-across-services/">Issue and verify a JWT across services</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/parse-and-verify-bearer-jwt-tokens-in-api-middleware/">Parse and verify Bearer JWT tokens in API middleware</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Docker</span><span class="topic-count">6</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/connect-microservices-over-docker-compose-internal-dns/">Connect microservices over Docker Compose internal DNS</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/docker/">Docker — Containerized Development Environment</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/map-host-folders-into-a-container/">Map host folders into a container</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/rebuild-after-docker-configuration-changes/">Rebuild after Docker configuration changes</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/reset-a-postgresql-docker-volume/">Reset a PostgreSQL Docker volume</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/start-and-stop-a-compose-environment/">Start and stop a Compose environment</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>HTTP-REST</span><span class="topic-count">5</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/choose-api-http-status-codes/">Choose API HTTP status codes</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/http-rest/">HTTP &amp; REST Semantics</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/map-crud-operations-to-http-methods/">Map CRUD operations to HTTP methods</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/read-a-json-request-body-in-php/">Read a JSON request body in PHP</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/verify-authenticated-rest-endpoints-with-curl-smoke-tests/">Verify authenticated REST endpoints with curl smoke tests</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>PHP-Autoloading</span><span class="topic-count">4</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/import-namespaced-classes-with-use/">Import namespaced classes with use</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/map-a-php-namespace-to-a-class-file/">Map a PHP namespace to a class file</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/php-autoloading/">PHP Autoloading &amp; Namespaces</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/register-and-include-the-course-autoloader/">Register and include the course autoloader</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>PostgreSQL-PDO</span><span class="topic-count">5</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/connect-php-to-postgresql-with-pdo/">Connect PHP to PostgreSQL with PDO</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/implement-crud-methods-with-pdo/">Implement CRUD methods with PDO</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/initialize-schema-from-docker-sql/">Initialize schema from Docker SQL</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/postgresql-pdo/">PostgreSQL &amp; PDO Data Access</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/use-prepared-statements-and-named-parameters/">Use prepared statements and named parameters</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>TDD-PHPUnit</span><span class="topic-count">5</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/reset-database-state-in-phpunit-setup/">Reset database state in PHPUnit setUp</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/run-phpunit-inside-docker/">Run PHPUnit inside Docker</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/tdd-phpunit/">TDD &amp; PHPUnit Automated Testing</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/test-crud-success-and-failure-cases/">Test CRUD success and failure cases</a></li>
+<li><a href="/KnowledgeBase/Programming/enterprise-web-development/use-the-red-green-refactor-loop/">Use the red green refactor loop</a></li>
+</ul></details>
+</div></details>
+<details class="topic-group">
+<summary><span>React &amp; Client-Side JavaScript</span><span class="topic-count">31</span></summary>
+<div class="topic-body">
+<a class="topic-overview-link" href="/KnowledgeBase/Programming/react-and-client-side-js/">Topic Overview</a>
+<details class="domain-group">
+<summary><span>Browser-State-and-Modules</span><span class="topic-count">5</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/browser-state-and-modules/">Browser State &amp; ES Modules</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/extract-reusable-es-module-utilities/">Extract reusable ES module utilities</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/generate-url-slugs-from-record-fields/">Generate URL slugs from record fields</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/persist-a-form-draft-with-sessionstorage/">Persist a form draft with sessionStorage</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/persist-json-with-web-storage/">Persist JSON with Web Storage</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>React-Data-Rendering</span><span class="topic-count">7</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/albumlist-implementation-outcome/">AlbumList implementation outcome</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/anatomy-of-a-react-component/">Anatomy of a React component</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/react-data-rendering/">React Data Rendering</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/render-json-arrays-with-map/">Render JSON arrays with map</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/three-state-async-ui-pattern/">Three-state async UI pattern</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/useeffect-fetch-on-mount/">useEffect fetch on mount</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/usestate-for-component-memory/">useState for component memory</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>React-Form-Handling</span><span class="topic-count">7</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/async-form-submission-with-fetch-post/">Async form submission with fetch POST</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/controlled-input-state/">Controlled input state</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/email-format-validation/">Email format validation</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/extract-form-validation-into-named-exports/">Extract form validation into named exports</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/form-validation-with-inline-errors/">Form validation with inline errors</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/react-form-handling/">React Form Handling</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/submit-success-state-and-field-reset/">Submit success state and field reset</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>React-List-Navigation</span><span class="topic-count">5</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/build-client-side-pagination-with-derived-page-slices/">Build client-side pagination with derived page slices</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/combine-multi-criteria-search-genre-filter-and-sort-pipelines/">Combine multi-criteria search, genre filter, and sort pipelines</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/filter-sort-slice-then-map/">Filter sort slice then map</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/react-list-navigation/">React List Navigation (Filter, Sort, Pagination &amp; URL State)</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/synchronize-react-state-with-the-url/">Synchronize React state with the URL</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>React-Routing</span><span class="topic-count">7</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/build-nested-and-dynamic-routes/">Build nested and dynamic routes</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/build-slug-based-detail-routes/">Build slug-based detail routes</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/create-a-shared-layout-route-with-navlink-and-outlet/">Create a shared layout route with NavLink and Outlet</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/handle-unmatched-routes-with-a-react-router-fallback-page/">Handle unmatched routes with a React Router fallback page</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/install-browserrouter-once-at-the-root/">Install BrowserRouter once at the root</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/react-routing/">React Routing (Single-Page Application Navigation)</a></li>
+<li><a href="/KnowledgeBase/Programming/react-and-client-side-js/redirect-after-form-submit-with-usenavigate/">Redirect after form submit with useNavigate</a></li>
+</ul></details>
+</div></details>
+<details class="topic-group">
+<summary><span>Software Testing &amp; Test Automation</span><span class="topic-count">30</span></summary>
+<div class="topic-body">
+<a class="topic-overview-link" href="/KnowledgeBase/Programming/software-testing-and-automation/">Topic Overview</a>
+<details class="domain-group">
+<summary><span>Black-Box-Test-Design</span><span class="topic-count">4</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/design-4-point-and-6-point-boundary-value-analysis-tests/">Design 4-point and 6-point Boundary Value Analysis tests</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/handle-boundary-collapse-and-domain-validity-in-bva/">Handle boundary collapse and domain validity in BVA</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/model-multi-condition-rules-with-decision-tables/">Model multi-condition rules with decision tables</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/partition-input-domains-with-equivalence-partitioning/">Partition input domains with Equivalence Partitioning</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Python-Unit-Testing</span><span class="topic-count">7</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/assert-return-values-and-exceptions-in-unittest/">Assert return values and exceptions in unittest</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/build-unittest-testcase-suites-with-setup-fixtures/">Build unittest.TestCase suites with setUp fixtures</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/discover-run-and-interpret-unit-test-execution-results/">Discover, run, and interpret unit test execution results</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/parameterize-bva-and-ep-matrices-with-unittest-subtest/">Parameterize BVA and EP matrices with unittest subTest</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/structure-testable-python-classes-with-type-and-range-guards/">Structure testable Python classes with type and range guards</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/test-csv-backed-applications-with-tempfile-isolation/">Test CSV-backed applications with tempfile isolation</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/test-non-deterministic-generators-by-asserting-invariants/">Test non-deterministic generators by asserting invariants</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>QA-Reporting-and-Data-Pipelines</span><span class="topic-count">2</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/author-structured-test-execution-logs-and-defect-reports/">Author structured test execution logs and defect reports</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/drive-automated-test-suites-from-csv-and-spreadsheet-datasets/">Drive automated test suites from CSV and spreadsheet datasets</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Selenium-WebDriver-Automation</span><span class="topic-count">8</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/automate-forms-selects-alerts-and-react-inputs-in-webdriver/">Automate forms, selects, alerts, and React inputs in WebDriver</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/combine-unittest-lifecycle-hooks-with-selenium-webdriver/">Combine unittest lifecycle hooks with Selenium WebDriver</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/compare-selenium-ide-and-selenium-webdriver-architectures/">Compare Selenium IDE and Selenium WebDriver architectures</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/configure-portable-webdriver-runs-with-env-vars-and-screenshots/">Configure portable WebDriver runs with env vars and screenshots</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/inspect-and-migrate-selenium-ide-side-json-suites/">Inspect and migrate Selenium IDE side JSON suites</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/select-resilient-dom-locators-in-selenium-webdriver/">Select resilient DOM locators in Selenium WebDriver</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/synchronize-browser-tests-with-explicit-webdriverwait/">Synchronize browser tests with explicit WebDriverWait</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/validate-css-and-xpath-locators-in-browser-devtools/">Validate CSS and XPath locators in browser DevTools</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>Testing-Fundamentals</span><span class="topic-count">3</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/apply-the-software-testing-life-cycle/">Apply the Software Testing Life Cycle</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/distinguish-verification-validation-and-testing-ethics/">Distinguish verification, validation, and testing ethics</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/translate-requirements-and-business-rules-into-test-cases/">Translate requirements and business rules into test cases</a></li>
+</ul></details>
+<details class="domain-group">
+<summary><span>White-Box-and-Defect-Isolation</span><span class="topic-count">6</span></summary>
+<ul class="note-list">
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/audit-arithmetic-and-order-of-operations-defects-in-financial-logic/">Audit arithmetic and order-of-operations defects in financial logic</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/execute-defect-isolation-and-regression-verification/">Execute defect isolation and regression verification</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/measure-statement-coverage-vs-decision-coverage/">Measure Statement Coverage vs. Decision Coverage</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/prevent-off-by-one-and-floating-point-boundary-defects/">Prevent off-by-one and floating-point boundary defects</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/validate-string-normalization-and-multi-field-input-schemas/">Validate string normalization and multi-field input schemas</a></li>
+<li><a href="/KnowledgeBase/Programming/software-testing-and-automation/verify-authentication-and-multi-tier-eligibility-state-transitions/">Verify authentication and multi-tier eligibility state transitions</a></li>
+</ul></details>
+</div></details>
+    </aside>
+
+    <main class="content-col">
+      <div class="breadcrumbs"><a href="/KnowledgeBase/Programming/">Programming</a><span>/</span><a href="/KnowledgeBase/Programming/php-postgresql-and-linux/">PHP, PostgreSQL &amp; Linux</a><span>/</span><span>PHP</span></div><h1 class="page-title">Separate server-side PHP from HTML</h1><div class="page-meta"><span>PHP, PostgreSQL &amp; Linux</span><span>·</span><span>PHP</span><span>·</span><span>7 backlinks</span></div><article class="prose"><p><strong>What it is:</strong> The server executes PHP and sends the resulting HTML to the browser; source PHP should stay on the server.</p>
+<h2 id="conceptual-model">Conceptual Model<a class="heading-anchor" href="#conceptual-model" aria-label="Link to section">#</a></h2>
+<p>Structuring each <code>.php</code> page with a <strong>processing block</strong> at the top (database queries, form validation, session checks, and <code>header()</code> redirects) followed by an <strong>HTML template</strong> below keeps logic readable and prevents &quot;headers already sent&quot; errors caused by emitting HTML before redirects or <code>session_start()</code>.</p>
+<ul><li><strong>Key terms:</strong> <strong>Processing block</strong> is the leading <code>&lt;?php ... ?&gt;</code> logic section executed before any response body bytes are written; <strong>template output</strong> renders escaped values into HTML via <code>&lt;?= htmlspecialchars($val, ENT_QUOTES, &#x27;UTF-8&#x27;) ?&gt;</code>.</li></ul>
+<div class="code-block"><div class="code-header"><span>php</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="lang-php">&lt;?php
+// 1. Server-side logic first (before any HTML)
+$pageTitle = &quot;Bond Movies&quot;;
+?&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;title&gt;&lt;?= htmlspecialchars($pageTitle, ENT_QUOTES, &#x27;UTF-8&#x27;) ?&gt;&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;&lt;?= htmlspecialchars($pageTitle, ENT_QUOTES, &#x27;UTF-8&#x27;) ?&gt;&lt;/h1&gt;&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p><strong>When you use it:</strong> When moving a static page to a dynamic PHP page.</p>
+<p><strong>How:</strong> Request a <code>.php</code> page through a PHP-capable server, then distinguish the server&#x27;s source file from the HTML response seen by the browser. Put data processing before output when headers or sessions may be needed; render only the intended values into HTML. Use shared templates through <a href="/KnowledgeBase/Programming/php-postgresql-and-linux/share-php-functions-with-includes/" class="kb-link">includes</a> when several pages need the same structure.</p>
+<p><strong>Common failures:</strong> Opening the PHP file directly in a browser; expecting GitHub Pages to execute PHP; placing a database password or PHP source in a public client-side file; treating an instructor demonstration&#x27;s unescaped output as a safe pattern for user-controlled data.</p>
+<p><strong>Example:</strong> A browser sees the final <code>&lt;table&gt;</code> rows produced by a PHP loop, not the <code>pg_query()</code> call that generated them.</p>
+<p><strong>Related concepts:</strong> <a href="/KnowledgeBase/Programming/php-postgresql-and-linux/trace-a-request-through-the-three-tier-web-stack/" class="kb-link">Trace a request through the three-tier web stack</a>, <a href="/KnowledgeBase/Programming/php-postgresql-and-linux/choose-a-php-capable-host/" class="kb-link">Choose a PHP-capable host</a>, <a href="/KnowledgeBase/Programming/php-postgresql-and-linux/connect-php-to-postgresql/" class="kb-link">Connect PHP to PostgreSQL</a>, <a href="/KnowledgeBase/Programming/php-postgresql-and-linux/validate-and-preserve-form-input/" class="kb-link">Validate and preserve form input</a>.</p>
+<p><strong>Course convention:</strong> The course style guide requires full <code>&lt;?php</code> opening tags and says all <code>.php</code> files must omit a final closing tag. Its blanket wording conflicts with mixed PHP/HTML examples in the teaching files, which close PHP blocks to output HTML; keep this as a course-specific ambiguity, not a universal PHP rule.</p></article><section class="connections-section"><h2 class="connections-title">Links To (5)</h2><div class="outbound-pills"><a class="concept-pill" href="/KnowledgeBase/Programming/php-postgresql-and-linux/share-php-functions-with-includes/">Share PHP functions with includes</a><a class="concept-pill" href="/KnowledgeBase/Programming/php-postgresql-and-linux/trace-a-request-through-the-three-tier-web-stack/">Trace a request through the three-tier web stack</a><a class="concept-pill" href="/KnowledgeBase/Programming/php-postgresql-and-linux/choose-a-php-capable-host/">Choose a PHP-capable host</a><a class="concept-pill" href="/KnowledgeBase/Programming/php-postgresql-and-linux/connect-php-to-postgresql/">Connect PHP to PostgreSQL</a><a class="concept-pill" href="/KnowledgeBase/Programming/php-postgresql-and-linux/validate-and-preserve-form-input/">Validate and preserve form input</a></div><h2 class="connections-title">Linked From (7)</h2><div class="backlinks-grid"><a class="backlink-card" href="/KnowledgeBase/Programming/php-postgresql-and-linux/share-php-functions-with-includes/"><div class="backlink-head"><span class="backlink-title">Share PHP functions with includes</span><span class="backlink-topic">PHP, PostgreSQL &amp; Linux · PHP</span></div><p class="backlink-snippet">Related concepts: Separate server-side PHP from HTML, Redirect after form processing, Connect PHP to PostgreSQL.</p></a><a class="backlink-card" href="/KnowledgeBase/Programming/php-postgresql-and-linux/php/"><div class="backlink-head"><span class="backlink-title">PHP</span><span class="backlink-topic">PHP, PostgreSQL &amp; Linux · PHP</span></div><p class="backlink-snippet">Separate server-side PHP from HTML</p></a><a class="backlink-card" href="/KnowledgeBase/Programming/php-postgresql-and-linux/choose-a-php-capable-host/"><div class="backlink-head"><span class="backlink-title">Choose a PHP-capable host</span><span class="backlink-topic">PHP, PostgreSQL &amp; Linux · Web Foundations</span></div><p class="backlink-snippet">Related concepts: Trace a request through the three-tier web stack, Separate server-side PHP from HTML, Connect PHP to PostgreSQL.</p></a><a class="backlink-card" href="/KnowledgeBase/Programming/php-postgresql-and-linux/compare-xml-and-json-data/"><div class="backlink-head"><span class="backlink-title">Compare XML and JSON data</span><span class="backlink-topic">PHP, PostgreSQL &amp; Linux · Web Foundations</span></div><p class="backlink-snippet">Related concepts: Trace a request through the three-tier web stack, Separate server-side PHP from HTML.</p></a><a class="backlink-card" href="/KnowledgeBase/Programming/php-postgresql-and-linux/trace-a-request-through-the-three-tier-web-stack/"><div class="backlink-head"><span class="backlink-title">Trace a request through the three-tier web stack</span><span class="backlink-topic">PHP, PostgreSQL &amp; Linux · Web Foundations</span></div><p class="backlink-snippet">Related concepts: Separate server-side PHP from HTML, Connect PHP to PostgreSQL, Process a form with POST, Use prepared queries for user input.</p></a><a class="backlink-card" href="/KnowledgeBase/Programming/php-postgresql-and-linux/web-foundations/"><div class="backlink-head"><span class="backlink-title">Web Foundations</span><span class="backlink-topic">PHP, PostgreSQL &amp; Linux · Web Foundations</span></div><p class="backlink-snippet">Useful chain: Trace a request through the three-tier web stack → Choose a PHP-capable host → Separate server-side PHP from HTML → Connect PHP to PostgreSQL. Use Compare XML and JSO…</p></a><a class="backlink-card" href="/KnowledgeBase/Programming/php-postgresql-and-linux/"><div class="backlink-head"><span class="backlink-title">PHP, PostgreSQL &amp; Linux</span><span class="backlink-topic">PHP, PostgreSQL &amp; Linux · Overview</span></div><p class="backlink-snippet">Separate server-side PHP from HTML</p></a></div></section>
+    </main>
+
+    <aside class="right-rail" aria-label="Page context">
+      <div class="rail-heading">On this page</div><ul class="toc-list"><li class="toc-h2"><a href="#conceptual-model">Conceptual Model</a></li></ul>
+      <div class="rail-heading">Local Concept Graph</div><div class="graph-box"><svg id="local-graph-svg" viewBox="0 0 224 210" role="img" aria-label="Connected concepts graph"></svg><div class="graph-legend"><span><i class="legend-dot" style="background:var(--accent)"></i>Links to</span><span><i class="legend-dot" style="background:var(--ink-muted)"></i>Linked from</span></div></div><script>window.__KB_LOCAL_GRAPH__ = {"title": "Separate server-side PHP from HTML", "outbound": [{"url": "/KnowledgeBase/Programming/php-postgresql-and-linux/share-php-functions-with-includes", "title": "Share PHP functions with includes"}, {"url": "/KnowledgeBase/Programming/php-postgresql-and-linux/trace-a-request-through-the-three-tier-web-stack", "title": "Trace a request through the three-tier web stack"}, {"url": "/KnowledgeBase/Programming/php-postgresql-and-linux/choose-a-php-capable-host", "title": "Choose a PHP-capable host"}, {"url": "/KnowledgeBase/Programming/php-postgresql-and-linux/connect-php-to-postgresql", "title": "Connect PHP to PostgreSQL"}, {"url": "/KnowledgeBase/Programming/php-postgresql-and-linux/validate-and-preserve-form-input", "title": "Validate and preserve form input"}], "backlinks": [{"url": "/KnowledgeBase/Programming/php-postgresql-and-linux/share-php-functions-with-includes", "title": "Share PHP functions with includes"}, {"url": "/KnowledgeBase/Programming/php-postgresql-and-linux/php", "title": "PHP"}, {"url": "/KnowledgeBase/Programming/php-postgresql-and-linux/choose-a-php-capable-host", "title": "Choose a PHP-capable host"}, {"url": "/KnowledgeBase/Programming/php-postgresql-and-linux/compare-xml-and-json-data", "title": "Compare XML and JSON data"}, {"url": "/KnowledgeBase/Programming/php-postgresql-and-linux/trace-a-request-through-the-three-tier-web-stack", "title": "Trace a request through the three-tier web stack"}, {"url": "/KnowledgeBase/Programming/php-postgresql-and-linux/web-foundations", "title": "Web Foundations"}, {"url": "/KnowledgeBase/Programming/php-postgresql-and-linux", "title": "PHP, PostgreSQL & Linux"}]};</script>
+    </aside>
+  </div>
+
+  <div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search Knowledge Base">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <input id="search-input" type="search" placeholder="Search 259 concepts, SQL, React, C#, COBOL, UML…" autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="/KnowledgeBase/Programming/assets/kb.js" defer></script>
+</body>
+</html>

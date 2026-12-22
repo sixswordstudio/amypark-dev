@@ -6,7 +6,8 @@
   "main": "server.js",
   "scripts": {
     "build": "echo build",
-    "start": "node server.js"
+    "start": "node server.js",
+    "sync:kb": "bash scripts/sync-kb.sh"
   },
   "engines": {
     "node": ">=22"
