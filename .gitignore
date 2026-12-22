@@ -5,6 +5,4 @@ npm-debug.log*
 __pycache__/
 /public/briefs/
 /public/index.html
-/public/projects/index.html
-/public/about/index.html
 /public/resume/index.html

@@ -1,31 +1,4 @@
 {
-  "projects": {
-    "title": "Projects coming soon",
-    "intro": "Selected work will be added here."
-  },
-  "about": {
-    "title": "Amy Park",
-    "intro": "Programmer, systems thinker, and the writer behind The Dev Brief.",
-    "sections": [
-      {
-        "title": "About this site",
-        "paragraphs": [
-          "amypark.dev brings together my technical writing, selected software projects, professional experience, and the ideas I want to keep developing in public.",
-          "The Dev Brief is the editorial side of the site: a Markdown-based archive about software development, documentation systems, deployment, security, and the work in between."
-        ]
-      },
-      {
-        "title": "Point of view",
-        "paragraphs": [
-          "I move between code, systems, storytelling, and visual design. The common thread is simple: take something tangled, understand what matters, and give it a shape people can use."
-        ]
-      }
-    ],
-    "search": {
-      "title": "About the Developer & Writer",
-      "description": "Meet Amy Park, the programmer and systems thinker behind The Dev Brief. Her work brings together technical writing, software projects, and visual design."
-    }
-  },
   "resume": {
     "title": "Amy Park",
     "intro": "Systems development and documentation engineering",

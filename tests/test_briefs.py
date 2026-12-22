@@ -64,19 +64,35 @@ class BriefBuildTests(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.html("index.html"))
         self.assertEqual(ElementTree.parse(self.public / "briefs/feed.xml").findall("./channel/item"), [])
 
-    def test_portfolio_pages_use_shared_navigation(self):
-        self.build()
-        for slug, label, title in (("projects", "Projects", "Projects coming soon"),
-                                  ("about", "About", "Amy Park"),
-                                  ("resume", "Résumé", "Amy Park")):
-            with self.subTest(section=slug):
-                self.assertIn(f'href="/{slug}/"', self.html("index.html"))
-                view = self.html(f"{slug}/index.html")
-                self.assertIn(f'<h1 class="page-title">{title}</h1>', view)
-                self.assertIn(f'href="/{slug}/" class="active" aria-current="page">{label}', view)
-                self.assertIn('class="content-col"', view)
-        self.assertIn("Selected work will be added here.", self.html("projects/index.html"))
+    def test_resume_and_knowledge_base_use_right_header_link(self):
+        self.kb.write_text('''''''''<header class="site-header">
+      <nav class="primary-nav">
+        <a href="/">The Dev Brief</a>
+        <a href="/projects">Projects</a>
+        <a href="/about">About</a>
+        <a href="/resume">Résumé</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" type="button">Dark</button>
+      </div>
+    </header><main>Knowledge Base fixture</main>''''''''')
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/build-briefs.py"),
+             "--source", str(self.source), "--public", str(self.public)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for page in (self.html("index.html"), self.kb.read_text(), self.html("resume/index.html")):
+            header = page.split('<div class="header-actions">', 1)[1].split("</div>", 1)[0]
+            self.assertIn('href="/resume/" class="resume-link"', header)
+            self.assertNotIn('href="/projects', page)
+            self.assertNotIn('href="/about', page)
+        self.assertIn("<main>Knowledge Base fixture</main>", self.kb.read_text())
+        self.assertFalse((self.public / "projects/index.html").exists())
+        self.assertFalse((self.public / "about/index.html").exists())
         resume = self.html("resume/index.html")
+        self.assertIn('<h1 class="page-title">Amy Park</h1>', resume)
+        self.assertIn('class="resume-link" aria-current="page"', resume)
         order = ("professional-experience", "education", "competencies", "professional-summary",
                  "selected-development-and-systems-projects", "awards-and-publications", "languages")
         for attribute, prefix in (("id", ""), ("href", "#")):
@@ -109,29 +125,18 @@ class BriefBuildTests(unittest.TestCase):
         self.assertIn("Systems development", person["knowsAbout"])
         self.assertNotIn("email", person)
         self.assertNotIn("telephone", person)
-        self.assertNotIn("application/ld+json", self.html("projects/index.html"))
 
-    def test_brief_and_about_have_distinct_search_metadata(self):
+    def test_brief_homepage_metadata_refers_to_resume_author(self):
         self.issue("launch", "The latest article.")
         self.build()
         home = self.html("index.html")
-        about = self.html("about/index.html")
         self.assertIn("<title>The Dev Brief: Software &amp; Documentation | Amy Park</title>", home)
-        self.assertIn("<title>About the Developer &amp; Writer | Amy Park</title>", about)
         self.assertIn("Read the latest issue or browse the archive.", home)
-        self.assertIn("the programmer and systems thinker behind The Dev Brief", about)
-
-        pages = [json.loads(html.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0])
-                 for html in (home, about)]
-        blog, profile = pages
+        blog = json.loads(home.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0])
         self.assertEqual(blog["@type"], "Blog")
         self.assertEqual(blog["url"], "https://amypark.dev/")
-        self.assertEqual(blog["blogPost"]["@type"], "BlogPosting")
         self.assertEqual(blog["blogPost"]["url"], "https://amypark.dev/briefs/launch/")
-        self.assertEqual(profile["@type"], "AboutPage")
-        self.assertEqual(profile["url"], "https://amypark.dev/about/")
-        self.assertEqual(profile["mainEntity"]["name"], "Amy Park")
-        self.assertEqual(profile["mainEntity"]["@id"], blog["author"]["@id"])
+        self.assertEqual(blog["author"]["url"], "https://amypark.dev/resume/")
 
     def test_archive_and_issues_have_distinct_search_metadata(self):
         newer = self.issue("newer", "New article text.", date="2026-04-16")
@@ -183,10 +188,8 @@ class BriefBuildTests(unittest.TestCase):
         self.assertIn('id="an-example"', view)
         home = self.html("index.html")
         self.assertIn('<h1 class="page-title">Example vision</h1>', home)
-        drawer = home.split('<details class="issue-drawer">', 1)[1].split('</details>', 1)[0]
-        self.assertIn('href="/briefs/related/"', drawer)
-        self.assertIn('href="/briefs/">Full archive and tags', drawer)
-        self.assertNotIn('/briefs/vision/', drawer)
+        self.assertNotIn('issue-drawer', home)
+        self.assertIn('href="/briefs/"', home)
         self.assertNotIn('issue-drawer', view)
         self.assertIn('src="/briefs/vision/assets/chart.svg"', home)
         self.assertIn('href="https://amypark.dev/"', home)

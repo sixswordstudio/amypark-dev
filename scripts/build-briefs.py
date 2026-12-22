@@ -29,9 +29,9 @@ BRIEF_SEARCH_DESCRIPTION = (
     "and security. Read the latest issue or browse the archive."
 )
 KB_PATH = "/KnowledgeBase/Programming"
-PORTFOLIO_NAV = (("projects", "Projects"), ("about", "About"), ("resume", "Résumé"))
-SITE_NAV = (("brief", "/", "The Dev Brief"), ("kb", f"{KB_PATH}/", "Knowledge Base"),
-            *((slug, f"/{slug}/", label) for slug, label in PORTFOLIO_NAV))
+RESUME_PATH = "/resume/"
+SITE_NAV = (("brief", "/", "The Dev Brief"), ("kb", f"{KB_PATH}/", "Knowledge Base"))
+SEARCH_LABEL = '<span class="search-label">Search concepts…</span><span class="search-label-short">Search</span>'
 SVG_NS = "{http://www.w3.org/2000/svg}"
 SVG_TAGS = set("svg g defs title desc path rect circle ellipse line polyline polygon text tspan "
                "marker clipPath linearGradient radialGradient stop use pattern mask".split())
@@ -256,9 +256,7 @@ def issue_navigation(older, newer):
 
 
 @dataclass(frozen=True)
-class PortfolioPage:
-    slug: str
-    label: str
+class ResumePage:
     content: dict
 
     @property
@@ -267,7 +265,7 @@ class PortfolioPage:
 
     @property
     def search_title(self):
-        return self.content.get("search", {}).get("title", self.label)
+        return self.content.get("search", {}).get("title", "Résumé")
 
     @property
     def search_description(self):
@@ -292,7 +290,7 @@ class PortfolioPage:
             person["sameAs"] = profiles
         return {
             "@context": "https://schema.org",
-            "@type": "AboutPage" if self.slug == "about" else "ProfilePage",
+            "@type": "ProfilePage",
             "url": canonical,
             "name": f"{self.search_title} | {person['name']}",
             "description": self.search_description,
@@ -327,10 +325,13 @@ class PortfolioPage:
         for contact in self.content.get("contacts", ()):
             meta.append(f'<a href="{escape(contact["url"])}" aria-label="{escape(contact["accessibility"])}">'
                         f'{escape(contact["label"])}</a>')
-        return f'''<div class="breadcrumbs"><span>{escape(self.label)}</span></div>
-        <h1 class="page-title">{escape(self.content["title"])}</h1>
-        <div class="page-meta profile-meta">{"".join(meta)}</div>
-        <div class="prose"><p class="issue-deck">{escape(self.intro)}</p>{"".join(sections)}</div>'''
+        return f'''<header class="resume-intro">
+          <div class="breadcrumbs"><span>Résumé</span></div>
+          <h1 class="page-title">{escape(self.content["title"])}</h1>
+          <p class="issue-deck">{escape(self.intro)}</p>
+          <div class="page-meta profile-meta">{"".join(meta)}</div>
+        </header>
+        <div class="prose resume-prose">{"".join(sections)}</div>'''
 
 
 def profile_anchor(section):
@@ -360,14 +361,8 @@ def navigation_link(href, label, css, *, active=False, current=False):
 
 
 def render_sidebar(catalog, section, selected):
-    if section in dict(PORTFOLIO_NAV):
-        links = "".join(navigation_link(href, label, "sidebar-home", active=key == section,
-                                        current=key == section)
-                        for key, href, label in SITE_NAV if key in dict(PORTFOLIO_NAV))
-        return f'''<aside id="kb-sidebar" class="sidebar" aria-label="Portfolio navigation">
-          <div class="sidebar-eyebrow">Portfolio</div>
-          {links}
-        </aside>'''
+    if section == "resume":
+        return '<aside id="kb-sidebar" class="sidebar resume-sidebar" aria-label="Site navigation"></aside>'
     links = []
     for href, label, active in (("/", "Latest issue", section == "home"),
                                 ("/briefs/", "All issues", section == "archive" and not selected)):
@@ -388,7 +383,7 @@ def render_sidebar(catalog, section, selected):
     </aside>'''
 
 
-def page(title, description, section, body, catalog, *, canonical="", selected="", drawer=False, context_rail="",
+def page(title, description, section, body, catalog, *, canonical="", selected="", context_rail="",
          structured_data=None, title_suffix="Amy Park"):
     canonical_link = f'<link rel="canonical" href="{escape(canonical)}">' if canonical else ""
     if structured_data:
@@ -398,8 +393,9 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
     nav = "".join(navigation_link(href, label, "", active=key == active,
                                   current=(section == "home" and key == "brief") or section == key)
                   for key, href, label in SITE_NAV)
-    rail = render_issue_drawer(catalog) if drawer else context_rail
-    rail = rail or '<aside class="right-rail" aria-hidden="true"></aside>'
+    resume = section == "resume"
+    resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link", current=resume)
+    rail = context_rail or '<aside class="right-rail" aria-hidden="true"></aside>'
     return f'''<!doctype html>
 <html lang="en" data-base-path="{KB_PATH}">
 <head>
@@ -408,12 +404,12 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
   <title>{escape(title)} | {escape(title_suffix)}</title>
   <meta name="description" content="{escape(description)}">
   {canonical_link}
-  <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=portfolio">
-  <link rel="stylesheet" href="/assets/site.css?v=6">
+  <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=resume-nav">
+  <link rel="stylesheet" href="/assets/site.css?v=7">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
   <script src="{KB_PATH}/assets/kb.js?v=portfolio" defer></script>
 </head>
-<body class="brief-site">
+<body class="brief-site{" resume-site" if resume else ""}">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
@@ -426,14 +422,15 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
       </nav>
       <div class="header-actions">
         <button id="search-trigger" class="search-trigger" type="button" aria-label="Search Knowledge Base">
-          <span class="brief-search-full">Search concepts…</span><span class="brief-search-short">Search</span>
+          {SEARCH_LABEL}
           <span class="kbd">⌘K</span>
         </button>
         <button id="theme-toggle" class="theme-btn" type="button">Dark</button>
+        {resume_link}
       </div>
     </div>
   </header>
-  <div class="shell{" brief-feature-shell" if drawer else ""}">
+  <div class="shell">
     {render_sidebar(catalog, section, selected)}
     {rail}
     <main class="content-col" id="main">{body}</main>
@@ -482,24 +479,6 @@ def render_archive(articles, selected=""):
     <h1 class="page-title">{title}</h1>
     <div class="page-meta">Issues by date</div>
     {listing}'''
-
-
-def render_issue_drawer(catalog):
-    issues = "".join(
-        f'<li><a href="{article.url}">{date_label(article)}<span>{escape(article.title)}</span></a></li>'
-        for article in catalog.ordered[1:]
-    )
-    listing = f'<ol class="drawer-issues">{issues}</ol>' if issues else ""
-    return f'''
-    <aside class="right-rail issue-rail" aria-label="Past issues">
-      <details class="issue-drawer">
-        <summary>Past issues</summary>
-        <div class="drawer-content">
-          <a class="drawer-archive" href="/briefs/">Full archive and tags</a>
-          {listing}
-        </div>
-      </details>
-    </aside>'''
 
 
 def feed(articles, domain):
@@ -591,12 +570,34 @@ def render_home(catalog, latest_body, origin, author):
     else:
         body = render_archive(catalog.ordered)
     return page(BRIEF_SEARCH_TITLE, BRIEF_SEARCH_DESCRIPTION, "home", body, catalog,
-                canonical=canonical, drawer=latest is not None, structured_data=blog)
+                canonical=canonical, structured_data=blog)
 
 
 def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
+
+
+def refresh_knowledge_base_header(public):
+    """Update the shared links in the exported Knowledge Base without touching its content."""
+    knowledge_base = public / KB_PATH.lstrip("/")
+    resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link")
+    for path in knowledge_base.rglob("*.html"):
+        html = path.read_text(encoding="utf-8")
+        header, separator, content = html.partition("</header>")
+        old_resume = '<a href="/resume">Résumé</a>'
+        if not separator or old_resume not in header:
+            continue
+        for link in ('<a href="/projects">Projects</a>', '<a href="/about">About</a>', old_resume):
+            header = header.replace(f"        {link}\n", "")
+        theme = '<button id="theme-toggle" class="theme-btn" type="button">Dark</button>'
+        header = header.replace(theme, f"{theme}\n        {resume_link}", 1)
+        header = header.replace('<span>Search concepts…</span>', SEARCH_LABEL, 1)
+        header = header.replace('id="search-trigger" class="search-trigger" type="button"',
+                                'id="search-trigger" class="search-trigger" type="button" aria-label="Search Knowledge Base"',
+                                1)
+        header = header.replace(f'{KB_PATH}/assets/kb.css"', f'{KB_PATH}/assets/kb.css?v=resume-nav"', 1)
+        write(path, header + separator + content)
 
 
 def build(source, public):
@@ -615,9 +616,10 @@ def build(source, public):
         stage = Path(tmp)
         canonical_origin = f"https://{domain}"
         portfolio = json.loads((ROOT / "content/portfolio.json").read_text(encoding="utf-8"))
-        person_id = f"{canonical_origin}/resume/#amy-park"
-        author = {"@type": "Person", "@id": person_id, "name": portfolio["about"]["title"],
-                  "url": f"{canonical_origin}/about/"}
+        resume = ResumePage(portfolio["resume"])
+        resume_url = f"{canonical_origin}{RESUME_PATH}"
+        person_id = f"{resume_url}#amy-park"
+        author = {"@type": "Person", "@id": person_id, "name": resume.content["title"], "url": resume_url}
 
         latest_body = ""
         for article in catalog.ordered:
@@ -638,13 +640,10 @@ def build(source, public):
         write(stage / "briefs" / MANAGED, "")
         write(stage / "briefs" / "feed.xml", feed(catalog.ordered, domain))
         write(stage / "index.html", render_home(catalog, latest_body, canonical_origin, author))
-        for slug, label in PORTFOLIO_NAV:
-            profile = PortfolioPage(slug, label, portfolio[slug])
-            canonical = f"{canonical_origin}/{slug}/"
-            write(stage / slug / "index.html",
-                  page(profile.search_title, profile.search_description, slug, profile.render(), catalog,
-                       canonical=canonical, context_rail=profile.contents() if slug == "resume" else "",
-                       structured_data=profile.structured_data(canonical, person_id)))
+        write(stage / "resume/index.html",
+              page(resume.search_title, resume.search_description, "resume", resume.render(), catalog,
+                   canonical=resume_url, context_rail=resume.contents(),
+                   structured_data=resume.structured_data(resume_url, person_id)))
 
         if briefs.exists():
             briefs.rename(stage / "previous")
@@ -655,10 +654,10 @@ def build(source, public):
                 (stage / "previous").rename(briefs)
             raise
         (stage / "index.html").replace(public / "index.html")
-        for slug, _ in PORTFOLIO_NAV:
-            destination = public / slug
-            destination.mkdir(exist_ok=True)
-            (stage / slug / "index.html").replace(destination / "index.html")
+        destination = public / "resume"
+        destination.mkdir(exist_ok=True)
+        (stage / "resume/index.html").replace(destination / "index.html")
+        refresh_knowledge_base_header(public)
     return len(catalog.ordered)
 
 

@@ -24,8 +24,10 @@ jobs:
       - name: Test the brief generator
         run: python3 -m unittest discover -s tests
 
-      - name: Build The Dev Brief
-        run: python3 scripts/build-briefs.py
+      - name: Build the site
+        run: |
+          cp -R public "$RUNNER_TEMP/amypark-pages"
+          python3 scripts/build-briefs.py --public "$RUNNER_TEMP/amypark-pages"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -35,7 +37,7 @@ jobs:
       - name: Package the portfolio
         uses: actions/upload-pages-artifact@v4
         with:
-          path: public
+          path: ${{ runner.temp }}/amypark-pages
 
   deploy:
     environment:

@@ -105,6 +105,20 @@ a:hover { text-decoration: underline; }
 }
 
 .header-actions { display: flex; align-items: center; gap: 10px; }
+.resume-link {
+  padding: 5px 11px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.resume-link:hover, .resume-link[aria-current] {
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+.search-label-short { display: none; }
 .search-trigger {
   display: flex;
   align-items: center;
@@ -383,7 +397,7 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: 
 /* Topic Cards on Landing Page */
 .topic-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
   gap: 16px;
   margin-top: 24px;
 }
@@ -576,4 +590,35 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: 
   .sidebar.open { display: block; }
   .mobile-site-nav { display: block; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
   .content-col { padding: 24px 20px 64px; }
+}
+
+@media (max-width: 510px) {
+  .header-inner { gap: .35rem; padding-inline: .6rem; }
+  .brand-group, .header-actions { gap: .35rem; }
+  .search-trigger, .theme-btn, .resume-link { padding-inline: .45rem; }
+  .search-label-short { display: inline; }
+  .search-label, .search-trigger .kbd { display: none; }
+}
+@media (max-width: 360px) {
+  .header-inner { gap: .3rem; padding-inline: .45rem; }
+  .brand-group, .header-actions { gap: .3rem; }
+  .search-label-short { display: none; }
+  .search-trigger { position: relative; width: 2rem; height: 29px; }
+  .search-trigger::before, .search-trigger::after { content: ""; position: absolute; }
+  .search-trigger::before {
+    top: 7px;
+    left: 8px;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+  .search-trigger::after {
+    top: 17px;
+    left: 17px;
+    width: 5px;
+    height: 1.5px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
 }
