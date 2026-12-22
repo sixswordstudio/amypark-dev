@@ -67,7 +67,7 @@ class BriefBuildTests(unittest.TestCase):
         self.build()
         for slug, label, title in (("projects", "Projects", "Projects coming soon"),
                                   ("about", "About", "Amy Park"),
-                                  ("resume", "Résumé", "Experience and capabilities")):
+                                  ("resume", "Résumé", "Amy Park")):
             with self.subTest(section=slug):
                 self.assertIn(f'href="/{slug}/"', self.html("index.html"))
                 view = self.html(f"{slug}/index.html")
@@ -75,7 +75,14 @@ class BriefBuildTests(unittest.TestCase):
                 self.assertIn(f'href="/{slug}/" class="active" aria-current="page">{label}', view)
                 self.assertIn('class="content-col"', view)
         self.assertIn("Selected work will be added here.", self.html("projects/index.html"))
-        self.assertIn("The Dev Brief", self.html("resume/index.html"))
+        resume = self.html("resume/index.html")
+        for anchor in ("professional-summary", "competencies", "professional-experience",
+                       "selected-development-and-systems-projects", "education", "awards-and-publications",
+                       "tools", "languages"):
+            self.assertIn(f'id="{anchor}"', resume)
+            self.assertIn(f'href="#{anchor}"', resume)
+        self.assertIn('href="mailto:', resume)
+        self.assertIn('href="tel:', resume)
 
     def test_publish_then_revert_prunes_article_tags_and_assets(self):
         vision = self.issue("vision", "## An example\n\n![Synthetic diagram](./assets/chart.svg)",

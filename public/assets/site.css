@@ -126,3 +126,6 @@
   .brief-site .shell { display: block; }
   .brief-site .content-col { padding: 0; }
 }
+
+.profile-meta { gap: .35rem 1rem; overflow-wrap: anywhere; }
+.brief-site .prose .profile-entry-meta { margin: -.15rem 0 .55rem; color: var(--ink-muted); font-size: .875rem; }

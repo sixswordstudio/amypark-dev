@@ -259,18 +259,46 @@ class PortfolioPage:
     def intro(self):
         return self.content["intro"]
 
+    @property
+    def sections(self):
+        return self.content.get("sections", ())
+
+    def contents(self):
+        links = "".join(f'<li><a href="#{tag_slug(section["title"])}">{escape(section["title"])}</a></li>'
+                        for section in self.sections)
+        return f'''<aside class="right-rail" aria-label="Résumé contents">
+          <div class="rail-heading">On this page</div><ul class="toc-list">{links}</ul>
+        </aside>'''
+
     def render(self):
         sections = []
-        for section in self.content.get("sections", []):
-            paragraphs = "".join(f'<p>{escape(paragraph)}</p>' for paragraph in section["paragraphs"])
-            sections.append(f'<section><h2>{escape(section["title"])}</h2>{paragraphs}</section>')
-        if self.slug == "resume":
-            sections.append(f'<p><a href="/projects/">Projects</a> · <a href="/">The Dev Brief</a>'
-                            f' · <a href="{KB_PATH}/">Programming Knowledge Base</a></p>')
+        for section in self.sections:
+            heading = escape(section["title"])
+            anchor = tag_slug(section["title"])
+            body = render_profile_text(section)
+            entries = "".join(map(render_profile_entry, section.get("entries", ())))
+            sections.append(f'<section><h2 id="{anchor}">{heading}</h2>{body}{entries}</section>')
+        meta = [f'<span>{escape(self.content.get("meta", "Amy Park"))}</span>']
+        for contact in self.content.get("contacts", ()):
+            meta.append(f'<a href="{escape(contact["url"])}" aria-label="{escape(contact["accessibility"])}">'
+                        f'{escape(contact["label"])}</a>')
         return f'''<div class="breadcrumbs"><span>{escape(self.label)}</span></div>
         <h1 class="page-title">{escape(self.content["title"])}</h1>
-        <div class="page-meta"><span>Amy Park</span></div>
+        <div class="page-meta profile-meta">{"".join(meta)}</div>
         <div class="prose"><p class="issue-deck">{escape(self.intro)}</p>{"".join(sections)}</div>'''
+
+
+def render_profile_text(content):
+    paragraphs = "".join(f'<p>{escape(paragraph)}</p>' for paragraph in content.get("paragraphs", ()))
+    bullets = "".join(f'<li>{escape(bullet)}</li>' for bullet in content.get("bullets", ()))
+    listing = f"<ul>{bullets}</ul>" if bullets else ""
+    return paragraphs + listing
+
+
+def render_profile_entry(entry):
+    metadata = " · ".join(escape(entry[field]) for field in ("organization", "period") if field in entry)
+    detail = f'<p class="profile-entry-meta">{metadata}</p>' if metadata else ""
+    return f'<h3>{escape(entry["title"])}</h3>{detail}{render_profile_text(entry)}'
 
 
 def navigation_link(href, label, css, *, active=False, current=False):
@@ -309,13 +337,14 @@ def render_sidebar(catalog, section, selected):
     </aside>'''
 
 
-def page(title, description, section, body, catalog, *, canonical="", selected="", drawer=False):
+def page(title, description, section, body, catalog, *, canonical="", selected="", drawer=False, context_rail=""):
     canonical_link = f'<link rel="canonical" href="{escape(canonical)}">' if canonical else ""
     active = "brief" if section in ("home", "issue", "archive") else section
     nav = "".join(navigation_link(href, label, "", active=key == active,
                                   current=(section == "home" and key == "brief") or section == key)
                   for key, href, label in SITE_NAV)
-    rail = render_issue_drawer(catalog) if drawer else '<aside class="right-rail" aria-hidden="true"></aside>'
+    rail = render_issue_drawer(catalog) if drawer else context_rail
+    rail = rail or '<aside class="right-rail" aria-hidden="true"></aside>'
     return f'''<!doctype html>
 <html lang="en" data-base-path="{KB_PATH}">
 <head>
@@ -325,7 +354,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
   <meta name="description" content="{escape(description)}">
   {canonical_link}
   <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=portfolio">
-  <link rel="stylesheet" href="/assets/site.css?v=4">
+  <link rel="stylesheet" href="/assets/site.css?v=5">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
   <script src="{KB_PATH}/assets/kb.js?v=portfolio" defer></script>
 </head>
@@ -483,7 +512,8 @@ def build(source, public):
             profile = PortfolioPage(slug, label, portfolio[slug])
             write(stage / slug / "index.html",
                   page(label, profile.intro, slug, profile.render(), catalog,
-                       canonical=f"{canonical_origin}/{slug}/"))
+                       canonical=f"{canonical_origin}/{slug}/",
+                       context_rail=profile.contents() if slug == "resume" else ""))
 
 
         if briefs.exists():

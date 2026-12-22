@@ -23,13 +23,293 @@
     ]
   },
   "resume": {
-    "title": "Experience and capabilities",
-    "intro": "A concise professional profile focused on software development, systems thinking, documentation, and dependable delivery.",
+    "title": "Amy Park",
+    "intro": "Systems development and documentation engineering",
+    "meta": "Oshawa, Ontario",
+    "contacts": [
+      {
+        "label": "905-435-7011",
+        "url": "tel:+19054357011",
+        "accessibility": "Call 905-435-7011"
+      },
+      {
+        "label": "apark25560@gmail.com",
+        "url": "mailto:apark25560@gmail.com",
+        "accessibility": "Email apark25560@gmail.com"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/amy-park-",
+        "accessibility": "Amy Park on LinkedIn"
+      }
+    ],
     "sections": [
       {
-        "title": "Technical writing",
+        "title": "Professional summary",
         "paragraphs": [
-          "I write The Dev Brief and maintain the Programming Knowledge Base, a cross-linked reference for software development and systems design."
+          "Systems-minded developer and documentation professional with seven years of technical-writing and knowledge-management experience in B2B SaaS, IT, security, compliance, telecom construction software, and customer support. Combines formal computer-programming studies with production experience translating complex systems into clear content, building documentation operations, analyzing user behaviour, automating repetitive work, and collaborating with engineers, product managers, designers, security specialists, and auditors. Experienced in remote and cross-functional environments, with a record of improving findability, adoption, handoffs, and trust in business-critical knowledge."
+        ]
+      },
+      {
+        "title": "Competencies",
+        "entries": [
+          {
+            "title": "Systems analysis",
+            "paragraphs": [
+              "Requirements discovery, stakeholder interviews, process mapping, use cases, activity flows, functional and non-functional requirements, feasibility thinking, traceability, and documentation of decisions and dependencies."
+            ]
+          },
+          {
+            "title": "Software development",
+            "paragraphs": [
+              "Object-oriented programming, web development, desktop applications, scripting, APIs, database-backed applications, debugging, version control, and iterative delivery."
+            ]
+          },
+          {
+            "title": "Languages and data",
+            "paragraphs": [
+              "Python, C#, Java, JavaScript and TypeScript, PHP, SQL, HTML, CSS, Markdown, JSON, CSV, PostgreSQL, and relational data modelling."
+            ]
+          },
+          {
+            "title": "Documentation engineering",
+            "paragraphs": [
+              "Docs-as-code, Git and GitHub workflows, information architecture, content models, publishing pipelines, templates, style guides, release notes, API and CLI-oriented content, and knowledge-base governance."
+            ]
+          },
+          {
+            "title": "Technical communication",
+            "paragraphs": [
+              "User guides, standard operating procedures, troubleshooting, onboarding, training modules, compliance evidence, reports, proposals, presentations, in-product text, error messages, tooltips, and video walkthroughs."
+            ]
+          },
+          {
+            "title": "User experience",
+            "paragraphs": [
+              "Plain-language design, progressive disclosure, usability feedback, in-app assistance, content design, search optimization, NPS and knowledge-base analytics, accessibility awareness, and support-debt reduction."
+            ]
+          },
+          {
+            "title": "Security and compliance",
+            "paragraphs": [
+              "IT and security documentation, SOC 2 and SOX-oriented auditor content, GDPR research, access and provisioning procedures, incident and disruption procedures, and controlled publishing to private portals."
+            ]
+          },
+          {
+            "title": "Operations and leadership",
+            "paragraphs": [
+              "Roadmap planning, vendor evaluation and negotiation, steering committees, stakeholder alignment, project coordination, change management, process improvement, training, and work across global time zones."
+            ]
+          },
+          {
+            "title": "Service and communication",
+            "paragraphs": [
+              "Technical support, issue triage, detailed case notes, sensitive client communication, public outreach, event coordination, editorial work, and professional service in high-trust settings."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Professional experience",
+        "entries": [
+          {
+            "title": "Owner",
+            "organization": "Six Sword Studio | Canada, Remote",
+            "period": "March 2021–Present",
+            "bullets": [
+              "Develops and maintains small, high-impact software tools, web services, automations, data systems, and process improvements for internal business and personal project needs.",
+              "Combines systems analysis, software development, documentation, and information architecture to reduce manual work and make project knowledge easier to verify and reuse.",
+              "Current work includes Python and TypeScript web applications, SQL and PostgreSQL data design, PHP coursework applications, documentation systems, and Git-managed project repositories."
+            ]
+          },
+          {
+            "title": "Phone Canvasser",
+            "organization": "Office of the Member of Provincial Parliament | Oshawa, Ontario, Hybrid",
+            "period": "January–February 2025",
+            "bullets": [
+              "Conducted high-volume constituent outreach during a snap election and recorded accurate campaign data for follow-up and analysis.",
+              "Built respectful connections quickly, communicated campaign information clearly, and contributed to broad citywide coverage during the successful re-election campaign."
+            ]
+          },
+          {
+            "title": "UX and Technical Writer",
+            "organization": "Vitruvi Software | Remote",
+            "period": "December 2022–April 2024",
+            "bullets": [
+              "Served as the sole technical writer for a GIS-enabled, end-to-end telecom construction platform, producing user, product, process, project, and internal documentation.",
+              "Created UI text, error messages, tooltips, in-app assistance, release notes, knowledge articles, reports, proposals, forms, templates, slide decks, learning modules, standard operating procedures, and work-method guides.",
+              "Wrote the in-app content style guide for developers and revised the knowledge-base design to align with the product interface.",
+              "Partnered with product managers, engineers, designers, support, marketing, and other stakeholders in an Agile environment; led a steering committee for user-facing content and coordinated NPS activity to prevent duplicated effort.",
+              "Implemented and supported adoption of content, learning, and user-engagement tools, including vendor evaluation and negotiation and developer collaboration.",
+              "Used knowledge-base analytics and user behaviour to identify gaps, plan quarterly improvements, and optimize search; increased search click-through rate by 101 percent year over year.",
+              "Wrote Python scripts and used service APIs to automate release-note and documentation work within existing product-development pipelines.",
+              "Supported quality assurance and user-acceptance testing with release-critical documentation and usability feedback."
+            ]
+          },
+          {
+            "title": "Technical Writer, Trust and Security",
+            "organization": "Shopify | Remote",
+            "period": "May 2018–May 2022",
+            "bullets": [
+              "Wrote and maintained internal and external documentation for IT, security, technology acceleration, and Trust audiences during a period of rapid global growth.",
+              "Created training, onboarding, offboarding, hardware and software support, troubleshooting, provisioning, ownership, disruption, process, and compliance documentation.",
+              "Worked in docs-as-code environments using Markdown, Git, GitHub, command-line tools, VS Code, PDF generation, and private Jekyll publishing.",
+              "Collaborated with security teams and subject-matter experts to prepare SOC 2 and SOX-oriented evidence and auditor-facing explanations; researched GDPR and internal technology structures for compliance reporting.",
+              "Led the migration of a 135-page IT guide from Google Docs into a structured knowledge platform, evaluating GitHub, Guru, and an internal website before selecting and implementing the platform.",
+              "Scaled the knowledge base to approximately 500–550 documents serving more than 250 people across eight globally distributed groups; adoption reached the high 90-percent range and repeat questions decreased.",
+              "Introduced topic ownership, verification status, templates, trust and adoption measures, search reporting, Slack-channel audits, and contributor reporting to make knowledge work visible and maintainable.",
+              "Designed and maintained information hierarchies, reviewed content for product and process changes, and coordinated work across organizations and time zones."
+            ]
+          },
+          {
+            "title": "Technical Support Advisor",
+            "organization": "Shopify | Canada, Remote",
+            "period": "October 2017–May 2018",
+            "bullets": [
+              "Provided technical troubleshooting and business guidance to entrepreneurs operating online stores around the world.",
+              "Triaged technical and account issues, de-escalated difficult conversations, documented cases in Zendesk, and created a repeatable note structure for reliable team handoffs.",
+              "Updated internal administrative records and knowledge resources while representing company values in direct client interactions."
+            ]
+          },
+          {
+            "title": "Funeral Service and Viewing Attendant",
+            "organization": "Service Corporation International | Greater Vancouver, British Columbia",
+            "period": "August 2016–October 2017",
+            "bullets": [
+              "Supported funeral directors and families before, during, and after services with discretion, cultural sensitivity, and careful attention to legal and chain-of-custody documents.",
+              "Prepared chapels and family rooms, operated audio and video systems, maintained detailed notes, and managed service vehicles and ceremonial logistics.",
+              "Worked calmly under time pressure in a high-trust environment requiring professionalism, physical care, safety, and respect for diverse practices."
+            ]
+          },
+          {
+            "title": "Assistant Manager and Technical Support",
+            "organization": "Funk Your Fashion | Nanaimo, British Columbia",
+            "period": "April 2015–May 2016",
+            "bullets": [
+              "Supported operations in a growing small business, trained team members, maintained computer hardware and software, and handled sensitive customer and loss-prevention situations.",
+              "Balanced organization, customer service, troubleshooting, and rapid problem-solving in a dynamic retail environment."
+            ]
+          },
+          {
+            "title": "Raymond D. Cohen Grant Recipient and Canada Cares Tour Coordinator",
+            "organization": "Abilities Magazine and BCS Group | Toronto to Vancouver",
+            "period": "June–August 2014",
+            "bullets": [
+              "Researched and reported on accessible fashion and assistive technology; conducted interviews and photography and supported public relations at an accessibility convention.",
+              "Coordinated a cross-Canada promotional tour, including route planning, scheduling, event records, contact collection, press and municipal outreach, and remote collaboration with the Toronto office.",
+              "Helped implement Google Docs for remote collaboration while travelling and represented the organization to caregivers, care centres, the public, press, and municipal leaders."
+            ]
+          },
+          {
+            "title": "Editorial Intern",
+            "organization": "BCS Group | Toronto, Ontario",
+            "period": "May–August 2014",
+            "bullets": [
+              "Wrote, edited, and proofread content for Abilities, Today's Kids in Motion, Homefront, Rehab and Community Care, and Caregiver Solutions publications.",
+              "Maintained WordPress content and distribution data and provided front-desk, email, filing, subscription, and office-administration support under deadline."
+            ]
+          },
+          {
+            "title": "Professional Photographer",
+            "organization": "Lifetouch and Freelance | Ontario",
+            "period": "2010–2013",
+            "bullets": [
+              "Produced individual and group portraits using studio lighting and camera systems; maintained equipment and cable safety and worked independently and as part of mobile teams.",
+              "Built rapport with children of varied ages and abilities and delivered consistent work in fast-paced school environments."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Selected development and systems projects",
+        "entries": [
+          {
+            "title": "Documentation and Deliverable Systems",
+            "organization": "Six Sword Studio and Durham College",
+            "period": "2025–2026",
+            "bullets": [
+              "Designed reusable systems-analysis project templates that connect intake answers to downstream deliverables, dependencies, evidence, and report destinations.",
+              "Built CSV- and web-driven report interfaces and structured source archives to support requirements, use cases, activity flows, schedules, and project narratives."
+            ]
+          },
+          {
+            "title": "Desktop Game Overlay",
+            "organization": "C# and WPF coursework",
+            "period": "2026",
+            "bullets": [
+              "Built a Windows desktop overlay and progression tracker using C#, WPF, XAML, object-oriented classes, local assets, and live-client service integration; maintained the project in Git."
+            ]
+          },
+          {
+            "title": "Astrology Application and Data Platform",
+            "organization": "Six Sword Studio",
+            "period": "Ongoing",
+            "bullets": [
+              "Develops a full-stack application with Python services, TypeScript and React interface code, SQL migrations, structured domain documentation, automated tests, and operational scripts.",
+              "Explores relational modelling for astrological systems, events, and charts while keeping domain assumptions explicit and traceable."
+            ]
+          },
+          {
+            "title": "Database and Web Coursework",
+            "organization": "Durham College",
+            "period": "2025–2026",
+            "bullets": [
+              "Created database-backed web assignments and exercises using PHP, SQL, HTML, CSS, JavaScript, PostgreSQL, and Git; practised relational design, CRUD workflows, server configuration, validation, and query development.",
+              "Completed object-oriented programming work in C# and Java, including desktop applications, file and CSV handling, class design, debugging, and automated or model-based testing."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Education",
+        "entries": [
+          {
+            "title": "Computer Programming",
+            "organization": "Durham College, Faculty of Business and Information Technology | Oshawa, Ontario",
+            "period": "2025–Present",
+            "bullets": [
+              "Current studies include object-oriented programming, databases, web development, systems development, automation, networking, hardware, mathematics, business, and IT career development.",
+              "College Honour Roll for Winter 2025."
+            ]
+          },
+          {
+            "title": "General Arts and Science Studies",
+            "organization": "Durham College | Oshawa, Ontario",
+            "period": "2025",
+            "bullets": [
+              "Coursework included communications, academic writing, sociology, history, conflict resolution, computer applications, and introductory programming."
+            ]
+          },
+          {
+            "title": "Liberal Studies and English Studies",
+            "organization": "Vancouver Island University | Nanaimo, British Columbia",
+            "period": "Beginning 2013, part-time",
+            "bullets": [
+              "Dean's List for Academic Achievement, 2014; June Jeffries Liberal Studies Scholarship Fund recognition; Kim Moews Award for writing."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Awards and publications",
+        "bullets": [
+          "Raymond D. Cohen Foundation Grant, 2014 — editorial internship and accessibility-media work.",
+          "Kim Moews Award, 2013/2014 — writing award for an analysis of The Road by Cormac McCarthy.",
+          "Dean's List, Vancouver Island University, 2014; Durham College Honour Roll, Winter 2025.",
+          "Published and credited editorial work in BCS Group magazines, including an article for parents of children with special needs.",
+          "Self-published Nowhereland, a book of poetry, after learning Adobe InDesign and managing the print-production process."
+        ]
+      },
+      {
+        "title": "Tools",
+        "paragraphs": [
+          "Git, GitHub, Visual Studio Code, Visual Studio, command-line interfaces, Jira, Zendesk, Figma, WordPress, content-management systems, learning-management systems, Google Workspace, Microsoft Office, Adobe Acrobat, Adobe InDesign, knowledge-base analytics, API clients, and remote collaboration tools."
+        ]
+      },
+      {
+        "title": "Languages",
+        "paragraphs": [
+          "English: expert professional proficiency. French: intermediate reading and writing proficiency."
         ]
       }
     ]
