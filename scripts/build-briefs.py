@@ -277,6 +277,11 @@ class PortfolioPage:
             anchor = profile_anchor(section)
             body = render_profile_text(section)
             entries = "".join(map(render_profile_entry, section.get("entries", ())))
+            if group := section.get("compact_group"):
+                roles = "".join(f'<div>{render_profile_entry(entry, heading_level=4)}</div>'
+                                for entry in group["entries"])
+                entries += (f'<div class="profile-compact-group"><h3>{escape(group["title"])}</h3>'
+                            f'<div class="profile-compact-roles">{roles}</div></div>')
             sections.append(f'<section><h2 id="{anchor}">{heading}</h2>{body}{entries}</section>')
         meta = [f'<span>{escape(self.content.get("meta", "Amy Park"))}</span>']
         for contact in self.content.get("contacts", ()):
@@ -299,11 +304,12 @@ def render_profile_text(content):
     return paragraphs + listing
 
 
-def render_profile_entry(entry):
+def render_profile_entry(entry, *, heading_level=3):
     metadata = " · ".join(escape(entry[field]) for field in ("organization", "period") if field in entry)
     detail = f'<p class="profile-entry-meta">{metadata}</p>' if metadata else ""
     anchor = f' id="{escape(entry["id"])}"' if "id" in entry else ""
-    return f'<h3{anchor}>{escape(entry["title"])}</h3>{detail}{render_profile_text(entry)}'
+    heading = f'<h{heading_level}{anchor}>{escape(entry["title"])}</h{heading_level}>'
+    return heading + detail + render_profile_text(entry)
 
 
 def navigation_link(href, label, css, *, active=False, current=False):
@@ -359,7 +365,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
   <meta name="description" content="{escape(description)}">
   {canonical_link}
   <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=portfolio">
-  <link rel="stylesheet" href="/assets/site.css?v=5">
+  <link rel="stylesheet" href="/assets/site.css?v=6">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
   <script src="{KB_PATH}/assets/kb.js?v=portfolio" defer></script>
 </head>
