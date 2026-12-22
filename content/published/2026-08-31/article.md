@@ -4,6 +4,7 @@ date: 2026-08-31
 title: Documentation Engineering Is Becoming Governance Engineering
 summary: Weekly notes on developer documentation, AI agents, knowledge systems, and why technical writers should be paying attention to the machinery underneath the page.
 tags: ["Governance"]
+description: Why documentation engineering is becoming governance engineering, with permissions-aware retrieval, policy, and independent evidence in docs review.
 ---
 
 *Weekly notes on developer documentation, AI agents, knowledge systems, and why technical writers should be paying attention to the machinery underneath the page.*

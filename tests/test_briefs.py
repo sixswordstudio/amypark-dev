@@ -133,6 +133,38 @@ class BriefBuildTests(unittest.TestCase):
         self.assertEqual(profile["mainEntity"]["name"], "Amy Park")
         self.assertEqual(profile["mainEntity"]["@id"], blog["author"]["@id"])
 
+    def test_archive_and_issues_have_distinct_search_metadata(self):
+        newer = self.issue("newer", "New article text.", date="2026-04-16")
+        newer.write_text(newer.read_text().replace("summary:", "description: A dedicated search description.\nsummary:", 1))
+        self.issue("older", "Old article text.", date="2026-04-15", tags='["Diagrams"]')
+        self.build()
+
+        archive = self.html("briefs/index.html")
+        tagged = self.html("briefs/tags/diagrams/index.html")
+        issue = self.html("briefs/newer/index.html")
+        self.assertIn("<title>Past Issues | The Dev Brief</title>", archive)
+        self.assertIn("<title>Articles Tagged Diagrams | The Dev Brief</title>", tagged)
+        self.assertIn("<title>Example newer | The Dev Brief</title>", issue)
+        self.assertIn('content="A dedicated search description."', issue)
+        self.assertIn('<p class="issue-deck">A synthetic test article.</p>', issue)
+
+        archive_data, tag_data, post = [
+            json.loads(html.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0])
+            for html in (archive, tagged, issue)
+        ]
+        self.assertEqual(archive_data["@type"], "CollectionPage")
+        self.assertEqual(archive_data["url"], "https://amypark.dev/briefs/")
+        self.assertEqual(archive_data["mainEntity"]["numberOfItems"], 2)
+        self.assertEqual([item["name"] for item in archive_data["mainEntity"]["itemListElement"]],
+                         ["Example newer", "Example older"])
+        self.assertEqual(tag_data["mainEntity"]["numberOfItems"], 1)
+        self.assertEqual(post["@type"], "BlogPosting")
+        self.assertEqual(post["headline"], "Example newer")
+        self.assertEqual(post["url"], "https://amypark.dev/briefs/newer/")
+        self.assertEqual(post["description"], "A dedicated search description.")
+        self.assertEqual(post["author"]["name"], "Amy Park")
+        self.assertEqual(post["keywords"], ["Architecture"])
+
     def test_publish_then_revert_prunes_article_tags_and_assets(self):
         vision = self.issue("vision", "## An example\n\n![Synthetic diagram](./assets/chart.svg)",
                             tags='["Architecture", "Diagrams"]', date="2026-04-16")

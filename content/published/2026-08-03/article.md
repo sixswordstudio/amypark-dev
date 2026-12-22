@@ -4,6 +4,7 @@ date: 2026-08-03
 title: AI governance documentation is becoming operational product infrastructure
 summary: The clearest signal this week is that documentation systems are acquiring a second responsibility. They still need to help people understand software, but they must now also govern how automated agents interpret…
 tags: ["Governance"]
+description: How audit trails, approval steps, transparency requirements, and version-matched guidance move AI governance documentation into product operations.
 ---
 
 The clearest signal this week is that documentation systems are acquiring a second responsibility. They still need to help people understand software, but they must now also govern how automated agents interpret, modify, and act upon that software.

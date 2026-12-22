@@ -4,6 +4,7 @@ date: 2026-09-21
 title: The agent reader is no longer hypothetical
 summary: This week produced one of the clearest signals yet about where developer documentation is heading.
 tags: ["AI Agents", "Retrieval"]
+description: How to design for agents as documentation readers, with machine readership analytics, MCP tool documentation, and evidence in docs-as-code.
 ---
 
 This week produced one of the clearest signals yet about where developer documentation is heading.

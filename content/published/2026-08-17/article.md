@@ -4,6 +4,7 @@ date: 2026-08-17
 title: Backstage just showed us what an agent-enabled developer portal actually requires
 summary: For several months, developer documentation has been moving toward machine-readable delivery, AI retrieval, docs-as-code automation, developer portals, and compliance evidence. Those once looked like parallel trends…
 tags: ["AI Agents", "Developer Portals"]
+description: What Backstage reveals about agent-enabled developer portals, including typed documentation, API behaviour checks, provenance, and evidence.
 ---
 
 This week, the most important signal is convergence.

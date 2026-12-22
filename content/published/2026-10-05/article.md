@@ -4,6 +4,7 @@ date: 2026-10-05
 title: Google Docs now exposes review as structured data
 summary: This week’s consequential change is not that agents can write more documentation.
 tags: ["API Design", "Docs as Code"]
+description: What structured reviews in Google Docs mean for documentation workflows, including review evidence, user-interface testing, and source control.
 ---
 
 This week’s consequential change is not that agents can write more documentation.

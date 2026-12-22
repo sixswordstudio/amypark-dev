@@ -4,6 +4,7 @@ date: 2026-10-12
 title: The Evidence Was Missing, Not the Work
 summary: This week, two unrelated software failures exposed a problem that documentation engineers are going to spend a great deal of time solving: the difference between what a system knows, what it can prove, and what it…
 tags: ["Governance", "Verification"]
+description: Why documentation teams need evidence they can verify across the knowledge pipeline, from agent telemetry to developer portal migrations and compliance.
 ---
 
 *This week, two unrelated software failures exposed a problem that documentation engineers are going to spend a great deal of time solving: the difference between what a system knows, what it can prove, and what it actually tells people.*

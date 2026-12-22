@@ -4,6 +4,7 @@ date: 2026-12-07
 title: The invisible readers: what happens when documentation becomes infrastructure for machines?
 summary: On agent readership, synchronized knowledge, evidence-backed reporting, and the increasingly consequential relationship between documentation and software architecture.
 tags: ["AI Agents", "Retrieval", "Verification"]
+description: What machine readership means for developer documentation, from tracking agent use to synchronizing trust content and showing whether evidence is current.
 ---
 
 *On agent readership, synchronized knowledge, evidence-backed reporting, and the increasingly consequential relationship between documentation and software architecture.*

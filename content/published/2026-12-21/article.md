@@ -4,6 +4,7 @@ date: 2026-12-21
 title: The architecture of proof: from documenting software to demonstrating its behaviour
 summary: This week's developments are particularly relevant to the intersection of enterprise technical writing, security governance, and software development.
 tags: ["API Design", "Developer Portals", "Governance", "Security", "Verification"]
+description: How technical documentation makes claims verifiable through compliance evidence, API discovery, OpenAPI serialization, and automated review.
 ---
 
 This week's developments are particularly relevant to the intersection of enterprise technical writing, security governance, and software development.

@@ -4,6 +4,7 @@ date: 2026-10-19
 title: The Policy Is Becoming Part of the Program
 summary: This week, developer documentation moved another step away from being a collection of explanations and toward becoming an enforceable part of software architecture. The interesting question is no longer simply…
 tags: ["Governance", "Security"]
+description: How documentation policies become enforceable through build checks, synchronization, approval workflows, and testable contracts.
 ---
 
 *This week, developer documentation moved another step away from being a collection of explanations and toward becoming an enforceable part of software architecture. The interesting question is no longer simply whether an organization has documented its rules. It is whether the systems performing the work can actually enforce them.*

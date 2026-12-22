@@ -4,6 +4,7 @@ date: 2026-12-14
 title: The self-maintaining documentation system has arrived
 summary: What Mintlify V2, programmatic agent tooling, and increasingly sophisticated developer portals mean for the future of technical writing.
 tags: ["AI Agents", "Docs as Code", "Verification"]
+description: How Mintlify V2 and related tools turn documentation maintenance into an ongoing process, using unanswered questions, change signals, and review.
 ---
 
 *What Mintlify V2, programmatic agent tooling, and increasingly sophisticated developer portals mean for the future of technical writing.*

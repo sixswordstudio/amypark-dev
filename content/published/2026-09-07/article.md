@@ -4,6 +4,7 @@ date: 2026-09-07
 title: The most important documentation feature this week is a feature that prevents information from being read
 summary: There is a point where an information system stops being a library and starts behaving like infrastructure.
 tags: ["Governance", "Retrieval", "Security"]
+description: Why permission-aware retrieval matters in AI documentation, with authorization boundaries, model changes, and reconciliation across knowledge systems.
 ---
 
 There is a point where an information system stops being a library and starts behaving like infrastructure.

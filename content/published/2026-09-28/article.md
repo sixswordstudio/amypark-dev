@@ -4,6 +4,7 @@ date: 2026-09-28
 title: WebMCP turns a documentation site into a browser-local API
 summary: This week, developer documentation crossed an important architectural boundary.
 tags: ["AI Agents", "API Design", "Developer Portals"]
+description: How WebMCP makes documentation a browser-local interface, and why tool descriptions, accessibility, and human and machine navigation need to align.
 ---
 
 This week, developer documentation crossed an important architectural boundary.

@@ -55,7 +55,7 @@ class Article:
     tags: tuple[str, ...]
     markdown: str
     source: Path
-
+    description: str
 
     @property
     def url(self):
@@ -106,8 +106,9 @@ def read_article(path):
         fields[key] = value.strip()
     if fields.get("status") != "published":
         return None
-    if set(fields) != {"status", "date", "title", "summary", "tags"}:
-        raise ValueError("Published front matter requires status, date, title, summary and tags")
+    required = {"status", "date", "title", "summary", "tags"}
+    if not required <= fields.keys() or fields.keys() - required - {"description"}:
+        raise ValueError("Published front matter requires status, date, title, summary and tags, with optional description")
     published = date.fromisoformat(fields["date"])
     if published.isoformat() != fields["date"] or not all((fields["title"], fields["summary"], body.strip())):
         raise ValueError("Use YYYY-MM-DD and provide a title, summary and body")
@@ -118,7 +119,7 @@ def read_article(path):
         raise ValueError("Provide a nonempty JSON array of tag labels")
     if len(set(map(tag_slug, tags))) != len(tags):
         raise ValueError("Each tag in an article needs a unique URL slug")
-    return Article(path.parent.name, fields["title"], published, fields["summary"], tuple(tags), body, path)
+    return Article(path.parent.name, fields["title"], published, fields["summary"], tuple(tags), body, path, fields.get("description") or fields["summary"])
 
 
 def load_articles(source):
@@ -388,7 +389,7 @@ def render_sidebar(catalog, section, selected):
 
 
 def page(title, description, section, body, catalog, *, canonical="", selected="", drawer=False, context_rail="",
-         structured_data=None):
+         structured_data=None, title_suffix="Amy Park"):
     canonical_link = f'<link rel="canonical" href="{escape(canonical)}">' if canonical else ""
     if structured_data:
         payload = json.dumps(structured_data).replace("<", "\\u003c")
@@ -404,7 +405,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{escape(title)} | Amy Park</title>
+  <title>{escape(title)} | {escape(title_suffix)}</title>
   <meta name="description" content="{escape(description)}">
   {canonical_link}
   <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=portfolio">
@@ -463,9 +464,8 @@ def tag_list(tags):
     return '<ul class="tag-list">' + "".join(items) + "</ul>"
 
 
-def render_archive(catalog, selected=""):
+def render_archive(articles, selected=""):
     title = escape(selected) if selected else "Past issues"
-    articles = catalog.tagged(selected) if selected else catalog.ordered
     rows = []
     for article in articles:
         rows.append(f'''<li class="archive-item">
@@ -516,6 +516,63 @@ def feed(articles, domain):
 '''
 
 
+def blog_post_data(article, origin, author):
+    canonical = origin + article.url
+    return {
+        "@type": "BlogPosting",
+        "@id": f"{canonical}#article",
+        "url": canonical,
+        "headline": article.title,
+        "description": article.description,
+        "author": author,
+        "keywords": article.tags,
+        "mainEntityOfPage": canonical,
+        "isPartOf": {"@id": f"{origin}/#the-dev-brief"},
+    }
+
+
+def archive_page(catalog, origin, selected=""):
+    if selected:
+        title = f"Articles Tagged {selected}"
+        description = f"Browse articles tagged {selected} in The Dev Brief archive, listed newest first."
+        path = f"/briefs/tags/{tag_slug(selected)}/"
+        articles = catalog.tagged(selected)
+    else:
+        title = "Past Issues"
+        description = (
+            "Browse The Dev Brief archive by date or topic, with past issues on software development, "
+            "documentation engineering, deployment, and security."
+        )
+        path = "/briefs/"
+        articles = catalog.ordered
+
+    canonical = origin + path
+    collection = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "url": canonical,
+        "name": f"{title} | The Dev Brief",
+        "description": description,
+        "about": {"@id": f"{origin}/#the-dev-brief"},
+        "mainEntity": {
+            "@type": "ItemList",
+            "itemListOrder": "https://schema.org/ItemListOrderDescending",
+            "numberOfItems": len(articles),
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": position,
+                    "name": article.title,
+                    "url": origin + article.url,
+                }
+                for position, article in enumerate(articles, start=1)
+            ],
+        },
+    }
+    return path, page(title, description, "archive", render_archive(articles, selected), catalog,
+                      canonical=canonical, selected=selected, structured_data=collection, title_suffix="The Dev Brief")
+
+
 def render_home(catalog, latest_body, origin, author):
     canonical = f"{origin}/"
     blog = {
@@ -529,16 +586,10 @@ def render_home(catalog, latest_body, origin, author):
     }
     latest = catalog.latest
     if latest:
-        blog["blogPost"] = {
-            "@type": "BlogPosting",
-            "url": origin + latest.url,
-            "headline": latest.title,
-            "description": latest.summary,
-            "author": {"@id": author["@id"]},
-        }
+        blog["blogPost"] = blog_post_data(latest, origin, {"@id": author["@id"]})
         body = render_article(latest, latest_body, catalog, featured=True)
     else:
-        body = render_archive(catalog)
+        body = render_archive(catalog.ordered)
     return page(BRIEF_SEARCH_TITLE, BRIEF_SEARCH_DESCRIPTION, "home", body, catalog,
                 canonical=canonical, drawer=latest is not None, structured_data=blog)
 
@@ -563,6 +614,11 @@ def build(source, public):
     with TemporaryDirectory(prefix=".brief-build-", dir=public.parent) as tmp:
         stage = Path(tmp)
         canonical_origin = f"https://{domain}"
+        portfolio = json.loads((ROOT / "content/portfolio.json").read_text(encoding="utf-8"))
+        person_id = f"{canonical_origin}/resume/#amy-park"
+        author = {"@type": "Person", "@id": person_id, "name": portfolio["about"]["title"],
+                  "url": f"{canonical_origin}/about/"}
+
         latest_body = ""
         for article in catalog.ordered:
             folder = stage / "briefs" / article.slug
@@ -571,19 +627,16 @@ def build(source, public):
             body = render_article(article, article_body, catalog)
             if article is catalog.latest:
                 latest_body = article_body
-            write(folder / "index.html", page(article.title, article.summary, "issue", body, catalog,
-                                               canonical=canonical_origin + article.url))
-        for tag in catalog.tags:
-            body = render_archive(catalog, tag)
-            write(stage / "briefs" / "tags" / tag_slug(tag) / "index.html",
-                  page(tag, f"Issues tagged {tag}", "archive", body, catalog, selected=tag))
-        write(stage / "briefs" / "index.html",
-              page("Past issues", DESCRIPTION, "archive", render_archive(catalog), catalog))
+            post = blog_post_data(article, canonical_origin, author)
+            post["@context"] = "https://schema.org"
+            write(folder / "index.html",
+                  page(article.title, article.description, "issue", body, catalog, canonical=post["url"],
+                       structured_data=post, title_suffix="The Dev Brief"))
+        for tag in ("", *catalog.tags):
+            path, archive = archive_page(catalog, canonical_origin, tag)
+            write(stage / path.lstrip("/") / "index.html", archive)
         write(stage / "briefs" / MANAGED, "")
         write(stage / "briefs" / "feed.xml", feed(catalog.ordered, domain))
-        portfolio = json.loads((ROOT / "content/portfolio.json").read_text(encoding="utf-8"))
-        person_id = f"{canonical_origin}/resume/#amy-park"
-        author = {"@type": "Person", "@id": person_id, "name": portfolio["about"]["title"]}
         write(stage / "index.html", render_home(catalog, latest_body, canonical_origin, author))
         for slug, label in PORTFOLIO_NAV:
             profile = PortfolioPage(slug, label, portfolio[slug])

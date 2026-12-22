@@ -4,6 +4,7 @@ date: 2026-07-20
 title: Canonical documentation is becoming an API
 summary: The most consequential shift this week is that documentation is becoming executable infrastructure for both humans and software agents. The evidence is no longer confined to experimental tools. Google has moved…
 tags: ["API Design", "Docs as Code"]
+description: How canonical documentation becomes an API for people and agents, from repository instructions and versioned specifications to saved documentation filters.
 ---
 
 The most consequential shift this week is that documentation is becoming executable infrastructure for both humans and software agents. The evidence is no longer confined to experimental tools. Google has moved grounded answers over its official developer corpus into general availability, Next.js is bundling version-matched documentation and agent instructions directly into projects, and Google’s spec-driven development tooling is treating persistent Markdown artifacts as part of the software’s operational state. Meanwhile, developer portals and compliance systems are becoming increasingly concerned with measurable ownership, evidence, and policy enforcement rather than merely presenting attractive pages. [Google for Developers](https://developers.google.com/knowledge/release-notes?hl=en)

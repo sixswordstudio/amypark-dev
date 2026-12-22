@@ -4,6 +4,7 @@ date: 2026-07-13
 title: AI agents are turning documentation into an interface
 summary: This week’s strongest signal is not a new static-site generator or a fashionable Markdown extension. It is a deeper change in what documentation is expected to do.
 tags: ["AI Agents", "Developer Portals"]
+description: How AI agents turn documentation into an interface, with equivalence testing, verification-first editing, continuous evidence, and developer portals.
 ---
 
 This week’s strongest signal is not a new static-site generator or a fashionable Markdown extension. It is a deeper change in what documentation is expected to do.

@@ -4,6 +4,7 @@ date: 2026-08-24
 title: Google just made retrieval quality visible
 summary: This week’s most consequential change is subtle but important: documentation platforms are beginning to expose not just content to AI systems, but retrieval quality, authorization boundaries, and operational health…
 tags: ["AI Agents", "Retrieval"]
+description: How Google made retrieval quality visible, and what observable documentation means for AI search, access controls, and developer portals.
 ---
 
 This week’s most consequential change is subtle but important: documentation platforms are beginning to expose not just content to AI systems, but **retrieval quality, authorization boundaries, and operational health as first-class data**.

@@ -4,6 +4,7 @@ date: 2026-07-06
 title: The biggest trend: documentation now has two audiences
 summary: This is the clearest pattern emerging across the industry.
 tags: ["AI Agents", "Docs as Code"]
+description: Why developer documentation now serves people and AI agents, and what that shift changes about docs-as-code, editorial review, and knowledge bases.
 ---
 
 ## 🌊 The biggest trend: documentation now has *two audiences*

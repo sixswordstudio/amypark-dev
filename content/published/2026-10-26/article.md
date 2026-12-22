@@ -4,6 +4,7 @@ date: 2026-10-26
 title: The Documentation System Is Starting to Watch the Product
 summary: This week, the documentation industry moved closer to a long-standing ambition: detecting when software changes, determining which explanations may have become inaccurate, and proposing corrections before users…
 tags: ["Docs as Code", "Verification"]
+description: How documentation can track software changes, identify affected explanations, and make review and maintenance visible to teams.
 ---
 
 *This week, the documentation industry moved closer to a long-standing ambition: detecting when software changes, determining which explanations may have become inaccurate, and proposing corrections before users discover the discrepancy.*

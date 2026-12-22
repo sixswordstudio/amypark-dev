@@ -4,6 +4,7 @@ date: 2026-11-30
 title: When documentation becomes executable, who maintains the instructions?
 summary: The emerging relationship between procedural knowledge, agent orchestration, software contracts, and organizational authority.
 tags: ["Docs as Code", "Governance", "Verification"]
+description: How teams can maintain executable documentation with independent verification, publisher identity, and a review process that handles uncertainty.
 ---
 
 *The emerging relationship between procedural knowledge, agent orchestration, software contracts, and organizational authority.*

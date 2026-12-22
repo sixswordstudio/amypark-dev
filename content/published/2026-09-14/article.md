@@ -4,6 +4,7 @@ date: 2026-09-14
 title: The AI documentation problem is turning into a retrieval architecture problem
 summary: Something important happened this week that is easy to miss if you look at developer-documentation news product by product.
 tags: ["AI Agents", "Retrieval"]
+description: How GitBook, machine readership analytics, and verification tools show that reliable AI documentation depends on retrieval architecture.
 ---
 
 Something important happened this week that is easy to miss if you look at developer-documentation news product by product.

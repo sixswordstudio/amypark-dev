@@ -4,6 +4,7 @@ date: 2026-11-02
 title: The documentation workflow is becoming an autonomous system
 summary: This week brought a substantial change to the economics and architecture of documentation maintenance. GitHub made agentic workflows generally available, introduced shared automations that survive their original…
 tags: ["AI Agents", "Verification"]
+description: How agent-based workflows are changing docs-as-code, from team-owned automation and retrieval to evidence that travels with a documentation change.
 ---
 
 Reporting period: October 26 to November 1, 2026

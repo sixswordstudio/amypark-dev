@@ -4,6 +4,7 @@ date: 2026-11-09
 title: The new problem: who controls the documentation agent?
 summary: The most consequential question for documentation engineering this week is no longer whether AI can generate a useful technical explanation. It is whether an organization can safely allow an agent to investigate…
 tags: ["AI Agents", "Governance", "Security"]
+description: How to govern documentation agents with explicit authority, provenance, review, and evidence that a change is ready to publish.
 ---
 
 The most consequential question for documentation engineering this week is no longer whether AI can generate a useful technical explanation. It is whether an organization can safely allow an agent to investigate product changes, consult internal knowledge, execute tools, and propose updates without confusing access to information with authority to act.

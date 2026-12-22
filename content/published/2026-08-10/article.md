@@ -4,6 +4,7 @@ date: 2026-08-10
 title: Trust documentation just became runtime documentation
 summary: This week’s most important development is not a new documentation framework. It is that several trends we have been following for months have crossed from “interesting architecture” into operational responsibility.
 tags: ["Governance", "Security"]
+description: Why trust documentation needs runtime evidence, and how MCP, authorization models, and schema-driven portals change the documentation lifecycle.
 ---
 
 This week’s most important development is not a new documentation framework. It is that several trends we have been following for months have crossed from “interesting architecture” into **operational responsibility**.

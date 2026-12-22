@@ -4,6 +4,7 @@ date: 2026-11-23
 title: The documentation repository is becoming part of the product's control plane
 summary: The central development worth examining this week is the changing relationship between documentation and software operations.
 tags: ["API Design", "Docs as Code"]
+description: How agent evaluations, risk-sensitive reviews, and event-driven workflows are changing the documentation repository’s role in product operations.
 ---
 
 The central development worth examining this week is the changing relationship between documentation and software operations.
