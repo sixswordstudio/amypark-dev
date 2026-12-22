@@ -311,6 +311,19 @@
           "English: expert professional proficiency. French: intermediate reading and writing proficiency."
         ]
       }
-    ]
+    ],
+    "search": {
+      "title": "Technical Writing & Systems Development Résumé",
+      "description": "Amy Park’s résumé covers technical writing at Shopify and Vitruvi Software, documentation engineering, systems analysis, and software development.",
+      "topics": [
+        "Technical writing",
+        "Documentation engineering",
+        "Systems development",
+        "Systems analysis",
+        "Software development",
+        "Docs-as-code",
+        "Knowledge management"
+      ]
+    }
   }
 }

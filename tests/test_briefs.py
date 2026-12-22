@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -91,6 +92,24 @@ class BriefBuildTests(unittest.TestCase):
         self.assertIn('>LinkedIn</a>', resume)
         self.assertNotIn('href="mailto:', resume)
         self.assertNotIn('href="tel:', resume)
+
+    def test_resume_search_metadata_describes_public_experience(self):
+        self.build()
+        resume = self.html("resume/index.html")
+        self.assertIn("<title>Technical Writing &amp; Systems Development Résumé | Amy Park</title>", resume)
+        self.assertIn("technical writing at Shopify and Vitruvi Software", resume)
+        markup = resume.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
+        page = json.loads(markup)
+        self.assertEqual(page["@type"], "ProfilePage")
+        self.assertEqual(page["url"], "https://amypark.dev/resume/")
+        person = page["mainEntity"]
+        self.assertEqual(person["@type"], "Person")
+        self.assertEqual(person["name"], "Amy Park")
+        self.assertIn("Technical writing", person["knowsAbout"])
+        self.assertIn("Systems development", person["knowsAbout"])
+        self.assertNotIn("email", person)
+        self.assertNotIn("telephone", person)
+        self.assertNotIn("application/ld+json", self.html("about/index.html"))
 
     def test_publish_then_revert_prunes_article_tags_and_assets(self):
         vision = self.issue("vision", "## An example\n\n![Synthetic diagram](./assets/chart.svg)",

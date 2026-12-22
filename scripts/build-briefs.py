@@ -260,6 +260,39 @@ class PortfolioPage:
         return self.content["intro"]
 
     @property
+    def search_title(self):
+        return self.content.get("search", {}).get("title", self.label)
+
+    @property
+    def search_description(self):
+        return self.content.get("search", {}).get("description", self.intro)
+
+    def structured_data(self, canonical):
+        search = self.content.get("search")
+        if not search:
+            return None
+
+        person = {
+            "@type": "Person",
+            "@id": f"{canonical}#amy-park",
+            "name": self.content["title"],
+            "description": self.search_description,
+            "knowsAbout": search["topics"],
+        }
+        profiles = [contact["url"] for contact in self.content.get("contacts", ())
+                    if contact["url"].startswith("https://")]
+        if profiles:
+            person["sameAs"] = profiles
+        return {
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            "url": canonical,
+            "name": f"{self.search_title} | {person['name']}",
+            "description": self.search_description,
+            "mainEntity": person,
+        }
+
+    @property
     def sections(self):
         return self.content.get("sections", ())
 
@@ -348,8 +381,12 @@ def render_sidebar(catalog, section, selected):
     </aside>'''
 
 
-def page(title, description, section, body, catalog, *, canonical="", selected="", drawer=False, context_rail=""):
+def page(title, description, section, body, catalog, *, canonical="", selected="", drawer=False, context_rail="",
+         structured_data=None):
     canonical_link = f'<link rel="canonical" href="{escape(canonical)}">' if canonical else ""
+    if structured_data:
+        payload = json.dumps(structured_data).replace("<", "\\u003c")
+        canonical_link += f'\n  <script type="application/ld+json">{payload}</script>'
     active = "brief" if section in ("home", "issue", "archive") else section
     nav = "".join(navigation_link(href, label, "", active=key == active,
                                   current=(section == "home" and key == "brief") or section == key)
@@ -521,10 +558,12 @@ def build(source, public):
         portfolio = json.loads((ROOT / "content/portfolio.json").read_text(encoding="utf-8"))
         for slug, label in PORTFOLIO_NAV:
             profile = PortfolioPage(slug, label, portfolio[slug])
+            canonical = f"{canonical_origin}/{slug}/"
             write(stage / slug / "index.html",
-                  page(label, profile.intro, slug, profile.render(), catalog,
-                       canonical=f"{canonical_origin}/{slug}/",
-                       context_rail=profile.contents() if slug == "resume" else ""))
+                  page(profile.search_title, profile.search_description, slug, profile.render(), catalog,
+                       canonical=canonical, context_rail=profile.contents() if slug == "resume" else "",
+                       structured_data=profile.structured_data(canonical)))
+
 
 
         if briefs.exists():
