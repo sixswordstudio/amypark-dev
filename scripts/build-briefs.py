@@ -56,6 +56,7 @@ class Article:
     markdown: str
     source: Path
     description: str
+    margin_notes: dict[str, str]
 
     @property
     def url(self):
@@ -119,7 +120,20 @@ def read_article(path):
         raise ValueError("Provide a nonempty JSON array of tag labels")
     if len(set(map(tag_slug, tags))) != len(tags):
         raise ValueError("Each tag in an article needs a unique URL slug")
-    return Article(path.parent.name, fields["title"], published, fields["summary"], tuple(tags), body, path, fields.get("description") or fields["summary"])
+    notes_file = path.with_name("margin-notes.json")
+    margin_notes = {}
+    if notes_file.exists():
+        if notes_file.is_symlink():
+            raise ValueError("Margin notes must be a local JSON file")
+        margin_notes = json.loads(notes_file.read_text(encoding="utf-8"))
+        if not isinstance(margin_notes, dict) or not all(
+            paragraph.strip() and isinstance(note, str) and note.strip()
+            for paragraph, note in margin_notes.items()
+        ):
+            raise ValueError("Margin notes must map matching paragraphs to nonempty text")
+
+    return Article(path.parent.name, fields["title"], published, fields["summary"], tuple(tags),
+                   body, path, fields.get("description") or fields["summary"], margin_notes)
 
 
 def load_articles(source):
@@ -217,7 +231,7 @@ def render_body(article, catalog, output, public, domain):
         return urlunsplit(("", "", resolved, url.query, url.fragment))
 
     try:
-        body = render(article.markdown, resolve)
+        body = render(article.markdown, resolve, margin_notes=article.margin_notes)
     except (ValueError, ElementTree.ParseError) as exc:
         raise ValueError(f"{article.source}: {exc}") from exc
     intro = f"<p>{escape(article.summary)}</p>"
@@ -384,7 +398,7 @@ def render_sidebar(catalog, section, selected):
 
 
 def page(title, description, section, body, catalog, *, canonical="", selected="", context_rail="",
-         structured_data=None, title_suffix="Amy Park"):
+         structured_data=None, title_suffix="Amy Park", margin_notes=False):
     canonical_link = f'<link rel="canonical" href="{escape(canonical)}">' if canonical else ""
     if structured_data:
         payload = json.dumps(structured_data).replace("<", "\\u003c")
@@ -395,6 +409,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
                   for key, href, label in SITE_NAV)
     resume = section == "resume"
     resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link", current=resume)
+    note_script = '<script src="/assets/margin-notes.js" defer></script>' if margin_notes else ""
     rail = context_rail or '<aside class="right-rail" aria-hidden="true"></aside>'
     return f'''<!doctype html>
 <html lang="en" data-base-path="{KB_PATH}">
@@ -404,10 +419,11 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
   <title>{escape(title)} | {escape(title_suffix)}</title>
   <meta name="description" content="{escape(description)}">
   {canonical_link}
-  <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=resume-nav">
-  <link rel="stylesheet" href="/assets/site.css?v=7">
+  <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=brass">
+  <link rel="stylesheet" href="/assets/site.css?v=8">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
   <script src="{KB_PATH}/assets/kb.js?v=portfolio" defer></script>
+  {note_script}
 </head>
 <body class="brief-site{" resume-site" if resume else ""}">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -430,7 +446,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
       </div>
     </div>
   </header>
-  <div class="shell">
+  <div class="shell{" margin-notes-shell" if margin_notes else ""}">
     {render_sidebar(catalog, section, selected)}
     {rail}
     <main class="content-col" id="main">{body}</main>
@@ -570,7 +586,8 @@ def render_home(catalog, latest_body, origin, author):
     else:
         body = render_archive(catalog.ordered)
     return page(BRIEF_SEARCH_TITLE, BRIEF_SEARCH_DESCRIPTION, "home", body, catalog,
-                canonical=canonical, structured_data=blog)
+                canonical=canonical, structured_data=blog,
+                margin_notes=bool(latest and latest.margin_notes))
 
 
 def write(path, content):
@@ -596,7 +613,7 @@ def refresh_knowledge_base_header(public):
         header = header.replace('id="search-trigger" class="search-trigger" type="button"',
                                 'id="search-trigger" class="search-trigger" type="button" aria-label="Search Knowledge Base"',
                                 1)
-        header = header.replace(f'{KB_PATH}/assets/kb.css"', f'{KB_PATH}/assets/kb.css?v=resume-nav"', 1)
+        header = header.replace(f'{KB_PATH}/assets/kb.css"', f'{KB_PATH}/assets/kb.css?v=brass"', 1)
         write(path, header + separator + content)
 
 
@@ -633,7 +650,7 @@ def build(source, public):
             post["@context"] = "https://schema.org"
             write(folder / "index.html",
                   page(article.title, article.description, "issue", body, catalog, canonical=post["url"],
-                       structured_data=post, title_suffix="The Dev Brief"))
+                       structured_data=post, title_suffix="The Dev Brief", margin_notes=bool(article.margin_notes)))
         for tag in ("", *catalog.tags):
             path, archive = archive_page(catalog, canonical_origin, tag)
             write(stage / path.lstrip("/") / "index.html", archive)

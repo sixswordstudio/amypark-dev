@@ -1,0 +1,6 @@
+{
+  "This week's central concept is **verifiability by design**: building documentation systems in which important claims can be investigated, tested, and traced back to their supporting evidence.": "If your docs say a system does something, give readers a way to check.",
+  "A standardized discovery endpoint establishes a known location at which software can obtain information about available APIs.": "Think of it as a directory that software can find at a predictable address.",
+  "An empty diff communicates that there are no changes. An unavailable diff communicates that the system cannot display the changes.": "A blank screen can mean two things. Either nothing changed, or the app couldn’t show you what changed.",
+  "Evidence does not necessarily establish every claim to which it appears relevant. The mapping preserves the reasoning explaining why a particular artifact supports a particular assertion.": "A file attached to a claim isn’t proof on its own. Keep a record of what the file shows and how it backs up the claim."
+}

@@ -106,17 +106,27 @@ a:hover { text-decoration: underline; }
 
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .resume-link {
-  padding: 5px 11px;
-  border: 1px solid var(--accent);
-  border-radius: 8px;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 600;
+  padding: 5px 10px;
+  border: 1px solid #ae9356;
+  border-radius: 3px;
+  background: #eadbb3;
+  color: #4c3518;
+  box-shadow: inset 0 1px #f7edcf, 0 1px 2px #20130824;
+  font: 700 .875rem/1.6 "Baskerville", Georgia, serif;
   white-space: nowrap;
 }
 .resume-link:hover, .resume-link[aria-current] {
-  background: var(--accent-soft);
+  background: #dfc992;
   text-decoration: none;
+}
+[data-theme="dark"] .resume-link {
+  border-color: #9b7c42;
+  background: #43341f;
+  color: #f1da9d;
+  box-shadow: inset 0 1px #a888475c, 0 1px 2px #120c09a6;
+}
+[data-theme="dark"] .resume-link:hover, [data-theme="dark"] .resume-link[aria-current] {
+  background: #584322;
 }
 .search-label-short { display: none; }
 .search-trigger {
@@ -158,7 +168,12 @@ a:hover { text-decoration: underline; }
   max-width: 1440px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr) 260px;
+  --sidebar-width: 280px;
+  --rail-width: 260px;
+  --reading-width: 820px;
+  --reading-gutter: 48px;
+  --rail-gutter: 18px;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--rail-width);
   min-height: calc(100vh - 58px);
 }
 
@@ -259,8 +274,8 @@ a:hover { text-decoration: underline; }
 
 /* Main Reading Column */
 .content-col {
-  padding: 36px 48px 80px;
-  max-width: 820px;
+  padding: 36px var(--reading-gutter) 80px;
+  max-width: var(--reading-width);
   width: 100%;
   margin: 0 auto;
 }
@@ -472,7 +487,7 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: 
 /* Right Rail (TOC + Local Concept Graph) */
 .right-rail {
   border-left: 1px solid var(--border);
-  padding: 24px 18px 48px;
+  padding: 24px var(--rail-gutter) 48px;
   position: sticky;
   top: 58px;
   height: calc(100vh - 58px);

@@ -138,6 +138,24 @@ class BriefBuildTests(unittest.TestCase):
         self.assertEqual(blog["blogPost"]["url"], "https://amypark.dev/briefs/launch/")
         self.assertEqual(blog["author"]["url"], "https://amypark.dev/resume/")
 
+    def test_margin_notes_follow_matching_paragraph_on_only_the_annotated_issue(self):
+        article = self.issue("annotated", "An **important** paragraph.\n\nAnother paragraph.", date="2026-04-16")
+        self.issue("older", "An older issue.", date="2026-04-15")
+        notes = article.with_name("margin-notes.json")
+        notes.write_text(json.dumps({"An **important** paragraph.": "The basic idea <explained>."}))
+        self.build()
+
+        for output in ("index.html", "briefs/annotated/index.html"):
+            html = self.html(output)
+            self.assertIn('<div class="annotated-paragraph"><p>An <strong>important</strong> paragraph.</p>'
+                          '<aside class="margin-note" aria-label="In plain English">The basic idea &lt;explained&gt;.</aside>',
+                          html)
+            self.assertIn('src="/assets/margin-notes.js"', html)
+        self.assertNotIn('class="margin-note"', self.html("briefs/older/index.html"))
+        self.assertNotIn("margin-notes.js", self.html("briefs/older/index.html"))
+        notes.write_text(json.dumps({"A missing paragraph.": "An orphaned note."}))
+        self.assertIn("Margin note paragraph does not match", self.build(succeeds=False).stderr)
+
     def test_archive_and_issues_have_distinct_search_metadata(self):
         newer = self.issue("newer", "New article text.", date="2026-04-16")
         newer.write_text(newer.read_text().replace("summary:", "description: A dedicated search description.\nsummary:", 1))

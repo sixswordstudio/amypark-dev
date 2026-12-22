@@ -48,12 +48,13 @@ def cells(row, tag, inline):
     ) + "</tr>"
 
 
-def render(markdown, link):
+def render(markdown, link, *, margin_notes=None):
     """Render blocks and escape raw HTML. Asset resolution belongs to the caller."""
     lines = [line.strip() for line in markdown.splitlines()]
     originals = markdown.splitlines()
     out = []
     headings = set()
+    unused_notes = dict(margin_notes or {})
 
     def inline(text):
         return render_inline(text, link)
@@ -134,5 +135,15 @@ def render(markdown, link):
             while i < len(lines) and not starts_block(i):
                 paragraph.append(lines[i])
                 i += 1
-            out.append(f'<p>{inline(" ".join(paragraph))}</p>')
+            plain = " ".join(paragraph)
+            paragraph_html = f"<p>{inline(plain)}</p>"
+            if note := unused_notes.pop(plain, None):
+                paragraph_html = (
+                    f'<div class="annotated-paragraph">{paragraph_html}'
+                    f'<aside class="margin-note" aria-label="In plain English">{html.escape(note)}</aside></div>'
+                )
+            out.append(paragraph_html)
+    if unused_notes:
+        missing = next(iter(unused_notes))
+        raise ValueError(f"Margin note paragraph does not match the article: {missing!r}")
     return "\n".join(out)
