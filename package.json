@@ -5,7 +5,8 @@
   "description": "Amy Park portfolio",
   "main": "server.js",
   "scripts": {
-    "build": "echo build",
+    "build": "python3 scripts/build-briefs.py",
+    "test": "python3 -m unittest discover -s tests",
     "start": "node server.js",
     "sync:kb": "bash scripts/sync-kb.sh"
   },

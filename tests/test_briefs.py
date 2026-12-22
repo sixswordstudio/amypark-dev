@@ -1,0 +1,139 @@
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0L10 10"/></svg>'
+
+
+class BriefBuildTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.source = self.root / "content/published"
+        self.source.mkdir(parents=True)
+        self.public = self.root / "public"
+        self.kb = self.public / "KnowledgeBase/Programming/index.html"
+        self.kb.parent.mkdir(parents=True)
+        self.kb.write_text("Knowledge Base fixture")
+
+    def issue(self, slug, markdown, status="published", tags='["Architecture"]', date="2026-04-15"):
+        article = self.source / slug / "article.md"
+        article.parent.mkdir(exist_ok=True)
+        article.write_text(
+            f'---\nstatus: {status}\ntitle: Example {slug}\ndate: {date}\n'
+            f'summary: A synthetic test article.\ntags: {tags}\n---\n{markdown}\n',
+            encoding="utf-8",
+        )
+        return article
+
+    def diagram(self, source, name, svg=SVG):
+        diagram = source.parent / "assets" / name
+        diagram.parent.mkdir(exist_ok=True)
+        diagram.write_text(svg, encoding="utf-8")
+        return diagram
+
+    def build(self, succeeds=True):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/build-briefs.py"),
+             "--source", str(self.source), "--public", str(self.public)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode == 0, succeeds, result.stderr)
+        self.assertEqual(self.kb.read_text(), "Knowledge Base fixture")
+        return result
+
+    def html(self, relative):
+        return (self.public / relative).read_text(encoding="utf-8")
+
+    def test_empty_site_and_unpublished_issues(self):
+        self.issue("case-mismatch", "PRIVATE_STATUS_FIXTURE", status="Published")
+        unmarked = self.issue("missing-status", "PRIVATE_MISSING_STATUS")
+        unmarked.write_text(unmarked.read_text().replace("status: published\n", "", 1))
+        self.build()
+        self.assertIn("No articles have been published yet.", self.html("index.html"))
+        self.assertIn("Topics appear with the first article.", self.html("briefs/index.html"))
+        self.assertFalse((self.public / "briefs/case-mismatch").exists())
+        self.assertFalse((self.public / "briefs/missing-status").exists())
+        for href in ("/briefs/", "/KnowledgeBase/Programming/"):
+            self.assertIn(f'href="{href}"', self.html("index.html"))
+        self.assertEqual(ElementTree.parse(self.public / "briefs/feed.xml").findall("./channel/item"), [])
+
+    def test_publish_then_revert_prunes_article_tags_and_assets(self):
+        vision = self.issue("vision", "## An example\n\n![Synthetic diagram](./assets/chart.svg)",
+                            tags='["Architecture", "Diagrams"]', date="2026-04-16")
+        approved_diagram = self.diagram(vision, "chart.svg")
+        self.diagram(vision, "unused.svg")
+        self.issue("related", "[Read the example](../vision/article.md#an-example)\n\n"
+                            "[Knowledge Base](/KnowledgeBase/Programming/)\n\n<script>escaped</script>")
+        draft = self.issue("review", "![Draft](assets/private.svg)", status="draft")
+        self.diagram(draft, "private.svg")
+        (draft.parent / "raw-export.txt").write_text("PRIVATE_RAW_FIXTURE")
+        (self.source / "loose.md").write_text("PRIVATE_LOOSE_FIXTURE")
+
+        self.build()
+        view = self.html("briefs/vision/index.html")
+        self.assertIn('<figure><img src="/briefs/vision/assets/chart.svg"', view)
+        self.assertIn('id="an-example"', view)
+        home = self.html("index.html")
+        self.assertIn('<h1>Example vision</h1>', home)
+        self.assertIn('src="/briefs/vision/assets/chart.svg"', home)
+        self.assertIn('href="https://amypark.dev/briefs/vision/"', home)
+        self.assertIn('href="/briefs/related/"><span>Older issue</span>', home)
+        self.assertNotIn("Newer issue", home)
+        self.assertIn('href="/briefs/vision/"><span>Newer issue</span>', self.html("briefs/related/index.html"))
+        self.assertEqual(home.split('<div class="prose">')[1].split('<footer')[0],
+                         view.split('<div class="prose">')[1].split('<footer')[0])
+        self.assertEqual((self.public / "briefs/vision/assets/chart.svg").read_bytes(),
+                         approved_diagram.read_bytes())
+        self.assertIn('href="/briefs/vision/#an-example"', self.html("briefs/related/index.html"))
+        self.assertIn("&lt;script&gt;", self.html("briefs/related/index.html"))
+        self.assertIn("Example vision", self.html("briefs/tags/diagrams/index.html"))
+        self.assertIn("Example vision", self.html("briefs/feed.xml"))
+        self.assertFalse((self.public / "briefs/review").exists())
+        self.assertFalse(any(self.public.rglob("*.md")))
+        for name in ("private.svg", "unused.svg", "raw-export.txt"):
+            self.assertFalse(any(self.public.rglob(name)))
+
+        vision.write_text(vision.read_text().replace("status: published", "status: draft", 1))
+        self.build()
+        related = self.html("briefs/related/index.html")
+        self.assertIn("Read the example", related)
+        self.assertNotIn('href="/briefs/vision/', related)
+        self.assertFalse((self.public / "briefs/vision").exists())
+        self.assertFalse((self.public / "briefs/tags/diagrams").exists())
+        for output in ("index.html", "briefs/index.html", "briefs/feed.xml",
+                       "briefs/tags/architecture/index.html"):
+            self.assertNotIn("Example vision", self.html(output))
+        self.assertFalse(any(self.public.rglob("chart.svg")))
+        self.assertTrue(approved_diagram.is_file())
+
+    def test_rejects_asset_escape_and_active_svg(self):
+        draft = self.issue("review", "In review", status="draft")
+        secret = self.diagram(draft, "private.svg")
+        article = self.issue("article", "![Draft](../review/assets/private.svg)")
+        self.assertIn("Images must live", self.build(succeeds=False).stderr)
+        article = self.issue("article", "![Draft](assets/example.svg)")
+        asset = article.parent / "assets/example.svg"
+        asset.parent.mkdir()
+        asset.symlink_to(secret)
+        self.assertIn("Missing or linked asset", self.build(succeeds=False).stderr)
+        asset.unlink()
+        self.diagram(article, "example.svg", SVG.replace("<path", '<script/><path'))
+        self.assertIn("Unsupported SVG element", self.build(succeeds=False).stderr)
+        self.assertFalse((self.public / "briefs").exists())
+
+    def test_legacy_tree_requires_relocation(self):
+        draft = self.public / "briefs/raw-export.txt"
+        draft.parent.mkdir()
+        draft.write_text("Original bytes")
+        self.assertIn("Archive any existing public/briefs", self.build(succeeds=False).stderr)
+        self.assertEqual(draft.read_text(), "Original bytes")
+
+
+if __name__ == "__main__":
+    unittest.main()

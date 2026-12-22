@@ -21,6 +21,12 @@ jobs:
       - name: Check out the site
         uses: actions/checkout@v5
 
+      - name: Test the brief generator
+        run: python3 -m unittest discover -s tests
+
+      - name: Build The Dev Brief
+        run: python3 scripts/build-briefs.py
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
