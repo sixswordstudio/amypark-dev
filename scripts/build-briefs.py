@@ -257,6 +257,8 @@ def issue_navigation(older, newer):
 def page(title, description, section, body, reading=False, canonical=""):
     nav = []
     for item, href, label in NAV:
+        if section == "home" and item == "briefs":
+            label = "Archive"
         current = ' aria-current="page"' if item == section else ""
         nav.append(f'<a href="{href}"{current}>{label}</a>')
     main_class = "wrap reading" if reading else "wrap"
@@ -269,15 +271,17 @@ def page(title, description, section, body, reading=False, canonical=""):
   <title>{escape(title)} | Amy Park</title>
   <meta name="description" content="{escape(description)}">
   {canonical_link}
-  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/brief-theme.js"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=2">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="wordmark" href="/">amypark.dev</a>
+      <a class="wordmark" href="/">amypark<span>.</span>dev</a>
       <nav class="primary-nav" aria-label="Primary">{" ".join(nav)}</nav>
+      <button class="theme-button" type="button" hidden>Dark</button>
     </div>
   </header>
   <main class="{main_class}" id="main">
@@ -327,6 +331,23 @@ def render_archive(catalog, selected=""):
       <section aria-labelledby="archive-title"><h2 id="archive-title">Issues by date</h2>{listing}</section>
     </div>'''
 
+
+def render_issue_drawer(catalog):
+    issues = "".join(
+        f'<li><a href="{article.url}">{date_label(article)}<span>{escape(article.title)}</span></a></li>'
+        for article in catalog.ordered[1:]
+    )
+    listing = f'<ol class="drawer-issues">{issues}</ol>' if issues else ""
+    return f'''
+    <aside class="issue-rail" aria-label="Past issues">
+      <details class="issue-drawer">
+        <summary>Past issues</summary>
+        <div class="drawer-content">
+          <a class="drawer-archive" href="/briefs/">Full archive and tags</a>
+          {listing}
+        </div>
+      </details>
+    </aside>'''
 
 
 def feed(articles, domain):
@@ -382,7 +403,8 @@ def build(source, public):
         write(stage / "briefs" / MANAGED, "")
         write(stage / "briefs" / "feed.xml", feed(catalog.ordered, domain))
         if latest := catalog.latest:
-            body = render_article(latest, latest_body, catalog, featured=True)
+            feature = render_article(latest, latest_body, catalog, featured=True)
+            body = f'<div class="feature-layout">{render_issue_drawer(catalog)}{feature}</div>'
             home = page("The Dev Brief", latest.summary, "home", body, reading=True,
                         canonical=canonical_origin + latest.url)
         else:

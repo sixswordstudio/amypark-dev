@@ -81,6 +81,11 @@ class BriefBuildTests(unittest.TestCase):
         self.assertIn('id="an-example"', view)
         home = self.html("index.html")
         self.assertIn('<h1>Example vision</h1>', home)
+        drawer = home.split('<details class="issue-drawer">', 1)[1].split('</details>', 1)[0]
+        self.assertIn('href="/briefs/related/"', drawer)
+        self.assertIn('href="/briefs/">Full archive and tags', drawer)
+        self.assertNotIn('/briefs/vision/', drawer)
+        self.assertNotIn('issue-drawer', view)
         self.assertIn('src="/briefs/vision/assets/chart.svg"', home)
         self.assertIn('href="https://amypark.dev/briefs/vision/"', home)
         self.assertIn('href="/briefs/related/"><span>Older issue</span>', home)
