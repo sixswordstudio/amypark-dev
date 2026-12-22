@@ -65,7 +65,7 @@ class BriefBuildTests(unittest.TestCase):
 
     def test_portfolio_pages_use_shared_navigation(self):
         self.build()
-        for slug, label, title in (("projects", "Projects", "Selected work"),
+        for slug, label, title in (("projects", "Projects", "Projects coming soon"),
                                   ("about", "About", "Amy Park"),
                                   ("resume", "Résumé", "Experience and capabilities")):
             with self.subTest(section=slug):
@@ -74,7 +74,7 @@ class BriefBuildTests(unittest.TestCase):
                 self.assertIn(f'<h1 class="page-title">{title}</h1>', view)
                 self.assertIn(f'href="/{slug}/" class="active" aria-current="page">{label}', view)
                 self.assertIn('class="content-col"', view)
-        self.assertIn("SixSword Remote", self.html("projects/index.html"))
+        self.assertIn("Selected work will be added here.", self.html("projects/index.html"))
         self.assertIn("The Dev Brief", self.html("resume/index.html"))
 
     def test_publish_then_revert_prunes_article_tags_and_assets(self):

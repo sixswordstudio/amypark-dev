@@ -126,7 +126,3 @@
   .brief-site .shell { display: block; }
   .brief-site .content-col { padding: 0; }
 }
-
-.portfolio-projects { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
-.portfolio-card:hover { transform: none; border-color: var(--border); }
-.portfolio-card h2 a { color: var(--accent); }

@@ -265,23 +265,12 @@ class PortfolioPage:
             paragraphs = "".join(f'<p>{escape(paragraph)}</p>' for paragraph in section["paragraphs"])
             sections.append(f'<section><h2>{escape(section["title"])}</h2>{paragraphs}</section>')
         if self.slug == "resume":
-            sections.append(f'<p><a href="/projects/">Selected work</a> · <a href="/">The Dev Brief</a>'
+            sections.append(f'<p><a href="/projects/">Projects</a> · <a href="/">The Dev Brief</a>'
                             f' · <a href="{KB_PATH}/">Programming Knowledge Base</a></p>')
-        cards = []
-        for project in self.content.get("items", []):
-            title = escape(project["title"])
-            if url := project.get("url"):
-                title = f'<a href="{escape(url)}">{title}</a>'
-            topics = escape(" · ".join(project["topics"]))
-            cards.append(f'''<article class="topic-card portfolio-card">
-              <h2>{title}</h2><p>{escape(project["description"])}</p><div class="topic-card-meta">{topics}</div>
-            </article>''')
-        projects = '<div class="topic-grid portfolio-projects">' + "".join(cards) + "</div>" if cards else ""
         return f'''<div class="breadcrumbs"><span>{escape(self.label)}</span></div>
         <h1 class="page-title">{escape(self.content["title"])}</h1>
         <div class="page-meta"><span>Amy Park</span></div>
-        <div class="prose"><p class="issue-deck">{escape(self.intro)}</p>{"".join(sections)}</div>
-        {projects}'''
+        <div class="prose"><p class="issue-deck">{escape(self.intro)}</p>{"".join(sections)}</div>'''
 
 
 def navigation_link(href, label, css, *, active=False, current=False):
