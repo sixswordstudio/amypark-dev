@@ -24,6 +24,9 @@ IMAGE_FILE = r"[A-Za-z0-9][A-Za-z0-9._-]*\.(?:svg|png|jpe?g|webp|gif|avif)"
 MANAGED = ".dev-brief-generated"
 DESCRIPTION = "Writing on software development, documentation systems, deployment, and security."
 KB_PATH = "/KnowledgeBase/Programming"
+PORTFOLIO_NAV = (("projects", "Projects"), ("about", "About"), ("resume", "Résumé"))
+SITE_NAV = (("brief", "/", "The Dev Brief"), ("kb", f"{KB_PATH}/", "Knowledge Base"),
+            *((slug, f"/{slug}/", label) for slug, label in PORTFOLIO_NAV))
 SVG_NS = "{http://www.w3.org/2000/svg}"
 SVG_TAGS = set("svg g defs title desc path rect circle ellipse line polyline polygon text tspan "
                "marker clipPath linearGradient radialGradient stop use pattern mask".split())
@@ -246,13 +249,61 @@ def issue_navigation(older, newer):
     return f'<nav class="issue-nav" aria-label="Issue navigation">{"".join(links)}</nav>'
 
 
+@dataclass(frozen=True)
+class PortfolioPage:
+    slug: str
+    label: str
+    content: dict
+
+    @property
+    def intro(self):
+        return self.content["intro"]
+
+    def render(self):
+        sections = []
+        for section in self.content.get("sections", []):
+            paragraphs = "".join(f'<p>{escape(paragraph)}</p>' for paragraph in section["paragraphs"])
+            sections.append(f'<section><h2>{escape(section["title"])}</h2>{paragraphs}</section>')
+        if self.slug == "resume":
+            sections.append(f'<p><a href="/projects/">Selected work</a> · <a href="/">The Dev Brief</a>'
+                            f' · <a href="{KB_PATH}/">Programming Knowledge Base</a></p>')
+        cards = []
+        for project in self.content.get("items", []):
+            title = escape(project["title"])
+            if url := project.get("url"):
+                title = f'<a href="{escape(url)}">{title}</a>'
+            topics = escape(" · ".join(project["topics"]))
+            cards.append(f'''<article class="topic-card portfolio-card">
+              <h2>{title}</h2><p>{escape(project["description"])}</p><div class="topic-card-meta">{topics}</div>
+            </article>''')
+        projects = '<div class="topic-grid portfolio-projects">' + "".join(cards) + "</div>" if cards else ""
+        return f'''<div class="breadcrumbs"><span>{escape(self.label)}</span></div>
+        <h1 class="page-title">{escape(self.content["title"])}</h1>
+        <div class="page-meta"><span>Amy Park</span></div>
+        <div class="prose"><p class="issue-deck">{escape(self.intro)}</p>{"".join(sections)}</div>
+        {projects}'''
+
+
+def navigation_link(href, label, css, *, active=False, current=False):
+    css = " ".join(filter(None, (css, "active" if active else "")))
+    classes = f' class="{css}"' if css else ""
+    state = ' aria-current="page"' if current else ""
+    return f'<a href="{href}"{classes}{state}>{label}</a>'
+
+
 def render_sidebar(catalog, section, selected):
+    if section in dict(PORTFOLIO_NAV):
+        links = "".join(navigation_link(href, label, "sidebar-home", active=key == section,
+                                        current=key == section)
+                        for key, href, label in SITE_NAV if key in dict(PORTFOLIO_NAV))
+        return f'''<aside id="kb-sidebar" class="sidebar" aria-label="Portfolio navigation">
+          <div class="sidebar-eyebrow">Portfolio</div>
+          {links}
+        </aside>'''
     links = []
     for href, label, active in (("/", "Latest issue", section == "home"),
                                 ("/briefs/", "All issues", section == "archive" and not selected)):
-        css = "sidebar-home active" if active else "sidebar-home"
-        current = ' aria-current="page"' if active else ""
-        links.append(f'<a class="{css}" href="{href}"{current}>{label}</a>')
+        links.append(navigation_link(href, label, "sidebar-home", active=active, current=active))
     tags = []
     for tag in catalog.tags:
         state = ' class="active" aria-current="page"' if tag == selected else ""
@@ -265,14 +316,16 @@ def render_sidebar(catalog, section, selected):
       {"".join(links)}
       <div class="sidebar-eyebrow brief-topics-heading">Browse by tag</div>
       {topics}
-      <a class="sidebar-home brief-mobile-kb" href="{KB_PATH}/">Knowledge Base</a>
       <a class="sidebar-home brief-rss" href="/briefs/feed.xml">RSS feed</a>
     </aside>'''
 
 
 def page(title, description, section, body, catalog, *, canonical="", selected="", drawer=False):
     canonical_link = f'<link rel="canonical" href="{escape(canonical)}">' if canonical else ""
-    current = ' aria-current="page"' if section == "home" else ""
+    active = "brief" if section in ("home", "issue", "archive") else section
+    nav = "".join(navigation_link(href, label, "", active=key == active,
+                                  current=(section == "home" and key == "brief") or section == key)
+                  for key, href, label in SITE_NAV)
     rail = render_issue_drawer(catalog) if drawer else '<aside class="right-rail" aria-hidden="true"></aside>'
     return f'''<!doctype html>
 <html lang="en" data-base-path="{KB_PATH}">
@@ -282,10 +335,10 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
   <title>{escape(title)} | Amy Park</title>
   <meta name="description" content="{escape(description)}">
   {canonical_link}
-  <link rel="stylesheet" href="{KB_PATH}/assets/kb.css">
-  <link rel="stylesheet" href="/assets/site.css?v=3">
+  <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=portfolio">
+  <link rel="stylesheet" href="/assets/site.css?v=4">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
-  <script src="{KB_PATH}/assets/kb.js" defer></script>
+  <script src="{KB_PATH}/assets/kb.js?v=portfolio" defer></script>
 </head>
 <body class="brief-site">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -296,8 +349,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
         <a class="wordmark" href="/">amypark<span class="wordmark-dot">.</span>dev</a>
       </div>
       <nav class="primary-nav" aria-label="Primary">
-        <a href="/" class="active"{current}>The Dev Brief</a>
-        <a href="{KB_PATH}/">Knowledge Base</a>
+        {nav}
       </nav>
       <div class="header-actions">
         <button id="search-trigger" class="search-trigger" type="button" aria-label="Search Knowledge Base">
@@ -437,6 +489,13 @@ def build(source, public):
         else:
             home = page("The Dev Brief", DESCRIPTION, "home", render_archive(catalog), catalog)
         write(stage / "index.html", home)
+        portfolio = json.loads((ROOT / "content/portfolio.json").read_text(encoding="utf-8"))
+        for slug, label in PORTFOLIO_NAV:
+            profile = PortfolioPage(slug, label, portfolio[slug])
+            write(stage / slug / "index.html",
+                  page(label, profile.intro, slug, profile.render(), catalog,
+                       canonical=f"{canonical_origin}/{slug}/"))
+
 
         if briefs.exists():
             briefs.rename(stage / "previous")
@@ -447,6 +506,10 @@ def build(source, public):
                 (stage / "previous").rename(briefs)
             raise
         (stage / "index.html").replace(public / "index.html")
+        for slug, _ in PORTFOLIO_NAV:
+            destination = public / slug
+            destination.mkdir(exist_ok=True)
+            (stage / slug / "index.html").replace(destination / "index.html")
     return len(catalog.ordered)
 
 

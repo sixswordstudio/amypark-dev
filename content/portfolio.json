@@ -1,0 +1,66 @@
+{
+  "projects": {
+    "title": "Selected work",
+    "intro": "Software projects, systems experiments, and practical tools.",
+    "items": [
+      {
+        "title": "Amy’s Education Station",
+        "description": "A private semester control room that turns deadlines, recurring work, and concierge reports into a calmer academic rhythm.",
+        "topics": ["Product system", "Interface", "D1 data"]
+      },
+      {
+        "title": "SixSword Remote",
+        "description": "An appliance-like OBS controller designed for the nervous minutes before going live: four scenes, one broadcast chain, no dashboard theatre.",
+        "topics": ["React", "Node", "OBS control"]
+      },
+      {
+        "title": "See Me Now",
+        "description": "An early safety-system concept using simulated vehicle and rider telemetry to anticipate conflict and make the invisible impossible to miss.",
+        "topics": ["Systems design", "Telemetry", "Concept"]
+      },
+      {
+        "title": "The Dev Brief",
+        "description": "A Markdown publication about software development, documentation systems, deployment, and security. Issues are organized by date and topic.",
+        "topics": ["Python", "Markdown", "GitHub Pages"],
+        "url": "/"
+      }
+    ]
+  },
+  "about": {
+    "title": "Amy Park",
+    "intro": "Programmer, systems thinker, and the writer behind The Dev Brief.",
+    "sections": [
+      {
+        "title": "About this site",
+        "paragraphs": [
+          "amypark.dev brings together my technical writing, selected software projects, professional experience, and the ideas I want to keep developing in public.",
+          "The Dev Brief is the editorial side of the site: a Markdown-based archive about software development, documentation systems, deployment, security, and the work in between."
+        ]
+      },
+      {
+        "title": "Point of view",
+        "paragraphs": [
+          "I move between code, systems, storytelling, and visual design. The common thread is simple: take something tangled, understand what matters, and give it a shape people can use."
+        ]
+      }
+    ]
+  },
+  "resume": {
+    "title": "Experience and capabilities",
+    "intro": "A concise professional profile focused on software development, systems thinking, documentation, and dependable delivery.",
+    "sections": [
+      {
+        "title": "Selected software work",
+        "paragraphs": [
+          "My work includes a semester planning tool, an OBS controller built with React and Node, and a safety-system concept using simulated telemetry."
+        ]
+      },
+      {
+        "title": "Technical writing",
+        "paragraphs": [
+          "I write The Dev Brief and maintain the Programming Knowledge Base, a cross-linked reference for software development and systems design."
+        ]
+      }
+    ]
+  }
+}

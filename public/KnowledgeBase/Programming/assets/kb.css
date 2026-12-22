@@ -552,6 +552,8 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: 
 .search-item-desc { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
 .search-empty { padding: 20px; text-align: center; color: var(--ink-faint); font-size: 13.5px; }
 
+.mobile-site-nav { display: none; }
+
 @media (max-width: 1120px) {
   .shell { grid-template-columns: 260px minmax(0, 1fr); }
   .right-rail { display: none; }
@@ -572,5 +574,6 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: 
     box-shadow: 8px 0 30px rgba(0,0,0,0.2);
   }
   .sidebar.open { display: block; }
+  .mobile-site-nav { display: block; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
   .content-col { padding: 24px 20px 64px; }
 }

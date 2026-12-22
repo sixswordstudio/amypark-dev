@@ -22,7 +22,29 @@
   const menuBtn = document.getElementById('menu-toggle');
   const sidebar = document.getElementById('kb-sidebar');
   if (menuBtn && sidebar) {
-    menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+    menuBtn.setAttribute('aria-controls', sidebar.id);
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.addEventListener('click', () => {
+      const open = sidebar.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    const pathKey = (link) => link.pathname.replace(/\/$/, '');
+    const sidebarPaths = new Set([...sidebar.querySelectorAll('a')].map(pathKey));
+    const mobileNav = document.createElement('nav');
+    mobileNav.className = 'mobile-site-nav';
+    mobileNav.setAttribute('aria-label', 'More on amypark.dev');
+    const label = document.createElement('div');
+    label.className = 'sidebar-eyebrow';
+    label.textContent = 'amypark.dev';
+    mobileNav.append(label);
+    for (const link of document.querySelectorAll('.primary-nav a')) {
+      if (sidebarPaths.has(pathKey(link))) continue;
+      const item = link.cloneNode(true);
+      item.classList.add('sidebar-home');
+      mobileNav.append(item);
+    }
+    if (mobileNav.children.length > 1) sidebar.prepend(mobileNav);
   }
 
   document.querySelectorAll('[data-copy]').forEach((btn) => {

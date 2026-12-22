@@ -14,7 +14,7 @@
 .brief-site .sidebar { grid-column: 1; grid-row: 1; }
 .brief-site .content-col { grid-column: 2; grid-row: 1; min-width: 0; }
 .brief-site .right-rail { grid-column: 3; grid-row: 1; }
-.brief-site .brief-mobile-kb, .brief-search-short { display: none; }
+.brief-search-short { display: none; }
 .brief-topics-heading { margin-top: 1.3rem; }
 .brief-site-topics { padding-left: 0; }
 .brief-site-topics a {
@@ -113,7 +113,6 @@
 }
 @media (max-width: 820px) {
   .brief-site .content-col, .brief-site .issue-rail { grid-column: 1; }
-  .brief-site .brief-mobile-kb { display: block; margin-top: .8rem; }
 }
 @media (max-width: 510px) {
   .brief-site .header-inner { gap: .45rem; padding-inline: .75rem; }
@@ -127,3 +126,7 @@
   .brief-site .shell { display: block; }
   .brief-site .content-col { padding: 0; }
 }
+
+.portfolio-projects { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.portfolio-card:hover { transform: none; border-color: var(--border); }
+.portfolio-card h2 a { color: var(--accent); }

@@ -63,6 +63,20 @@ class BriefBuildTests(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.html("index.html"))
         self.assertEqual(ElementTree.parse(self.public / "briefs/feed.xml").findall("./channel/item"), [])
 
+    def test_portfolio_pages_use_shared_navigation(self):
+        self.build()
+        for slug, label, title in (("projects", "Projects", "Selected work"),
+                                  ("about", "About", "Amy Park"),
+                                  ("resume", "Résumé", "Experience and capabilities")):
+            with self.subTest(section=slug):
+                self.assertIn(f'href="/{slug}/"', self.html("index.html"))
+                view = self.html(f"{slug}/index.html")
+                self.assertIn(f'<h1 class="page-title">{title}</h1>', view)
+                self.assertIn(f'href="/{slug}/" class="active" aria-current="page">{label}', view)
+                self.assertIn('class="content-col"', view)
+        self.assertIn("SixSword Remote", self.html("projects/index.html"))
+        self.assertIn("The Dev Brief", self.html("resume/index.html"))
+
     def test_publish_then_revert_prunes_article_tags_and_assets(self):
         vision = self.issue("vision", "## An example\n\n![Synthetic diagram](./assets/chart.svg)",
                             tags='["Architecture", "Diagrams"]', date="2026-04-16")
