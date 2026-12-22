@@ -23,11 +23,7 @@ SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 IMAGE_FILE = r"[A-Za-z0-9][A-Za-z0-9._-]*\.(?:svg|png|jpe?g|webp|gif|avif)"
 MANAGED = ".dev-brief-generated"
 DESCRIPTION = "Writing on software development, documentation systems, deployment, and security."
-NAV = (
-    ("home", "/", "The Dev Brief"),
-    ("briefs", "/briefs/", "Past issues"),
-    ("kb", "/KnowledgeBase/Programming/", "Knowledge Base"),
-)
+KB_PATH = "/KnowledgeBase/Programming"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 SVG_TAGS = set("svg g defs title desc path rect circle ellipse line polyline polygon text tspan "
                "marker clipPath linearGradient radialGradient stop use pattern mask".split())
@@ -222,20 +218,16 @@ def render_body(article, catalog, output, public, domain):
 
 
 def render_article(article, body, catalog, *, featured=False):
-    label = "Latest issue" if featured else "The Dev Brief"
-    heading_class = "page-heading issue-heading featured" if featured else "page-heading issue-heading"
-    headline = escape(article.title)
-    if featured and ": " in article.title:
-        main_title, subtitle = article.title.split(": ", 1)
-        headline = f'{escape(main_title)}: <span>{escape(subtitle)}</span>'
-    permalink = f'<a href="{article.url}" rel="bookmark">Issue permalink</a>' if featured else ""
+    label = "Latest issue" if featured else "Issue"
+    permalink = (f'<span aria-hidden="true">·</span><a href="{article.url}" rel="bookmark">Issue permalink</a>'
+                 if featured else "")
     return f'''
     <article>
-      <header class="{heading_class}">
-        <p class="issue-label">{label}<span aria-hidden="true">·</span>{date_label(article)}</p>
-        <h1>{headline}</h1>
+      <header>
+        <div class="breadcrumbs"><span>The Dev Brief</span><span>/</span><span>{label}</span></div>
+        <h1 class="page-title">{escape(article.title)}</h1>
+        <div class="page-meta">{date_label(article)}{permalink}</div>
         <p class="issue-deck">{escape(article.summary)}</p>
-        {permalink}
       </header>
       <div class="prose">{body}</div>
       <footer class="issue-footer">
@@ -254,42 +246,82 @@ def issue_navigation(older, newer):
     return f'<nav class="issue-nav" aria-label="Issue navigation">{"".join(links)}</nav>'
 
 
-def page(title, description, section, body, reading=False, canonical=""):
-    nav = []
-    for item, href, label in NAV:
-        if section == "home" and item == "briefs":
-            label = "Archive"
-        current = ' aria-current="page"' if item == section else ""
-        nav.append(f'<a href="{href}"{current}>{label}</a>')
-    main_class = "wrap reading" if reading else "wrap"
+def render_sidebar(catalog, section, selected):
+    links = []
+    for href, label, active in (("/", "Latest issue", section == "home"),
+                                ("/briefs/", "All issues", section == "archive" and not selected)):
+        css = "sidebar-home active" if active else "sidebar-home"
+        current = ' aria-current="page"' if active else ""
+        links.append(f'<a class="{css}" href="{href}"{current}>{label}</a>')
+    tags = []
+    for tag in catalog.tags:
+        state = ' class="active" aria-current="page"' if tag == selected else ""
+        tags.append(f'<li><a href="/briefs/tags/{tag_slug(tag)}/"{state}>{escape(tag)}'
+                    f'<span class="topic-count">{len(catalog.tagged(tag))}</span></a></li>')
+    topics = ('<ul class="note-list brief-site-topics">' + "".join(tags) + "</ul>" if tags
+              else '<p class="brief-empty-topics">Topics appear with the first article.</p>')
+    return f'''<aside id="kb-sidebar" class="sidebar" aria-label="The Dev Brief navigation">
+      <div class="sidebar-eyebrow">The Dev Brief</div>
+      {"".join(links)}
+      <div class="sidebar-eyebrow brief-topics-heading">Browse by tag</div>
+      {topics}
+      <a class="sidebar-home brief-mobile-kb" href="{KB_PATH}/">Knowledge Base</a>
+      <a class="sidebar-home brief-rss" href="/briefs/feed.xml">RSS feed</a>
+    </aside>'''
+
+
+def page(title, description, section, body, catalog, *, canonical="", selected="", drawer=False):
     canonical_link = f'<link rel="canonical" href="{escape(canonical)}">' if canonical else ""
+    current = ' aria-current="page"' if section == "home" else ""
+    rail = render_issue_drawer(catalog) if drawer else '<aside class="right-rail" aria-hidden="true"></aside>'
     return f'''<!doctype html>
-<html lang="en">
+<html lang="en" data-base-path="{KB_PATH}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(title)} | Amy Park</title>
   <meta name="description" content="{escape(description)}">
   {canonical_link}
-  <script src="/assets/brief-theme.js"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=2">
+  <link rel="stylesheet" href="{KB_PATH}/assets/kb.css">
+  <link rel="stylesheet" href="/assets/site.css?v=3">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
+  <script src="{KB_PATH}/assets/kb.js" defer></script>
 </head>
-<body>
+<body class="brief-site">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap header-row">
-      <a class="wordmark" href="/">amypark<span>.</span>dev</a>
-      <nav class="primary-nav" aria-label="Primary">{" ".join(nav)}</nav>
-      <button class="theme-button" type="button" hidden>Dark</button>
+    <div class="header-inner">
+      <div class="brand-group">
+        <button id="menu-toggle" class="menu-btn" type="button" aria-controls="kb-sidebar" aria-label="Toggle navigation">☰</button>
+        <a class="wordmark" href="/">amypark<span class="wordmark-dot">.</span>dev</a>
+      </div>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="/" class="active"{current}>The Dev Brief</a>
+        <a href="{KB_PATH}/">Knowledge Base</a>
+      </nav>
+      <div class="header-actions">
+        <button id="search-trigger" class="search-trigger" type="button" aria-label="Search Knowledge Base">
+          <span class="brief-search-full">Search concepts…</span><span class="brief-search-short">Search</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <button id="theme-toggle" class="theme-btn" type="button">Dark</button>
+      </div>
     </div>
   </header>
-  <main class="{main_class}" id="main">
-    {body}
-  </main>
-  <footer class="site-footer">
-    <div class="wrap footer-row"><span>Amy Park</span><a href="/briefs/feed.xml">RSS feed</a></div>
-  </footer>
+  <div class="shell{" brief-feature-shell" if drawer else ""}">
+    {render_sidebar(catalog, section, selected)}
+    {rail}
+    <main class="content-col" id="main">{body}</main>
+  </div>
+  <div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search Knowledge Base">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <input id="search-input" type="search" aria-label="Search concepts" placeholder="Search concepts…" autocomplete="off">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
 </body>
 </html>
 '''
@@ -300,18 +332,15 @@ def date_label(article):
     return f'<time datetime="{article.date.isoformat()}">{date_text}</time>'
 
 
-def tag_list(tags, current=""):
+def tag_list(tags):
     items = []
     for tag in tags:
-        active = ' aria-current="page"' if tag == current else ""
-        items.append(f'<li><a href="/briefs/tags/{tag_slug(tag)}/"{active}>{escape(tag)}</a></li>')
+        items.append(f'<li><a href="/briefs/tags/{tag_slug(tag)}/">{escape(tag)}</a></li>')
     return '<ul class="tag-list">' + "".join(items) + "</ul>"
 
 
 def render_archive(catalog, selected=""):
     title = escape(selected) if selected else "Past issues"
-    all_issues = '<a class="return-link" href="/briefs/">All issues</a>' if selected else ""
-    topics = tag_list(catalog.tags, selected) if catalog.tags else "<p>Topics appear with the first article.</p>"
     articles = catalog.tagged(selected) if selected else catalog.ordered
     rows = []
     for article in articles:
@@ -325,11 +354,10 @@ def render_archive(catalog, selected=""):
         </li>''')
     listing = ('<ol class="archive-items">' + "".join(rows) + "</ol>" if rows
                else '<p class="empty">No articles have been published yet.</p>')
-    return f'''<header class="page-heading archive-heading">{all_issues}<h1>{title}</h1></header>
-    <div class="archive">
-      <aside class="topics" aria-labelledby="topics-title"><h2 id="topics-title">Browse by tag</h2>{topics}</aside>
-      <section aria-labelledby="archive-title"><h2 id="archive-title">Issues by date</h2>{listing}</section>
-    </div>'''
+    return f'''<div class="breadcrumbs"><span>The Dev Brief</span><span>/</span><span>Archive</span></div>
+    <h1 class="page-title">{title}</h1>
+    <div class="page-meta">Issues by date</div>
+    {listing}'''
 
 
 def render_issue_drawer(catalog):
@@ -339,7 +367,7 @@ def render_issue_drawer(catalog):
     )
     listing = f'<ol class="drawer-issues">{issues}</ol>' if issues else ""
     return f'''
-    <aside class="issue-rail" aria-label="Past issues">
+    <aside class="right-rail issue-rail" aria-label="Past issues">
       <details class="issue-drawer">
         <summary>Past issues</summary>
         <div class="drawer-content">
@@ -392,23 +420,22 @@ def build(source, public):
             body = render_article(article, article_body, catalog)
             if article is catalog.latest:
                 latest_body = article_body
-            write(folder / "index.html", page(article.title, article.summary, "briefs", body, reading=True,
+            write(folder / "index.html", page(article.title, article.summary, "issue", body, catalog,
                                                canonical=canonical_origin + article.url))
         for tag in catalog.tags:
             body = render_archive(catalog, tag)
             write(stage / "briefs" / "tags" / tag_slug(tag) / "index.html",
-                  page(tag, f"Issues tagged {tag}", "briefs", body, reading=True))
+                  page(tag, f"Issues tagged {tag}", "archive", body, catalog, selected=tag))
         write(stage / "briefs" / "index.html",
-              page("Past issues", DESCRIPTION, "briefs", render_archive(catalog), reading=True))
+              page("Past issues", DESCRIPTION, "archive", render_archive(catalog), catalog))
         write(stage / "briefs" / MANAGED, "")
         write(stage / "briefs" / "feed.xml", feed(catalog.ordered, domain))
         if latest := catalog.latest:
-            feature = render_article(latest, latest_body, catalog, featured=True)
-            body = f'<div class="feature-layout">{render_issue_drawer(catalog)}{feature}</div>'
-            home = page("The Dev Brief", latest.summary, "home", body, reading=True,
-                        canonical=canonical_origin + latest.url)
+            body = render_article(latest, latest_body, catalog, featured=True)
+            home = page("The Dev Brief", latest.summary, "home", body, catalog,
+                        canonical=canonical_origin + latest.url, drawer=True)
         else:
-            home = page("The Dev Brief", DESCRIPTION, "home", render_archive(catalog), reading=True)
+            home = page("The Dev Brief", DESCRIPTION, "home", render_archive(catalog), catalog)
         write(stage / "index.html", home)
 
         if briefs.exists():
