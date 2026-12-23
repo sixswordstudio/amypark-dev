@@ -484,7 +484,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
     resume = section == "resume"
     resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link", current=resume)
     note_script = '<script src="/assets/margin-notes.js" defer></script>' if margin_notes else ""
-    resume_assets = """<link rel="stylesheet" href="/assets/resume.css?v=3">
+    resume_assets = """<link rel="stylesheet" href="/assets/resume.css?v=4">
   <script src="/assets/resume.js?v=5" defer></script>""" if resume else ""
     rail = '<aside class="right-rail" aria-hidden="true"></aside>'
     return f'''<!doctype html>

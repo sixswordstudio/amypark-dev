@@ -82,13 +82,18 @@
 [data-highlight="compliance"] { --topic-colour: var(--compliance, #536745); }
 
 .resume-topic-count {
-  margin-inline-start: .4em;
+  display: inline-block;
+  inline-size: 3ch;
+  block-size: 1em;
+  margin-inline-start: .35em;
   color: var(--topic-colour);
   font-size: .74rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: end;
+  vertical-align: middle;
 }
-.resume-topic-count:empty { display: none; }
 .resume-filter-status {
   position: absolute;
   width: 1px;
