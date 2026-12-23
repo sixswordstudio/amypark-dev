@@ -81,14 +81,22 @@
 .resume-topics [data-topic="compliance"],
 [data-highlight="compliance"] { --topic-colour: var(--compliance, #536745); }
 
-.resume-filter-status {
-  margin: .2rem 0 0 5.75rem;
-  color: var(--ink-muted);
-  font-size: .72rem;
+.resume-topic-count {
+  margin-inline-start: .4em;
+  color: var(--topic-colour);
+  font-size: .74rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  line-height: 1.35;
 }
-.resume-filter-status:empty { display: none; }
+.resume-topic-count:empty { display: none; }
+.resume-filter-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 #resume-edition-panel { min-width: 0; }
 .resume-role-compact { padding-block: .7rem .8rem; }
 .resume-role-compact::before { top: 1.08rem; }
@@ -129,7 +137,7 @@
     justify-items: start;
     column-gap: 1rem;
   }
-  .resume-filter-status { margin: .35rem 0 0; }
+  .resume-topics { grid-template-columns: max-content minmax(0, max-content); }
 }
 @media screen {
   .resume-controls[hidden],

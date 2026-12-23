@@ -66,13 +66,16 @@ class ResumeReader {
   updateHighlights() {
     const topic = this.topic.dataset.topic;
     this.panel.dataset.highlight = topic;
-    for (const button of this.topics) {
-      button.setAttribute('aria-pressed', button === this.topic);
-    }
-
     const matches = this.evidence.filter(item =>
       !item.closest('[hidden]') && item.dataset.evidence.split(' ').includes(topic)
     ).length;
+    for (const button of this.topics) {
+      const selected = button === this.topic;
+      button.setAttribute('aria-pressed', selected);
+      const count = button.querySelector('.resume-topic-count');
+      if (count) count.textContent = selected ? String(matches) : '';
+    }
+
     const label = matches === 1 ? 'match' : 'matches';
     this.status.textContent = topic === 'all' ? '' : `${matches} ${label}`;
   }

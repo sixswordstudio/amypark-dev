@@ -143,6 +143,8 @@ class BriefBuildTests(unittest.TestCase):
         self.assertNotIn('href="mailto:', resume)
         self.assertNotIn('href="tel:', resume)
         self.assertIn('class="resume-controls" hidden', resume)
+        self.assertIn('data-topic="all" aria-pressed="true">All</button>', resume)
+        self.assertEqual(resume.count('class="resume-topic-count" aria-hidden="true"'), 3)
         self.assertIn('data-edition="chronological"', resume)
         self.assertIn('data-edition="career"', resume)
         self.assertIn('data-edition="passion-projects"', resume)
@@ -153,7 +155,7 @@ class BriefBuildTests(unittest.TestCase):
             self.assertIn(f'data-career-order="{rank}"><h3>{title}</h3>', resume)
         self.assertIn('data-editions="passion-projects side-quests"><h3>Desktop Game Overlay', resume)
         self.assertIn('data-evidence="documentation">English: expert professional proficiency.', resume)
-        self.assertIn('src="/assets/resume.js?v=4"', resume)
+        self.assertIn('src="/assets/resume.js?v=5"', resume)
         self.assertNotIn('/assets/resume.js', self.html("index.html"))
 
     def test_resume_search_metadata_describes_public_experience(self):

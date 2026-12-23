@@ -275,7 +275,7 @@ RESUME_EDITIONS = (
     ("passion-projects", "Passion projects"), ("side-quests", "Side quests"),
 )
 RESUME_TOPICS = (
-    ("all", "All"), ("technical", "Technical"),
+    ("technical", "Technical"),
     ("documentation", "Documentation"), ("compliance", "Audit &amp; compliance"),
 )
 
@@ -338,9 +338,13 @@ class ResumePage:
             f'<button type="button" data-edition="{key}">{label}</button>'
             for key, label in RESUME_EDITIONS
         )
-        topics = "".join(
-            f'<button type="button" data-topic="{key}" aria-pressed="{str(key == "all").lower()}">{label}</button>'
-            for key, label in RESUME_TOPICS
+        topics = (
+            '<button type="button" data-topic="all" aria-pressed="true">All</button>'
+            + "".join(
+                f'<button type="button" data-topic="{key}" aria-pressed="false">{label}'
+                '<span class="resume-topic-count" aria-hidden="true"></span></button>'
+                for key, label in RESUME_TOPICS
+            )
         )
         return f'''<div class="resume-controls" hidden>
           <div class="resume-control-row">
@@ -480,8 +484,8 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
     resume = section == "resume"
     resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link", current=resume)
     note_script = '<script src="/assets/margin-notes.js" defer></script>' if margin_notes else ""
-    resume_assets = """<link rel="stylesheet" href="/assets/resume.css?v=2">
-  <script src="/assets/resume.js?v=4" defer></script>""" if resume else ""
+    resume_assets = """<link rel="stylesheet" href="/assets/resume.css?v=3">
+  <script src="/assets/resume.js?v=5" defer></script>""" if resume else ""
     rail = '<aside class="right-rail" aria-hidden="true"></aside>'
     return f'''<!doctype html>
 <html lang="en" data-base-path="{KB_PATH}">
