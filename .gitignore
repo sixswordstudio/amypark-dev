@@ -6,3 +6,5 @@ __pycache__/
 /public/briefs/
 /public/index.html
 /public/resume/index.html
+/public/sitemap.xml
+/public/robots.txt

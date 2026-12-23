@@ -64,6 +64,31 @@ class BriefBuildTests(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.html("index.html"))
         self.assertEqual(ElementTree.parse(self.public / "briefs/feed.xml").findall("./channel/item"), [])
 
+    def test_discovery_files_and_knowledge_base_metadata(self):
+        concept = self.kb.parent / "react/topics/index.html"
+        concept.parent.mkdir(parents=True)
+        body = ('<main><p>General context that should not replace the concept anchor.</p>'
+                '<h2 id="concept-anchor">Concept Anchor</h2>'
+                '<p>A React component takes <code>props</code> &amp; returns a JSX tree.</p></main>')
+        concept.write_text('<head><meta name="description" content="Old description"></head>' + body)
+        self.issue("verified", "A published issue.")
+        self.issue("draft", "A private draft.", status="draft")
+        self.build()
+
+        url = "https://amypark.dev/KnowledgeBase/Programming/react/topics/"
+        rendered = concept.read_text()
+        self.assertEqual(rendered.partition("</head>")[2], body)
+        self.assertIn(f'rel="canonical" href="{url}"', rendered)
+        self.assertIn('content="A React component takes props &amp; returns a JSX tree."', rendered)
+        urls = {node.text for node in ElementTree.parse(self.public / "sitemap.xml").findall(".//{*}loc")}
+        self.assertIn(url, urls)
+        self.assertIn("https://amypark.dev/", urls)
+        self.assertIn("https://amypark.dev/resume/", urls)
+        self.assertIn("https://amypark.dev/briefs/verified/", urls)
+        self.assertNotIn("https://amypark.dev/briefs/draft/", urls)
+        self.assertTrue(all(url.startswith("https://amypark.dev/") for url in urls))
+        self.assertEqual(self.html("robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: https://amypark.dev/sitemap.xml\n")
+
     def test_resume_and_knowledge_base_use_right_header_link(self):
         self.kb.write_text('''''''''<header class="site-header">
       <nav class="primary-nav">

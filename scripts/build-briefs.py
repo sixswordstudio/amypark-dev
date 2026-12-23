@@ -17,6 +17,7 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 from xml.etree import ElementTree
 
 from brief_markdown import render
+from site_seo import update_knowledge_metadata, write_discovery_files
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
@@ -696,6 +697,10 @@ def build(source, public):
         destination.mkdir(exist_ok=True)
         (stage / "resume/index.html").replace(destination / "index.html")
         refresh_knowledge_base_header(public)
+        knowledge_pages = update_knowledge_metadata(public, public / KB_PATH.lstrip("/"), canonical_origin)
+        published_pages = [public / "index.html", destination / "index.html", *briefs.rglob("index.html"),
+                           *knowledge_pages]
+        write_discovery_files(public, canonical_origin, published_pages)
     return len(catalog.ordered)
 
 
