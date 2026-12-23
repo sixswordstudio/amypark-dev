@@ -20,7 +20,7 @@ def emphasis(text):
     return re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
 
 
-def render_inline(text, link):
+def render_inline(text, link, image_sizes):
     parts = []
     previous = 0
     for token in INLINE.finditer(text):
@@ -31,8 +31,12 @@ def render_inline(text, link):
         elif image_url is not None:
             if not alt.strip():
                 raise ValueError("Provide alternative text for each image")
-            src = html.escape(link(image_url.strip("<>"), image=True))
-            parts.append(f'<img src="{src}" alt="{html.escape(alt)}" loading="lazy">')
+            src = link(image_url.strip("<>"), image=True)
+            dimensions = ""
+            if size := image_sizes.get(src):
+                width, height = size
+                dimensions = f' width="{width}" height="{height}"'
+            parts.append(f'<img src="{html.escape(src)}" alt="{html.escape(alt)}" loading="lazy"{dimensions}>')
         else:
             dest = link(href.strip("<>"))
             text_label = emphasis(label)
@@ -48,7 +52,7 @@ def cells(row, tag, inline):
     ) + "</tr>"
 
 
-def render(markdown, link, *, margin_notes=None):
+def render(markdown, link, *, margin_notes=None, image_sizes=None):
     """Render blocks and escape raw HTML. Asset resolution belongs to the caller."""
     lines = [line.strip() for line in markdown.splitlines()]
     originals = markdown.splitlines()
@@ -56,9 +60,11 @@ def render(markdown, link, *, margin_notes=None):
     headings = set()
     unused_notes = dict(margin_notes or {})
     linked_notes = set()
+    if image_sizes is None:
+        image_sizes = {}
 
     def inline(text):
-        return render_inline(text, link)
+        return render_inline(text, link, image_sizes)
 
     def table_at(index):
         return index + 1 < len(lines) and "|" in lines[index] and TABLE_RULE.fullmatch(lines[index + 1])
@@ -130,7 +136,7 @@ def render(markdown, link, *, margin_notes=None):
             while i < len(lines) and lines[i].startswith(">"):
                 quote.append(lines[i][1:].lstrip())
                 i += 1
-            out.append(f'<blockquote>{render(chr(10).join(quote), link)}</blockquote>')
+            out.append(f'<blockquote>{render(chr(10).join(quote), link, image_sizes=image_sizes)}</blockquote>')
         else:
             paragraph = [line]
             while i < len(lines) and not starts_block(i):

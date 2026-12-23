@@ -196,7 +196,20 @@ def validate_svg(source):
                 raise ValueError(f"Unsupported SVG attribute in {source.name}: {key}")
 
 
+def png_dimensions(path):
+    with path.open("rb") as image:
+        header = image.read(24)
+    if len(header) == 24 and header.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"):
+        width = int.from_bytes(header[16:20], "big")
+        height = int.from_bytes(header[20:24], "big")
+        if width and height:
+            return width, height
+    return None
+
+
 def render_body(article, catalog, output, public, domain):
+    image_sizes = {}
+
     def resolve(target, image=False):
         if any(char.isspace() or ord(char) < 32 for char in target) or "\\" in target:
             raise ValueError(f"Use URL encoding for spaces in {target!r}")
@@ -240,10 +253,13 @@ def render_body(article, catalog, output, public, domain):
             resolved = path
         else:
             raise ValueError(f"Link must target a public page or approved asset: {target!r}")
-        return urlunsplit(("", "", resolved, url.query, url.fragment))
+        destination = urlunsplit(("", "", resolved, url.query, url.fragment))
+        if image and source.suffix.lower() == ".png" and destination not in image_sizes:
+            image_sizes[destination] = png_dimensions(source)
+        return destination
 
     try:
-        body = render(article.markdown, resolve, margin_notes=article.margin_notes)
+        body = render(article.markdown, resolve, margin_notes=article.margin_notes, image_sizes=image_sizes)
     except (ValueError, ElementTree.ParseError) as exc:
         raise ValueError(f"{article.source}: {exc}") from exc
     intro = f"<p>{escape(article.summary)}</p>"

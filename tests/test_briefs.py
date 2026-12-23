@@ -191,6 +191,17 @@ class BriefBuildTests(unittest.TestCase):
         self.assertEqual(blog["blogPost"]["url"], "https://amypark.dev/briefs/launch/")
         self.assertEqual(blog["author"]["url"], "https://amypark.dev/resume/")
 
+    def test_png_figures_reserve_space_before_lazy_load(self):
+        article = self.issue("diagram", "![A labelled diagram](./assets/tiny.png)")
+        assets = article.parent / "assets"
+        assets.mkdir()
+        (assets / "tiny.png").write_bytes(bytes.fromhex(
+            "89504e470d0a1a0a0000000d4948445200000001000000010804000000b51c0c02"
+            "0000000b4944415478da6364f80f00010501012718e3660000000049454e44ae426082"
+        ))
+        self.build()
+        self.assertIn('loading="lazy" width="1" height="1"', self.html("index.html"))
+
     def test_homepage_only_deck_and_jumps_and_linked_margin_note(self):
         paragraph = "A [**key concept**](#margin-note-concept) within the reporting."
         article = self.issue("feature", f"{paragraph}\n\n## The briefing\n\n## The lab\n\n## Read more")
