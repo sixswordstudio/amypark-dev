@@ -131,11 +131,14 @@ class BriefBuildTests(unittest.TestCase):
             self.assertEqual(positions, sorted(positions))
         self.assertIn("Competencies &amp; skills", resume)
         self.assertIn('id="tools"', resume)
-        earlier = resume.index('<h3>Earlier experience</h3>')
-        self.assertLess(resume.index('<h3>UX and Technical Writer</h3>'), earlier)
-        self.assertLess(resume.index('<h3>Technical Writer, Trust and Security</h3>'), earlier)
-        self.assertGreater(resume.index('<h4>Professional Photographer</h4>'), earlier)
-        self.assertIn("Built rapport with children of varied ages and abilities", resume[earlier:])
+        self.assertNotIn("Earlier experience", resume)
+        experience = resume.split('id="professional-experience"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(experience.count('<article class="resume-role'), 10)
+        photographer = experience.index('<h3>Professional Photographer</h3>')
+        self.assertLess(experience.index('<h3>UX and Technical Writer</h3>'), photographer)
+        self.assertLess(experience.index('<h3>Technical Writer, Trust and Security</h3>'), photographer)
+        self.assertIn('data-editions="side-quests"><h3>Professional Photographer', experience)
+        self.assertIn("Built rapport with children of varied ages and abilities", experience[photographer:])
         self.assertIn('>LinkedIn</a>', resume)
         self.assertNotIn('href="mailto:', resume)
         self.assertNotIn('href="tel:', resume)
@@ -150,7 +153,7 @@ class BriefBuildTests(unittest.TestCase):
             self.assertIn(f'data-career-order="{rank}"><h3>{title}</h3>', resume)
         self.assertIn('data-editions="passion-projects side-quests"><h3>Desktop Game Overlay', resume)
         self.assertIn('data-evidence="documentation">English: expert professional proficiency.', resume)
-        self.assertIn('src="/assets/resume.js?v=2"', resume)
+        self.assertIn('src="/assets/resume.js?v=3"', resume)
         self.assertNotIn('/assets/resume.js', self.html("index.html"))
 
     def test_resume_search_metadata_describes_public_experience(self):

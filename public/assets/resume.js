@@ -75,15 +75,8 @@ class ResumeReader {
     const matches = this.evidence.filter(item =>
       !item.closest('[hidden]') && item.dataset.evidence.split(' ').includes(topic)
     ).length;
-    const view = this.edition.textContent;
-    if (topic === 'all') {
-      this.status.textContent = `${view} view. All topics visible.`;
-    } else if (matches === 0) {
-      this.status.textContent = `${view} view. No matches for ${this.topic.textContent}.`;
-    } else {
-      const label = matches === 1 ? 'statement' : 'statements';
-      this.status.textContent = `${view} view. ${matches} ${label} highlighted.`;
-    }
+    const label = matches === 1 ? 'match' : 'matches';
+    this.status.textContent = topic === 'all' ? '' : `${matches} ${label}`;
   }
 
   navigateTabs(event, tab) {

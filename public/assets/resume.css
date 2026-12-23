@@ -84,10 +84,14 @@
 .resume-filter-status {
   margin: .2rem 0 0 5.75rem;
   color: var(--ink-muted);
-  font-size: .78rem;
-  line-height: 1.45;
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
 }
+.resume-filter-status:empty { display: none; }
 #resume-edition-panel { min-width: 0; }
+.resume-role-compact { padding-block: .7rem .8rem; }
+.resume-role-compact::before { top: 1.08rem; }
 [data-highlight="technical"] [data-evidence~="technical"],
 [data-highlight="documentation"] [data-evidence~="documentation"],
 [data-highlight="compliance"] [data-evidence~="compliance"] {

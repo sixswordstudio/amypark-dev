@@ -360,10 +360,6 @@ class ResumePage:
         body = render_profile_text(section)
         entries = "".join(render_profile_entry(entry, timeline=anchor == "professional-experience")
                           for entry in section.get("entries", ()))
-        if group := section.get("compact_group"):
-            roles = "".join(render_profile_entry(entry, heading_level=4) for entry in group["entries"])
-            entries += (f'<div class="profile-compact-group" data-resume-group><h3>{escape(group["title"])}</h3>'
-                        f'<div class="profile-compact-roles">{roles}</div></div>')
         return f'<section data-resume-group><h2 id="{anchor}">{heading}</h2>{body}{entries}</section>'
 
     def render(self):
@@ -419,20 +415,21 @@ def render_profile_text(content):
     return paragraphs + listing
 
 
-def render_profile_entry(entry, *, heading_level=3, timeline=False):
+def render_profile_entry(entry, *, timeline=False):
     attributes = resume_edition_attributes(entry.get("editions", ("career",)))
     metadata = " · ".join(escape(entry[field]) for field in ("organization", "period") if field in entry)
     detail = f'<p class="profile-entry-meta">{metadata}</p>' if metadata else ""
     anchor = f' id="{escape(entry["id"])}"' if "id" in entry else ""
-    heading = f'<h{heading_level}{anchor}>{escape(entry["title"])}</h{heading_level}>'
+    heading = f'<h3{anchor}>{escape(entry["title"])}</h3>'
     body = render_profile_text(entry)
     if timeline:
         if career_order := entry.get("career_order"):
             attributes += f' data-career-order="{escape(str(career_order))}"'
+        classes = "resume-role resume-role-compact" if entry.get("compact") else "resume-role"
         period = escape(entry["period"])
         organization = escape(entry["organization"])
         return (
-            f'<article class="resume-role"{attributes}>{heading}'
+            f'<article class="{classes}"{attributes}>{heading}'
             f'<p class="resume-role-period">{period}</p>'
             f'<p class="profile-entry-meta">{organization}</p>'
             f'<div class="resume-role-body">{body}</div></article>'
@@ -483,8 +480,8 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
     resume = section == "resume"
     resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link", current=resume)
     note_script = '<script src="/assets/margin-notes.js" defer></script>' if margin_notes else ""
-    resume_assets = """<link rel="stylesheet" href="/assets/resume.css?v=1">
-  <script src="/assets/resume.js?v=2" defer></script>""" if resume else ""
+    resume_assets = """<link rel="stylesheet" href="/assets/resume.css?v=2">
+  <script src="/assets/resume.js?v=3" defer></script>""" if resume else ""
     rail = '<aside class="right-rail" aria-hidden="true"></aside>'
     return f'''<!doctype html>
 <html lang="en" data-base-path="{KB_PATH}">
