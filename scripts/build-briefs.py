@@ -329,9 +329,13 @@ class ResumePage:
     def contents(self):
         links = "".join(f'<li><a href="#{profile_anchor(section)}">{escape(section["title"])}</a></li>'
                         for section in self.sections)
-        return f'''<nav class="resume-contents" aria-label="Résumé contents">
-          <ul class="toc-list">{links}</ul>
-        </nav>'''
+        return f'''<details class="resume-contents">
+          <summary>On this page</summary>
+          <nav aria-label="Résumé contents">
+            <p class="resume-contents-title" aria-hidden="true">On this page</p>
+            <ul class="toc-list">{links}</ul>
+          </nav>
+        </details>'''
 
     def controls(self):
         editions = "".join(
@@ -431,7 +435,11 @@ def render_profile_entry(entry, *, timeline=False):
             attributes += f' data-career-order="{escape(str(career_order))}"'
         classes = "resume-role resume-role-compact" if entry.get("compact") else "resume-role"
         period = escape(entry["period"])
-        organization = escape(entry["organization"])
+        company, separator, location = entry["organization"].partition(" | ")
+        organization = escape(company)
+        if career_order:
+            organization = f'<strong class="resume-role-company">{organization}</strong>'
+        organization += escape(separator + location)
         return (
             f'<article class="{classes}"{attributes}>{heading}'
             f'<p class="resume-role-period">{period}</p>'
@@ -484,8 +492,8 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
     resume = section == "resume"
     resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link", current=resume)
     note_script = '<script src="/assets/margin-notes.js" defer></script>' if margin_notes else ""
-    resume_assets = """<link rel="stylesheet" href="/assets/resume.css?v=4">
-  <script src="/assets/resume.js?v=5" defer></script>""" if resume else ""
+    resume_assets = """<link rel="stylesheet" href="/assets/resume.css?v=5">
+  <script src="/assets/resume.js?v=6" defer></script>""" if resume else ""
     rail = '<aside class="right-rail" aria-hidden="true"></aside>'
     return f'''<!doctype html>
 <html lang="en" data-base-path="{KB_PATH}">

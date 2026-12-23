@@ -119,6 +119,10 @@ class BriefBuildTests(unittest.TestCase):
         self.assertIn('<h1 class="page-title">Amy Park</h1>', resume)
         self.assertIn('class="resume-link" aria-current="page"', resume)
         self.assertIn('class="resume-columns"', resume)
+        self.assertIn('<details class="resume-contents">', resume)
+        self.assertIn('<summary>On this page</summary>', resume)
+        self.assertIn('<strong class="resume-role-company">Vitruvi Software</strong>', resume)
+        self.assertEqual(resume.count('<strong class="resume-role-company">Shopify</strong>'), 2)
         self.assertIn('class="resume-role-period">December 2022–April 2024', resume)
         reference = resume.split('<div class="resume-reference" data-resume-group>', 1)[1]
         self.assertLess(reference.index('id="education"'), reference.index('id="competencies"'))
@@ -155,7 +159,7 @@ class BriefBuildTests(unittest.TestCase):
             self.assertIn(f'data-career-order="{rank}"><h3>{title}</h3>', resume)
         self.assertIn('data-editions="passion-projects side-quests"><h3>Desktop Game Overlay', resume)
         self.assertIn('data-evidence="documentation">English: expert professional proficiency.', resume)
-        self.assertIn('src="/assets/resume.js?v=5"', resume)
+        self.assertIn('src="/assets/resume.js?v=6"', resume)
         self.assertNotIn('/assets/resume.js', self.html("index.html"))
 
     def test_resume_search_metadata_describes_public_experience(self):

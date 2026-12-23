@@ -2,9 +2,9 @@
   --technical: #315c85;
   --documentation: #a44f28;
   --compliance: #536745;
-  margin-block: 1.65rem 1.4rem;
+  margin-block: .75rem 1.15rem;
   padding-block: .35rem .55rem;
-  border-block: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   background: var(--bg);
 }
 [data-theme="dark"] .resume-controls,
@@ -103,18 +103,43 @@
   clip-path: inset(50%);
 }
 #resume-edition-panel { min-width: 0; }
+.resume-site .resume-contents {
+  display: block;
+  margin: 0 0 1.3rem;
+}
+.resume-contents summary {
+  padding-block: .45rem;
+  font-size: .875rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.resume-contents-title { display: none; }
+.resume-contents .toc-list { display: block; margin: .2rem 0 .5rem; }
+.resume-contents .toc-list li { margin: 0; }
+.resume-contents .toc-list a { padding-block: .3rem; }
+
 .resume-role-compact { padding-block: .7rem .8rem; }
 .resume-role-compact::before { top: 1.08rem; }
+.resume-site .prose .resume-role[data-career-order] h3 {
+  font: 400 1.4rem/1.22 var(--resume-serif);
+}
+.resume-role-company { color: var(--ink); font-weight: 700; }
+
 [data-highlight="technical"] [data-evidence~="technical"],
 [data-highlight="documentation"] [data-evidence~="documentation"],
-[data-highlight="compliance"] [data-evidence~="compliance"] {
-  border-radius: .12rem;
-  background: color-mix(in srgb, var(--topic-colour) 15%, var(--bg));
-  box-shadow: -.27rem 0 0 0 var(--topic-colour);
+[data-highlight="compliance"] [data-evidence~="compliance"] { position: relative; }
+[data-highlight="technical"] [data-evidence~="technical"]::before,
+[data-highlight="documentation"] [data-evidence~="documentation"]::before,
+[data-highlight="compliance"] [data-evidence~="compliance"]::before {
+  content: "";
+  position: absolute;
+  inset-block: .17em;
+  inset-inline-start: -.36rem;
+  border-inline-start: 2px solid var(--topic-colour);
+  pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .resume-controls button { transition: border-color .16s, background-color .16s, color .16s; }
-  .resume-prose [data-evidence] { transition: background-color .2s, box-shadow .2s; }
 }
 @media screen and (min-width: 1020px) {
   .resume-controls:not([hidden]) {
@@ -131,6 +156,26 @@
     padding-inline-start: 0;
     border-inline-start: 0;
   }
+}
+@media screen and (min-width: 1200px) {
+  #resume-edition-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(9rem, 11rem);
+    column-gap: clamp(1rem, 2.5vw, 2.25rem);
+  }
+  .resume-site .resume-contents {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 10.75rem;
+    align-self: start;
+    padding-inline-start: 1rem;
+    border-inline-start: 1px solid var(--border);
+  }
+  .resume-contents[open] summary { display: none; }
+  .resume-contents-title { display: block; margin: 0 0 .4rem; font-size: .875rem; }
+  #resume-edition-panel > .resume-prose { grid-column: 1; grid-row: 1; }
+  .resume-columns { column-gap: clamp(1.1rem, 2.8vw, 2.4rem); }
 }
 @media (max-width: 560px) {
   .resume-control-row { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
@@ -149,7 +194,7 @@
   #resume-edition-panel [hidden] { display: none !important; }
 }
 @media print {
-  .resume-controls { display: none; }
+  .resume-controls, .resume-site .resume-contents { display: none; }
   .resume-prose [hidden] { display: revert !important; }
-  .resume-prose [data-evidence] { box-shadow: none !important; background: transparent !important; }
+  .resume-prose [data-evidence]::before { display: none; }
 }

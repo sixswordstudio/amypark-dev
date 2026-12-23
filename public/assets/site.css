@@ -128,9 +128,6 @@
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 .resume-site .right-rail { display: none; }
-.resume-site .resume-contents { display: none; }
-.resume-contents .toc-list { display: flex; flex-wrap: wrap; gap: .4rem 1.15rem; margin: 0; }
-.resume-contents .toc-list li { margin: 0; }
 
 .resume-prose section > h2 { font-family: var(--resume-serif); border-bottom: 1px solid var(--border); padding-bottom: .4rem; }
 .resume-columns > section > h2:first-child, .resume-reference > section:first-child > h2:first-child { margin-top: 0; }
@@ -174,7 +171,6 @@
   .resume-role > .resume-role-period { grid-column: 1; grid-row: 1 / span 2; }
 }
 @media screen and (min-width: 1020px) {
-  .resume-site .resume-contents { display: block; margin-bottom: 1.6rem; }
   .resume-columns { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.25rem); }
   .resume-reference { padding-inline-start: clamp(1rem, 2.5vw, 2rem); border-inline-start: 1px solid var(--border); }
 }

@@ -16,6 +16,12 @@ class ResumeReader {
       entry: link.closest('li'),
       heading: document.getElementById(link.hash.slice(1)),
     }));
+    const contentsMenu = panel.querySelector('.resume-contents');
+    const wideLayout = matchMedia('(min-width: 1200px)');
+    contentsMenu.open = wideLayout.matches;
+    wideLayout.addEventListener('change', event => {
+      contentsMenu.open = event.matches;
+    });
     this.status = controls.querySelector('[role="status"]');
     this.topic = this.topics[0];
 
