@@ -153,7 +153,7 @@ class BriefBuildTests(unittest.TestCase):
             self.assertIn(f'data-career-order="{rank}"><h3>{title}</h3>', resume)
         self.assertIn('data-editions="passion-projects side-quests"><h3>Desktop Game Overlay', resume)
         self.assertIn('data-evidence="documentation">English: expert professional proficiency.', resume)
-        self.assertIn('src="/assets/resume.js?v=3"', resume)
+        self.assertIn('src="/assets/resume.js?v=4"', resume)
         self.assertNotIn('/assets/resume.js', self.html("index.html"))
 
     def test_resume_search_metadata_describes_public_experience(self):

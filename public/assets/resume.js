@@ -17,7 +17,6 @@ class ResumeReader {
       heading: document.getElementById(link.hash.slice(1)),
     }));
     this.status = controls.querySelector('[role="status"]');
-    this.edition = this.tabs[0];
     this.topic = this.topics[0];
 
     controls.querySelector('.resume-editions').setAttribute('role', 'tablist');
@@ -37,12 +36,11 @@ class ResumeReader {
       });
     }
 
-    this.selectEdition(this.edition);
+    this.selectEdition(this.tabs[0]);
     this.controls.hidden = false;
   }
 
   selectEdition(tab) {
-    this.edition = tab;
     for (const candidate of this.tabs) {
       const selected = candidate === tab;
       candidate.setAttribute('aria-selected', selected);
