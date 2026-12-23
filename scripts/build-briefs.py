@@ -57,7 +57,10 @@ class Article:
     markdown: str
     source: Path
     description: str
-    margin_notes: dict[str, str]
+    margin_notes: dict[str, str | dict[str, str]]
+    homepage_deck: str
+    homepage_jumps: dict[str, str]
+    homepage_feature: str
 
     @property
     def url(self):
@@ -109,8 +112,18 @@ def read_article(path):
     if fields.get("status") != "published":
         return None
     required = {"status", "date", "title", "summary", "tags"}
-    if not required <= fields.keys() or fields.keys() - required - {"description"}:
-        raise ValueError("Published front matter requires status, date, title, summary and tags, with optional description")
+    optional = {"description", "homepage_deck", "homepage_jumps", "homepage_feature"}
+    if not required <= fields.keys() or fields.keys() - required - optional:
+        raise ValueError("Published front matter requires status, date, title, summary and tags")
+    jumps = json.loads(fields.get("homepage_jumps", "{}"))
+    feature = fields.get("homepage_feature", "")
+    if not isinstance(jumps, dict) or any(
+        not re.fullmatch(SLUG, anchor) or not isinstance(label, str) or not label.strip()
+        for anchor, label in jumps.items()
+    ):
+        raise ValueError("Homepage jumps must map heading IDs to nonempty labels")
+    if feature and feature not in jumps:
+        raise ValueError("The homepage feature must be one of the jump targets")
     published = date.fromisoformat(fields["date"])
     if published.isoformat() != fields["date"] or not all((fields["title"], fields["summary"], body.strip())):
         raise ValueError("Use YYYY-MM-DD and provide a title, summary and body")
@@ -127,14 +140,12 @@ def read_article(path):
         if notes_file.is_symlink():
             raise ValueError("Margin notes must be a local JSON file")
         margin_notes = json.loads(notes_file.read_text(encoding="utf-8"))
-        if not isinstance(margin_notes, dict) or not all(
-            paragraph.strip() and isinstance(note, str) and note.strip()
-            for paragraph, note in margin_notes.items()
-        ):
-            raise ValueError("Margin notes must map matching paragraphs to nonempty text")
+        if not isinstance(margin_notes, dict) or not all(paragraph.strip() for paragraph in margin_notes):
+            raise ValueError("Margin notes must map matching paragraphs to note text or linked notes")
 
     return Article(path.parent.name, fields["title"], published, fields["summary"], tuple(tags),
-                   body, path, fields.get("description") or fields["summary"], margin_notes)
+                   body, path, fields.get("description") or fields["summary"], margin_notes,
+                   fields.get("homepage_deck", ""), jumps, feature)
 
 
 def load_articles(source):
@@ -245,13 +256,26 @@ def render_article(article, body, catalog, *, featured=False):
     label = "Latest issue" if featured else "Issue"
     permalink = (f'<span aria-hidden="true">·</span><a href="{article.url}" rel="bookmark">Issue permalink</a>'
                  if featured else "")
+    deck = (article.homepage_deck if featured else "") or article.summary
+    jumps = ""
+    if featured and article.homepage_jumps:
+        links = []
+        for anchor, link_label in article.homepage_jumps.items():
+            heading = f'<h2 id="{anchor}">'
+            if heading not in body:
+                raise ValueError(f"{article.source}: Missing homepage heading {anchor!r}")
+            if anchor == article.homepage_feature:
+                body = body.replace(heading, f'<h2 id="{anchor}" class="issue-feature-heading">', 1)
+            links.append(f'<a href="#{anchor}">{escape(link_label)}</a>')
+        jumps = f'<nav class="issue-jumps" aria-label="In this issue">{"".join(links)}</nav>'
     return f'''
     <article>
       <header>
         <div class="breadcrumbs"><span>The Dev Brief</span><span>/</span><span>{label}</span></div>
         <h1 class="page-title">{escape(article.title)}</h1>
         <div class="page-meta">{date_label(article)}{permalink}</div>
-        <p class="issue-deck">{escape(article.summary)}</p>
+        <p class="issue-deck">{escape(deck)}</p>
+        {jumps}
       </header>
       <div class="prose">{body}</div>
       <footer class="issue-footer">
@@ -504,7 +528,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
   <meta name="description" content="{escape(description)}">
   {canonical_link}
   <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=neutral-nav">
-  <link rel="stylesheet" href="/assets/site.css?v=11">
+  <link rel="stylesheet" href="/assets/site.css?v=12">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
   <script src="{KB_PATH}/assets/kb.js?v=portfolio" defer></script>
   {note_script}{resume_assets}

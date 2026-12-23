@@ -31,6 +31,37 @@
 .brief-rss, .brief-empty-topics { margin-top: 1rem; color: var(--ink-muted); }
 
 .issue-deck { margin: 0 0 1.25rem; font-size: 1.05rem; }
+.issue-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1.15rem;
+  margin-block: -.35rem 1.45rem;
+  font-size: .85rem;
+}
+.issue-jumps a {
+  padding-block: .35rem;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: .24em;
+}
+.issue-jumps a:hover,
+.issue-jumps a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+.brief-site .prose h2.issue-feature-heading {
+  margin-block-start: clamp(2.6rem, 6vw, 4.1rem);
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--accent);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+}
+.brief-site .prose a[href^="#margin-note-"] {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.brief-site .prose a[href^="#margin-note-"]:hover,
+.brief-site .prose a[href^="#margin-note-"]:focus-visible { color: var(--accent); }
 .brief-site .prose { overflow-wrap: anywhere; }
 .brief-site .prose [id] { scroll-margin-top: 5rem; }
 .brief-site .prose figure { margin: 1.5rem 0; }
@@ -117,7 +148,10 @@
 }
 @media screen and (min-width: 1121px) and (prefers-reduced-motion: no-preference) {
   .margin-note { transition: opacity 420ms ease-out, transform 510ms cubic-bezier(.2, .7, .3, 1); }
-  .margin-note[data-awaiting-reveal] { opacity: 0; transform: translate(7px, 15px); }
+  .margin-note[data-awaiting-reveal]:not(:target):not(:focus) {
+    opacity: 0;
+    transform: translate(7px, 15px);
+  }
 }
 
 /* Résumé experience is a timeline with education and skills alongside on wide screens. */

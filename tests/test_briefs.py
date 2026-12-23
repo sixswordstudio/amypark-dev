@@ -191,6 +191,30 @@ class BriefBuildTests(unittest.TestCase):
         self.assertEqual(blog["blogPost"]["url"], "https://amypark.dev/briefs/launch/")
         self.assertEqual(blog["author"]["url"], "https://amypark.dev/resume/")
 
+    def test_homepage_only_deck_and_jumps_and_linked_margin_note(self):
+        paragraph = "A [**key concept**](#margin-note-concept) within the reporting."
+        article = self.issue("feature", f"{paragraph}\n\n## The briefing\n\n## The lab\n\n## Read more")
+        article.write_text(article.read_text().replace(
+            "\n---\n", '\nhomepage_deck: A thesis for the landing page.\n'
+            'homepage_jumps: {"the-briefing":"Briefing","the-lab":"Evidence Registry lab","read-more":"Reading desk"}\n'
+            'homepage_feature: the-lab\n---\n', 1
+        ))
+        article.with_name("margin-notes.json").write_text(json.dumps({
+            paragraph: {"id": "concept", "text": "An explanation <in plain English>."},
+        }))
+        self.build()
+        home = self.html("index.html")
+        issue = self.html("briefs/feature/index.html")
+        self.assertIn('<p class="issue-deck">A thesis for the landing page.</p>', home)
+        self.assertIn('<a href="#the-lab">Evidence Registry lab</a>', home)
+        self.assertIn('<h2 id="the-lab" class="issue-feature-heading">', home)
+        self.assertNotIn('class="issue-jumps"', issue)
+        self.assertIn('<p class="issue-deck">A synthetic test article.</p>', issue)
+        for view in (home, issue):
+            self.assertIn('<a href="#margin-note-concept"><strong>key concept</strong></a>', view)
+            self.assertIn('id="margin-note-concept" tabindex="-1" aria-label="In plain English"', view)
+            self.assertIn('An explanation &lt;in plain English&gt;.', view)
+
     def test_margin_notes_follow_matching_paragraph_on_only_the_annotated_issue(self):
         article = self.issue("annotated", "An **important** paragraph.\n\nAnother paragraph.", date="2026-04-16")
         self.issue("older", "An older issue.", date="2026-04-15")

@@ -55,6 +55,7 @@ def render(markdown, link, *, margin_notes=None):
     out = []
     headings = set()
     unused_notes = dict(margin_notes or {})
+    linked_notes = set()
 
     def inline(text):
         return render_inline(text, link)
@@ -137,10 +138,24 @@ def render(markdown, link, *, margin_notes=None):
                 i += 1
             plain = " ".join(paragraph)
             paragraph_html = f"<p>{inline(plain)}</p>"
-            if note := unused_notes.pop(plain, None):
+            if plain in unused_notes:
+                note = unused_notes.pop(plain)
+                attributes = ""
+                if isinstance(note, dict):
+                    note_id = note.get("id")
+                    if not isinstance(note_id, str) or not re.fullmatch(r"[a-z0-9-]+", note_id):
+                        raise ValueError("A linked margin note needs a lowercase ID")
+                    anchor = f"margin-note-{note_id}"
+                    if anchor in linked_notes or f'href="#{anchor}"' not in paragraph_html:
+                        raise ValueError(f"Margin note ID must be unique and linked from its paragraph: {note_id!r}")
+                    linked_notes.add(anchor)
+                    attributes = f' id="{anchor}" tabindex="-1"'
+                    note = note.get("text")
+                if not isinstance(note, str) or not note.strip():
+                    raise ValueError("Margin notes need nonempty text")
                 paragraph_html = (
                     f'<div class="annotated-paragraph">{paragraph_html}'
-                    f'<aside class="margin-note" aria-label="In plain English">{html.escape(note)}</aside></div>'
+                    f'<aside class="margin-note"{attributes} aria-label="In plain English">{html.escape(note)}</aside></div>'
                 )
             out.append(paragraph_html)
     if unused_notes:

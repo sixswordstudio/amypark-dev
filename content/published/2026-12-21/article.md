@@ -5,6 +5,9 @@ title: The architecture of proof: from documenting software to demonstrating its
 summary: This week's developments are particularly relevant to the intersection of enterprise technical writing, security governance, and software development.
 tags: ["API Design", "Developer Portals", "Governance", "Security", "Verification"]
 description: How technical documentation makes claims verifiable through compliance evidence, API discovery, OpenAPI serialization, and automated review.
+homepage_deck: Good documentation gives readers a way to verify what software does. This issue follows that idea through compliance, APIs, and interface design, then turns it into an Evidence Registry lab.
+homepage_jumps: {"1-release-of-the-week-drata-ai-for-compliance": "Briefing", "this-weeks-programming-laboratory-the-evidence-registry": "Evidence Registry lab", "the-technical-writers-reading-desk": "Reading desk"}
+homepage_feature: this-weeks-programming-laboratory-the-evidence-registry
 ---
 
 This week's developments are particularly relevant to the intersection of enterprise technical writing, security governance, and software development.
@@ -15,7 +18,7 @@ There is a common thread connecting these developments: technical knowledge is i
 
 A security assertion needs supporting evidence. An API reference needs a discoverable contract. An automated reviewer needs an attributable identity. A frontend needs to accurately represent the state of the underlying application.
 
-This week's central concept is **verifiability by design**: building documentation systems in which important claims can be investigated, tested, and traced back to their supporting evidence.
+This week's central concept is [**verifiability by design**](#margin-note-verifiability): building documentation systems in which important claims can be investigated, tested, and traced back to their supporting evidence.
 
 ## **1. Release of the week: Drata AI for Compliance**
 
@@ -84,7 +87,7 @@ Imagine an organization operating dozens of APIs across several product teams. E
 
 A human developer might discover these APIs through a navigation menu or internal developer portal. An automated consumer needs a more predictable discovery mechanism.
 
-A standardized discovery endpoint establishes a known location at which software can obtain information about available APIs.
+A standardized [discovery endpoint](#margin-note-api-discovery) establishes a known location at which software can obtain information about available APIs.
 
 This is fundamentally different from requiring an agent to interpret a website's navigation structure. Discovery becomes an explicit interface supported by the platform.
 
@@ -249,7 +252,7 @@ Source: [Redocly December 18 changelog](https://redocly.com/docs/platform/change
 
 The empty-diff defect is an exceptionally useful example for someone learning React and systems development.
 
-An empty diff communicates that there are no changes. An unavailable diff communicates that the system cannot display the changes.
+An [empty diff](#margin-note-empty-diff) communicates that there are no changes. An unavailable diff communicates that the system cannot display the changes.
 
 Those are different facts.
 
@@ -374,7 +377,7 @@ All records in this example are fictional.
 
 The most important entity is `CLAIM_EVIDENCE`.
 
-Evidence does not necessarily establish every claim to which it appears relevant. The mapping preserves the reasoning explaining why a particular artifact supports a particular assertion.
+Evidence does not necessarily establish every claim to which it appears relevant. The [mapping](#margin-note-evidence-mapping) preserves the reasoning explaining why a particular artifact supports a particular assertion.
 
 Review records then preserve the history of decisions about that relationship.
 
