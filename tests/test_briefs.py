@@ -144,9 +144,13 @@ class BriefBuildTests(unittest.TestCase):
         self.assertIn('data-edition="career"', resume)
         self.assertIn('data-edition="passion-projects"', resume)
         self.assertIn('data-edition="side-quests"', resume)
+        self.assertLess(resume.index('data-edition="career"'), resume.index('data-edition="chronological"'))
+        for rank, title in enumerate(("UX and Technical Writer", "Technical Writer, Trust and Security",
+                                      "Technical Support Advisor"), 1):
+            self.assertIn(f'data-career-order="{rank}"><h3>{title}</h3>', resume)
         self.assertIn('data-editions="passion-projects side-quests"><h3>Desktop Game Overlay', resume)
         self.assertIn('data-evidence="documentation">English: expert professional proficiency.', resume)
-        self.assertIn('src="/assets/resume.js?v=1"', resume)
+        self.assertIn('src="/assets/resume.js?v=2"', resume)
         self.assertNotIn('/assets/resume.js', self.html("index.html"))
 
     def test_resume_search_metadata_describes_public_experience(self):

@@ -6,6 +6,11 @@ class ResumeReader {
     this.topics = [...controls.querySelectorAll('[data-topic]')];
     this.items = [...panel.querySelectorAll('[data-resume-item]')];
     this.groups = [...panel.querySelectorAll('[data-resume-group]')].reverse();
+    this.timelineHeading = panel.querySelector('#professional-experience');
+    this.timeline = [...this.timelineHeading.parentElement.querySelectorAll(':scope > .resume-role')];
+    this.careerTimeline = [...this.timeline].sort((first, second) =>
+      (Number(first.dataset.careerOrder) || Number.MAX_SAFE_INTEGER) - (Number(second.dataset.careerOrder) || Number.MAX_SAFE_INTEGER)
+    );
     this.evidence = [...panel.querySelectorAll('[data-evidence]')];
     this.contents = [...panel.querySelectorAll('.resume-contents a')].map(link => ({
       entry: link.closest('li'),
@@ -46,6 +51,8 @@ class ResumeReader {
     this.panel.setAttribute('aria-labelledby', tab.id);
 
     const edition = tab.dataset.edition;
+    const roles = edition === 'career' ? this.careerTimeline : this.timeline;
+    this.timelineHeading.after(...roles);
     for (const item of this.items) {
       item.hidden = edition !== 'chronological' && !item.dataset.editions.split(' ').includes(edition);
     }

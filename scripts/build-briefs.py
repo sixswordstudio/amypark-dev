@@ -271,7 +271,7 @@ def issue_navigation(older, newer):
 
 
 RESUME_EDITIONS = (
-    ("chronological", "Chronological"), ("career", "Career"),
+    ("career", "Career"), ("chronological", "Chronological"),
     ("passion-projects", "Passion projects"), ("side-quests", "Side quests"),
 )
 RESUME_TOPICS = (
@@ -427,6 +427,8 @@ def render_profile_entry(entry, *, heading_level=3, timeline=False):
     heading = f'<h{heading_level}{anchor}>{escape(entry["title"])}</h{heading_level}>'
     body = render_profile_text(entry)
     if timeline:
+        if career_order := entry.get("career_order"):
+            attributes += f' data-career-order="{escape(str(career_order))}"'
         period = escape(entry["period"])
         organization = escape(entry["organization"])
         return (
@@ -482,7 +484,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
     resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link", current=resume)
     note_script = '<script src="/assets/margin-notes.js" defer></script>' if margin_notes else ""
     resume_assets = """<link rel="stylesheet" href="/assets/resume.css?v=1">
-  <script src="/assets/resume.js?v=1" defer></script>""" if resume else ""
+  <script src="/assets/resume.js?v=2" defer></script>""" if resume else ""
     rail = '<aside class="right-rail" aria-hidden="true"></aside>'
     return f'''<!doctype html>
 <html lang="en" data-base-path="{KB_PATH}">

@@ -38,6 +38,7 @@
           {
             "title": "UX and Technical Writer",
             "organization": "Vitruvi Software | Remote",
+            "career_order": 1,
             "period": "December 2022–April 2024",
             "bullets": [
               {"text": "Served as the sole technical writer for a GIS-enabled telecom construction platform, covering user, product, and internal documentation.", "topics": ["documentation"]},
@@ -54,6 +55,7 @@
           {
             "title": "Technical Writer, Trust and Security",
             "organization": "Shopify | Remote",
+            "career_order": 2,
             "period": "May 2018–May 2022",
             "bullets": [
               {"text": "Owned internal and external technical documentation for IT, security, technology acceleration, and Trust during rapid global growth.", "topics": ["documentation"]},
@@ -70,6 +72,7 @@
           {
             "title": "Technical Support Advisor",
             "organization": "Shopify | Canada, Remote",
+            "career_order": 3,
             "period": "October 2017–May 2018",
             "bullets": [
               {"text": "Troubleshot technical issues and advised entrepreneurs operating online stores worldwide.", "topics": ["technical"]},
