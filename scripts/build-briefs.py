@@ -419,8 +419,8 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
   <title>{escape(title)} | {escape(title_suffix)}</title>
   <meta name="description" content="{escape(description)}">
   {canonical_link}
-  <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=brass">
-  <link rel="stylesheet" href="/assets/site.css?v=8">
+  <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=neutral-nav">
+  <link rel="stylesheet" href="/assets/site.css?v=9">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
   <script src="{KB_PATH}/assets/kb.js?v=portfolio" defer></script>
   {note_script}
@@ -613,7 +613,7 @@ def refresh_knowledge_base_header(public):
         header = header.replace('id="search-trigger" class="search-trigger" type="button"',
                                 'id="search-trigger" class="search-trigger" type="button" aria-label="Search Knowledge Base"',
                                 1)
-        header = header.replace(f'{KB_PATH}/assets/kb.css"', f'{KB_PATH}/assets/kb.css?v=brass"', 1)
+        header = header.replace(f'{KB_PATH}/assets/kb.css"', f'{KB_PATH}/assets/kb.css?v=neutral-nav"', 1)
         write(path, header + separator + content)
 
 

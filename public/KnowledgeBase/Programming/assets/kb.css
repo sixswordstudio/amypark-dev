@@ -106,28 +106,18 @@ a:hover { text-decoration: underline; }
 
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .resume-link {
-  padding: 5px 10px;
-  border: 1px solid #ae9356;
-  border-radius: 3px;
-  background: #eadbb3;
-  color: #4c3518;
-  box-shadow: inset 0 1px #f7edcf, 0 1px 2px #20130824;
-  font: 700 .875rem/1.6 "Baskerville", Georgia, serif;
+  padding: 4px 8px;
+  border-bottom: 1.5px solid transparent;
+  color: var(--ink-muted);
+  font-size: 13.5px;
   white-space: nowrap;
 }
 .resume-link:hover, .resume-link[aria-current] {
-  background: #dfc992;
+  border-bottom-color: var(--ink-muted);
+  color: var(--ink);
   text-decoration: none;
 }
-[data-theme="dark"] .resume-link {
-  border-color: #9b7c42;
-  background: #43341f;
-  color: #f1da9d;
-  box-shadow: inset 0 1px #a888475c, 0 1px 2px #120c09a6;
-}
-[data-theme="dark"] .resume-link:hover, [data-theme="dark"] .resume-link[aria-current] {
-  background: #584322;
-}
+.resume-link[aria-current] { font-weight: 500; }
 .search-label-short { display: none; }
 .search-trigger {
   display: flex;
