@@ -1,8 +1,8 @@
 ---
 status: published
 date: 2026-12-21
-title: The architecture of proof: from documenting software to demonstrating its behaviour
-summary: This week's developments are particularly relevant to the intersection of enterprise technical writing, security governance, and software development.
+title: Software that checks its own manual
+summary: Three releases from Drata, Redocly, and GitHub show verifiability by design across compliance, API discovery, OpenAPI 3.2 serialization, and docs-as-code review.
 tags: ["API Design", "Developer Portals", "Governance", "Security", "Verification"]
 description: How technical documentation makes claims verifiable through compliance evidence, API discovery, OpenAPI serialization, and automated review.
 homepage_deck: Good documentation gives readers a way to verify what software does. This issue follows that idea through compliance, APIs, and interface design, then turns it into an Evidence Registry lab.
@@ -10,13 +10,11 @@ homepage_jumps: {"1-release-of-the-week-drata-ai-for-compliance": "Briefing", "t
 homepage_feature: this-weeks-programming-laboratory-the-evidence-registry
 ---
 
-This week's developments are particularly relevant to the intersection of enterprise technical writing, security governance, and software development.
+Good documentation lets readers verify what software actually does. This week, three releases show that shift across compliance, APIs, and code review:
 
-Drata has introduced compliance agents capable of mapping regulatory requirements and collecting supporting evidence. Redocly has implemented standardized, permission-aware API discovery and expanded its support for OpenAPI 3.2. GitHub has strengthened automated security review, introduced new workload authentication capabilities, and expanded the artifacts available during pull-request review.
-
-There is a common thread connecting these developments: technical knowledge is increasingly expected to have a demonstrable relationship with the systems it describes.
-
-A security assertion needs supporting evidence. An API reference needs a discoverable contract. An automated reviewer needs an attributable identity. A frontend needs to accurately represent the state of the underlying application.
+* **Drata** launched [Drata AI for Compliance](https://drata.com/updates/drata-ai-for-compliance-is-now-in-open-beta) in open beta, adding agents that map regulatory rules to internal controls and gather audit evidence.
+* **Redocly** updated [Redocly Framework](https://redocly.com/docs/platform/changelog) with standardized, permission-aware API discovery and expanded OpenAPI 3.2 support.
+* **GitHub** made automated security, dependency, and license checks generally available in [Copilot code review](https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/).
 
 This week's central concept is [**verifiability by design**](#margin-note-verifiability): building documentation systems in which important claims can be investigated, tested, and traced back to their supporting evidence.
 
@@ -24,194 +22,185 @@ This week's central concept is [**verifiability by design**](#margin-note-verifi
 
 **December 16, 2026 · Open beta**
 
-Drata introduced a collection of compliance agents designed to automate parts of framework mapping and evidence collection. Its December 17 Drataverse NEXT announcement also discussed AI governance, continuous vendor monitoring, and machine-accessible trust centers.
+Drata released compliance agents in [open beta](https://drata.com/updates/drata-ai-for-compliance-is-now-in-open-beta) that automate framework mapping and evidence collection, alongside updates from [Drataverse NEXT](https://drata.com/blog/drataverse-next-announcements) on continuous vendor monitoring and machine-readable trust centres. Two features stand out:
 
-The two capabilities that deserve the closest attention are:
+* **Agentic Framework Mapping:** Upload a regulatory framework or internal standard. The system matches its requirements to your existing security controls, attaches reasoning and a confidence score, and waits for a human to approve or reject each link.
+* **Agentic Evidence Collection:** The system pulls audit evidence from connected tools like AWS and GitHub, checks its relevance, and flags expired items for human review before auditors see them.
 
-- Agentic Framework Mapping: an organization uploads an unsupported regulatory framework or internal standard. The system proposes relationships between its requirements and existing controls, accompanied by reasoning and confidence scores. Reviewers accept or reject the proposed mappings.
-- Agentic Evidence Collection: the system gathers evidence from connected environments such as AWS and GitHub, assesses its relevance to controls, and identifies evidence requiring renewal. Human approval precedes delivery to auditors.
+### **Why this is a database problem**
 
-Primary sources: [December 16 product announcement](https://drata.com/updates/drata-ai-for-compliance-is-now-in-open-beta) and [December 17 Drataverse NEXT recap](https://drata.com/blog/drataverse-next-announcements).
-
-### **Why framework mapping is fundamentally an information architecture problem**
-
-Consider a company maintaining a control requiring periodic review of privileged user access.
-
-That control might support requirements from SOC 2, ISO 27001, an internal security policy, and a customer's contractual security requirements. Each framework describes its expectations differently, although the organization's operational practices may satisfy several of them simultaneously.
-
-Historically, establishing these relationships has required substantial manual interpretation. Compliance professionals must read requirements, understand their scope, identify relevant controls, and determine whether the controls actually satisfy the stated expectations.
-
-An AI mapping system can propose these relationships. However, its proposal remains an interpretation requiring validation.
-
-The underlying data structure is a many-to-many relationship:
+One internal security control—such as a quarterly access review—often satisfies rules across SOC 2, ISO 27001, and customer contracts at the same time. In database terms, this is a **many-to-many relationship**:
 
 ![A framework contains requirements, control mappings connect requirements to controls, and controls produce evidence](./assets/2026-12-21-framework-to-control-mapping.png)
 
-A control can support multiple requirements. A requirement can depend on multiple controls. The mapping between them is an entity worthy of its own record because it contains information that belongs to neither the control nor the requirement individually.
+The link between a rule and a control deserves its own record (a junction table) because it holds the audit trail:
 
-That information might include the mapping's rationale, review status, reviewer identity, framework version, and limitations.
+```sql
+CREATE TABLE control_framework_mappings (
+  mapping_id         UUID PRIMARY KEY,
+  framework_rule_id  TEXT NOT NULL,
+  control_id         TEXT NOT NULL,
+  framework_version  TEXT NOT NULL,
+  approved_by        TEXT NOT NULL,
+  rationale          TEXT NOT NULL,
+  evidence_url       TEXT NOT NULL,
+  reviewed_at        TIMESTAMP NOT NULL
+);
+```
 
-This is an excellent practical illustration of relational database normalization. The junction table represents a meaningful institutional judgment rather than merely resolving a technical database constraint.
+### **Confidence scores and compliance**
 
-### **Confidence is not compliance**
+If an AI agent rates a control match at `95% confidence`, that number only measures how strongly the model believes two texts relate. It works as a triage signal for a human reviewer. Interface labels should reflect that exact boundary: `Mapping confidence: 95%` stays accurate, while `Compliance: 95%` overstates what the system actually proved.
 
-Suppose an agent proposes that an access-review control satisfies a regulatory requirement with 95% confidence.
+**In practice:** Teams treating compliance as a relational database keep the rationale, reviewer identity, and evidence link attached to every control match.
 
-What does that percentage establish?
-
-Without a documented and calibrated interpretation of the score, it cannot be treated as a 95% probability that the organization is compliant. It might reflect the model's assessment of semantic similarity or the strength of the proposed relationship.
-
-Compliance requires additional judgments about applicability, implementation, operating effectiveness, evidence quality, and the assessment period.
-
-A technical writer designing this interface must preserve those distinctions. A label such as `Mapping confidence: 95%` communicates something materially different from `Compliance: 95%`.
-
-The first describes an assessment of a proposed relationship. The second implies a much broader conclusion about the organization.
-
-**Practical takeaway:** Build a small relational framework-mapping database. Give each proposed mapping its own rationale, review status, and supporting evidence. This is an unusually relevant programming exercise for someone with experience in enterprise security documentation.
-
-## **2. Developer portals: Redocly implements standardized API discovery**
+## **2. Developer portals: Redocly adds standardized API discovery**
 
 **December 17, 2026 · Redocly Framework 1.0.0**
 
-Redocly added an API catalog at `/.well-known/api-catalog`, following RFC 9727. The catalog is enabled by default and lists API descriptions and reference pages accessible to the particular visitor.
+[Redocly](https://redocly.com/docs/platform/changelog) added a default API catalog at `/.well-known/api-catalog`, following [RFC 9727](https://www.rfc-editor.org/rfc/rfc9727.html). The catalog lists every API description and reference page that a given visitor is allowed to see.
 
-The same release added support for OpenAPI 3.2's `prefixEncoding` and `itemEncoding` fields in rendered documentation and the interactive API console.
+### **Why a standard address matters**
 
-Primary source: [Redocly platform changelog](https://redocly.com/docs/platform/changelog).
-
-Standards reference: [RFC 9727: API Catalog](https://www.rfc-editor.org/rfc/rfc9727.html).
-
-### **Why a well-known endpoint matters**
-
-Imagine an organization operating dozens of APIs across several product teams. Each team maintains its own specification, documentation, and release lifecycle.
-
-A human developer might discover these APIs through a navigation menu or internal developer portal. An automated consumer needs a more predictable discovery mechanism.
+Large organizations often run dozens of APIs across separate teams. Human developers can browse navigation menus to find them, but automated tools need a predictable address to query.
 
 A standardized [discovery endpoint](#margin-note-api-discovery) establishes a known location at which software can obtain information about available APIs.
 
-This is fundamentally different from requiring an agent to interpret a website's navigation structure. Discovery becomes an explicit interface supported by the platform.
+Redocly's catalog also adapts to who is asking. A public developer, an enterprise customer, and an internal engineer can hit the same endpoint and receive different lists:
 
-The particularly interesting aspect of Redocly's implementation is that the catalog reflects the APIs accessible to the visitor.
+| API | Public developer | Enterprise customer | Internal engineer |
+| :--- | :--- | :--- | :--- |
+| Authentication | Visible | Visible | Visible |
+| Enterprise reporting | Hidden | Visible | Visible |
+| Internal diagnostics | Hidden | Hidden | Visible |
 
-That introduces an important relationship between information architecture and authorization. Different consumers may legitimately receive different representations of the same developer portal.
+The catalog only handles discovery. Each underlying API still enforces its own server-side access controls. Under RFC 9727, a request to `/.well-known/api-catalog` returns an `application/linkset+json` document with the `https://www.rfc-editor.org/info/rfc9727` profile, linking each API anchor to its machine-readable specification (`service-desc`), health endpoint (`status`), and human documentation (`service-doc`):
 
-Consider an illustrative enterprise environment:
-
-| API                  | Public developer | Enterprise customer | Internal engineer |
-| -------------------- | ---------------- | ------------------- | ----------------- |
-| Authentication       | Visible          | Visible             | Visible           |
-| Enterprise reporting | Restricted       | Visible             | Visible           |
-| Internal diagnostics | Restricted       | Restricted          | Visible           |
-
-The catalog should reflect those differences without revealing restricted resources to unauthorized consumers. The underlying API and documentation endpoints must still enforce their own access controls.
-
-A filtered catalog is a discovery mechanism, not a substitute for authorization.
-
-### **A programming exercise in permission-aware discovery**
-
-```
-interface ApiEntry {
-  id: string;
-  title: string;
-  specificationUrl: string;
-  requiredPermissions: string[];
-}
-
-function discoverApis(
-  entries: ApiEntry[],
-  permissions: string[]
-): ApiEntry[] {
-  return entries.filter(entry =>
-    entry.requiredPermissions.every(permission =>
-      permissions.includes(permission)
-    )
-  );
+```json
+{
+  "linkset": [
+    {
+      "anchor": "https://developer.example.com/apis/foo_api",
+      "service-desc": [
+        {
+          "href": "https://developer.example.com/apis/foo_api/spec",
+          "type": "application/yaml"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://developer.example.com/apis/foo_api/status",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
 }
 ```
 
-This is illustrative application logic, not an RFC-compliant catalog implementation. It demonstrates how the same collection of resources can produce different discovery results according to the consumer's permissions.
+**In practice:** Serving a permission-filtered catalog at a standard address lets automated tools discover available APIs without exposing private endpoints or weakening server-side authorization.
 
-In a production system, permissions must come from a trusted server-side identity and authorization mechanism. Accepting an arbitrary permission list supplied by a browser would defeat the security model.
+## **3. OpenAPI 3.2: Documenting how data travels**
 
-**Practical takeaway:** Read RFC 9727 alongside OpenAPI. Learn to distinguish API discovery, API description, API invocation, authentication, and authorization. These are separate architectural responsibilities that documentation platforms increasingly need to coordinate.
+Redocly's release also expands support for [OpenAPI 3.2](https://learn.openapis.org/specification/media-types.html), including `prefixEncoding` (encoding by item position) and `itemEncoding` (encoding applied to each item in a sequence). Both fields describe how structured data is serialized inside an HTTP request body.
 
-## **3. OpenAPI 3.2: documentation must explain serialization, not merely data structures**
+### **From OOP model to wire format**
 
-Redocly's December 17 support for `prefixEncoding` and `itemEncoding` deserves separate consideration.
+An application's in-memory object and the bytes it sends across a network are two different things. Inside your codebase, an OOP class encapsulates related fields as a single typed unit:
 
-These OpenAPI 3.2 fields provide more detailed ways to describe the encoding of array elements in relevant request-body representations.
+```typescript
+class PhotoSubmission {
+  constructor(
+    public readonly caption: string,
+    public readonly tags: string[],
+    public readonly imageBytes: Uint8Array,
+    public readonly mimeType: "image/jpeg" | "image/png"
+  ) {}
 
-The broader lesson is that an application's logical data model and the representation transmitted over a network are distinct things.
+  toMultipartParts(): [object, Uint8Array] {
+    return [
+      { caption: this.caption, tags: this.tags },
+      this.imageBytes
+    ];
+  }
+}
+```
 
-Consider an application that accepts a photograph and associated metadata.
-
-The developer might represent the request internally as an object containing a file and a description. That object must subsequently be serialized into a representation the receiving server understands.
-
-Depending on the contract, the transmitted representation might involve JSON, multipart form data, URL-encoded values, or another media type.
-
-A correct object definition does not automatically establish a correct HTTP request.
-
-This explains why API documentation can become confusing even when the documented fields and their types are accurate. The missing information concerns how those values are transformed into the actual request.
-
-For technical writers, this is a compelling reason to study the following sequence as one connected process:
+Before that `PhotoSubmission` instance leaves the client, the HTTP library flattens it into a wire format:
 
 ![An application object is serialized into an HTTP request body that the server parses into validated application data](./assets/2026-12-21-http-request-serialization.png)
 
-Each transition introduces conditions that may cause an otherwise reasonable integration to fail.
+OpenAPI 3.2's `prefixEncoding` documents the exact media type expected for each positional part of the resulting `multipart/form-data` stream:
 
-A documentation system that generates examples from OpenAPI needs to understand the encoding contract rather than simply displaying the logical schema.
+```yaml
+requestBody:
+  content:
+    multipart/form-data:
+      schema:
+        type: array
+        prefixItems:
+          - type: object
+          - type: string
+            format: binary
+      prefixEncoding:
+        - contentType: application/json
+        - contentType: image/jpeg
+```
 
-**Practical takeaway:** Experiment with sending JSON and multipart requests to a small local API. Inspect the request headers and body in your browser's developer tools. Compare what your JavaScript object looks like with what is actually transmitted.
+On the wire, the server never sees a `PhotoSubmission` class. It receives raw HTTP boundaries and headers that must match the contract:
+
+```http
+POST /photos HTTP/1.1
+Content-Type: multipart/form-data; boundary=---amypark
+
+-----amypark
+Content-Disposition: form-data; name="metadata"
+Content-Type: application/json
+
+{"caption":"Sunset over Lake Ontario","tags":["oshawa","lake"]}
+-----amypark
+Content-Disposition: form-data; name="file"; filename="sunset.jpg"
+Content-Type: image/jpeg
+
+<binary image bytes>
+-----amypark--
+```
+
+API integrations often break at this serialization boundary even when every property name and data type in the class is right. Accurate docs explain both the object schema and the wire format.
+
+**In practice:** Inspecting raw HTTP payloads alongside the OOP model that produced them shows where a valid data schema still breaks during network transmission.
 
 Recommended reading: [OpenAPI Specification](https://spec.openapis.org/oas/latest.html) and [MDN: Using FormData objects](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest_API/Using_FormData_Objects).
 
-## **4. Docs-as-code: GitHub strengthens automated security review**
+## **4. Docs-as-code: GitHub expands automated security review**
 
 **December 15, 2026 · Generally available**
 
-GitHub made three Copilot code-review security capabilities generally available: secret detection, dependency vulnerability detection, and license compliance checks.
+GitHub moved three [Copilot code review](https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/) checks to general availability: **Secret Protection AI Scan** (combining 500+ deterministic secret patterns with AI detection for unstructured credentials), **Dependency vulnerabilities** (checking added or updated packages against the GitHub Advisory Database and naming severity plus the first patched version), and **License compliance**. All three are off by default under **Settings → Copilot → Code review**.
 
-Secret detection combines recognized credential patterns with AI-based detection of less recognizable secrets. Dependency checks examine newly introduced or updated packages against reviewed advisories. License checks identify packages outside a built-in collection of commonly accepted licenses.
+### **Why this matters for docs repos**
 
-The checks are disabled by default and require configuration. The license check does not independently enforce an organization's custom license policy.
+A modern documentation repository is a full software project. It bundles React frontends, npm packages, Markdown parsers, and deployment scripts. Adding an interactive diagram library pulls in third-party dependencies, and pasting a troubleshooting snippet can accidentally leak an API key.
 
-Primary source: [GitHub's December 15 Copilot code review announcement](https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/).
+GitHub's update separates detection from enforcement. Copilot flags risky dependencies, license issues, or exposed keys in pull request comments, leaving repository rulesets, required status checks, and open source license compliance policies to decide whether a merge proceeds. Modeled as a conceptual publication policy, that split looks like this:
 
-### **Why this matters for documentation repositories**
-
-A modern documentation repository is a software supply chain in miniature.
-
-It may contain a React frontend, npm dependencies, Markdown processing libraries, API playground components, search integrations, and deployment workflows.
-
-A writer adding an interactive diagram library introduces executable third-party code. A writer adding a troubleshooting example might inadvertently commit a credential. A documentation generator might introduce a package whose license requires further review.
-
-These are software governance responsibilities even though the repository's principal purpose is technical communication.
-
-The interesting distinction in GitHub's announcement is between detecting a potential problem and enforcing an organizational decision.
-
-A review comment identifying a dependency license is a detection event. An organization's policy determines whether that license is acceptable. A required CI check or repository rule can enforce the resulting decision.
-
-These responsibilities should remain separate.
-
-For example, a documentation team might maintain the following conceptual policy:
-
-```
+```yaml
 publication_policy:
   exposed_credentials:
+    detector: secret_protection_ai_scan
     decision: block
   critical_dependency_vulnerability:
+    detector: github_advisory_database
     decision: block
   unrecognized_dependency_license:
+    detector: license_compliance
     decision: require_review
   formatting_violation:
+    detector: linter
     decision: require_correction
 ```
 
-This is an illustrative policy model, not GitHub configuration syntax.
-
-The value of representing policies explicitly is that the organization can distinguish the observation from the decision that follows it.
-
-**Practical takeaway:** Review the dependencies and CI configuration of a personal documentation website. Understand what each dependency contributes, what permissions each workflow possesses, and which checks actually prevent publication.
+**In practice:** Treating a docs repository with the same branch-protection and secret-scanning rules as application code catches leaked keys and risky packages before they ship to a live portal.
 
 ## **5. Workload identity: GitHub Apps can trust Actions workflows**
 
@@ -468,12 +457,3 @@ The intellectual advantage is that you already understand many of the semantic p
 **The concept to carry forward this week is verifiability by design.** A dependable knowledge system should preserve the relationships that allow someone to investigate its claims, identify their limitations, and determine whether the available evidence supports the conclusions being communicated.
 
 That is a substantially more ambitious undertaking than generating accurate-looking prose. And a considerably more interesting one. 🔬
-
-**Publication record · December 21, 2026**
-
-- Weekly public-source research completed.
-- New developments compared with the December 14 briefing.
-- Intended publication path: `briefs/2026-12-21.md`.
-- Repository publication not performed.
-
-**Research and publication limitations:** This edition prioritizes newly dated Drata, Redocly, and GitHub announcements. I did not establish a new React core release during the reporting period, so the frontend section examines a concrete documentation-platform defect instead. The Redis incident is supported by secondary reporting and is included as an educational example rather than verified remediation guidance. All proposed schemas, code samples, and portfolio records are illustrative and have not been executed or tested. The destination repository and publication directory remain unconfirmed, so no website update is claimed.

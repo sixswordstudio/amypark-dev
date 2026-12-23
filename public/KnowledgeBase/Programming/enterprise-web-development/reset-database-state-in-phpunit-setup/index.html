@@ -4,8 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Reset database state in PHPUnit setUp · Knowledge Base · amypark.dev</title>
-  <meta name="description" content="Reset database state in PHPUnit setUp — Enterprise Web Development (TDD-PHPUnit)" />
-  <link rel="stylesheet" href="/KnowledgeBase/Programming/assets/kb.css" />
+  <meta name="description" content="PHPUnit&#x27;s setUp() lifecycle hook executes automatically before every single test*() method, dropping and recreating the target PostgreSQL table so each test…" />
+  <link rel="stylesheet" href="/KnowledgeBase/Programming/assets/kb.css?v=neutral-nav" />
+  <link rel="canonical" href="https://amypark.dev/KnowledgeBase/Programming/enterprise-web-development/reset-database-state-in-phpunit-setup/" />
 </head>
 <body>
   <header class="site-header">
@@ -17,16 +18,14 @@
       <nav class="primary-nav" aria-label="Primary">
         <a href="/">The Dev Brief</a>
         <a href="/KnowledgeBase/Programming/" class="active">Knowledge Base</a>
-        <a href="/projects">Projects</a>
-        <a href="/about">About</a>
-        <a href="/resume">Résumé</a>
       </nav>
       <div class="header-actions">
-        <button id="search-trigger" class="search-trigger" type="button">
-          <span>Search concepts…</span>
+        <button id="search-trigger" class="search-trigger" type="button" aria-label="Search Knowledge Base">
+          <span class="search-label">Search concepts…</span><span class="search-label-short">Search</span>
           <span class="kbd">⌘K</span>
         </button>
         <button id="theme-toggle" class="theme-btn" type="button">Dark</button>
+        <a href="/resume/" class="resume-link">Résumé</a>
       </div>
     </div>
   </header>
