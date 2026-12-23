@@ -19,9 +19,9 @@
             "organization": "Six Sword Studio | Canada, Remote",
             "period": "March 2021–Present",
             "bullets": [
-              "Develops and maintains small, high-impact software tools, web services, automations, data systems, and process improvements for internal business and personal project needs.",
-              "Combines systems analysis, software development, documentation, and information architecture to reduce manual work and make project knowledge easier to verify and reuse.",
-              "Current work includes Python and TypeScript web applications, SQL and PostgreSQL data design, PHP coursework applications, documentation systems, and Git-managed project repositories."
+              "Builds and maintains software tools, web services, and data systems for internal business and personal project needs.",
+              "Maps workflows to find manual steps that can be automated and documents decisions so they can be verified and reused.",
+              "Current work includes Python and TypeScript web applications, PostgreSQL data design, and Git-managed documentation and project repositories."
             ]
           },
           {
@@ -30,7 +30,7 @@
             "period": "January–February 2025",
             "bullets": [
               "Conducted high-volume constituent outreach during a snap election and recorded accurate campaign data for follow-up and analysis.",
-              "Built respectful connections quickly, communicated campaign information clearly, and contributed to broad citywide coverage during the successful re-election campaign."
+              "Explained campaign information to constituents and contributed to broad citywide coverage during the successful re-election campaign."
             ]
           },
           {
@@ -38,10 +38,10 @@
             "organization": "Vitruvi Software | Remote",
             "period": "December 2022–April 2024",
             "bullets": [
-              "Served as the sole technical writer for a GIS-enabled telecom construction platform, translating complex product features and workflows into clear documentation for users, developers, and internal teams.",
-              "Created UI text, error messages, tooltips, in-app assistance, release notes, knowledge articles, reports, proposals, forms, templates, slide decks, learning modules, standard operating procedures, and work-method guides.",
+              "Served as the sole technical writer for a GIS-enabled telecom construction platform, covering user, product, and internal documentation.",
+              "Wrote in-product text, error messages, tooltips, and release notes. Produced knowledge articles, reports, proposals, forms, templates, slide decks, learning modules, standard operating procedures, and work-method guides.",
               "Developed the in-app content style guide for developers and updated the knowledge base to align its terminology, structure, and visual design with the product interface.",
-              "Worked with product managers, engineers, designers, support, and marketing to refine technical content in an Agile environment. Led a steering committee for user-facing content and coordinated NPS activity to prevent duplicated effort.",
+              "Worked with product, engineering, design, support, and marketing in an Agile environment. Led a steering committee for user-facing content and coordinated NPS activity to prevent duplicated effort.",
               "Evaluated and negotiated with vendors and worked with developers to roll out content, learning, and user-engagement tools.",
               "Reviewed knowledge-base analytics and user behaviour to identify content gaps, prioritize quarterly improvements, and measure their impact. Search click-through rose 101 percent year over year.",
               "Wrote Python scripts and used service APIs to automate release-note and documentation work within existing product-development pipelines.",
@@ -53,14 +53,14 @@
             "organization": "Shopify | Remote",
             "period": "May 2018–May 2022",
             "bullets": [
-              "Maintained technical documentation for IT, security, technology acceleration, and Trust, adapting internal and external content to each audience during rapid global growth.",
-              "Created training, onboarding, offboarding, hardware and software support, troubleshooting, provisioning, ownership, disruption, process, and compliance documentation.",
+              "Owned internal and external technical documentation for IT, security, technology acceleration, and Trust during rapid global growth.",
+              "Created training and onboarding materials and documented offboarding, hardware and software support, troubleshooting, provisioning, ownership, disruptions, and compliance processes.",
               "Managed documentation revisions in Git and GitHub using a docs-as-code workflow with Markdown, command-line tools, VS Code, PDF generation, and private Jekyll publishing.",
               "Worked with security teams and subject-matter experts to prepare audit evidence and clear explanations for SOC 2 and SOX reviews. Researched GDPR and internal technology structures for compliance reporting.",
               "Led the migration of a 135-page IT guide from Google Docs into a structured knowledge platform, evaluating GitHub, Guru, and an internal website before selecting and implementing the platform.",
               "Scaled the knowledge base to approximately 500–550 documents serving more than 250 people across eight globally distributed groups; adoption reached the high 90-percent range and repeat questions decreased.",
               "Established topic ownership, verification status, and standardized templates to keep the knowledge base current. Used adoption measures, search reporting, Slack-channel audits, and contributor reporting to track how well it served teams.",
-              "Maintained the information architecture, reviewed guidance against product and process changes, and coordinated updates with stakeholders across organizations and time zones."
+              "Reviewed guidance against product and process changes and coordinated updates with stakeholders across organizations and time zones."
             ]
           },
           {
@@ -68,8 +68,8 @@
             "organization": "Shopify | Canada, Remote",
             "period": "October 2017–May 2018",
             "bullets": [
-              "Provided technical troubleshooting and business guidance to entrepreneurs operating online stores around the world.",
-              "Triaged technical and account issues, de-escalated difficult conversations, documented cases in Zendesk, and created a repeatable note structure for reliable team handoffs.",
+              "Troubleshot technical issues and advised entrepreneurs operating online stores worldwide.",
+              "Triaged account issues, de-escalated difficult conversations, and standardized Zendesk case notes for reliable team handoffs.",
               "Updated internal administrative records and knowledge resources while representing company values in direct client interactions."
             ]
           }
@@ -152,7 +152,7 @@
             "organization": "Vancouver Island University | Nanaimo, British Columbia",
             "period": "Beginning 2013, part-time",
             "bullets": [
-              "Dean's List for Academic Achievement, 2014; June Jeffries Liberal Studies Scholarship Fund recognition; Kim Moews Award for writing."
+              "Dean's List for Academic Achievement, 2014; June Jeffries Liberal Studies Scholarship Fund recognition."
             ]
           }
         ]
@@ -164,55 +164,55 @@
           {
             "title": "Systems analysis",
             "paragraphs": [
-              "I turn intake answers into requirements, use cases, and activity flows. At Six Sword Studio and Durham College, I designed templates that connect those decisions to deliverables, dependencies, and the evidence each report needs."
+              "I turn intake answers into requirements and use cases, then map each decision to the evidence and deliverables it affects."
             ]
           },
           {
             "title": "Software development",
             "paragraphs": [
-              "At Vitruvi Software, I wrote Python scripts and used service APIs to automate release-note and documentation tasks inside the existing development pipeline. At Six Sword Studio, I build and maintain web applications, small tools, and automations using Git."
+              "I look for repetitive steps that can be built into an existing workflow. I use APIs and scripts to automate those steps and keep the changes in version control."
             ]
           },
           {
             "title": "Languages and data",
             "paragraphs": [
-              "I use Python and TypeScript for application work and SQL and PostgreSQL to model data. At Durham College, I built database-backed PHP applications and worked with object-oriented design and file handling in C# and Java."
+              "I design relational schemas around how an application reads and updates data. My coursework also includes object-oriented class design and validation for web and desktop applications."
             ]
           },
           {
             "title": "Documentation engineering",
             "paragraphs": [
-              "I use document control practices such as version tracking, standardized templates, and content reviews. At Shopify, I migrated a 135-page IT guide to a central knowledge base and used topic ownership and verification status to help teams keep it current."
+              "I treat the documentation lifecycle as ongoing work. Document control connects a published version to its source, an owner, and a review process so teams can tell when guidance needs an update."
             ]
           },
           {
             "title": "Technical communication",
             "paragraphs": [
-              "I write and edit for clarity, consistency, and audience needs across guides, procedures, training, and in-product help. At Vitruvi, I worked with engineers, product managers, and designers and wrote a style guide for consistent terminology. At BCS Group, I edited and proofread material for five publications."
+              "I edit technical material for structure, terminology, and the action a reader needs to take. I apply the same editorial judgment across product interfaces, procedures, training, and long-form publications."
             ]
           },
           {
             "title": "User experience",
             "paragraphs": [
-              "At Vitruvi, I used search data and user behaviour to find gaps in the knowledge base and plan improvements. Search click-through rose 101 percent year over year. I also revised the knowledge base to align with the product interface and provided usability feedback during acceptance testing."
+              "I use search behaviour and usability feedback to decide what to fix first, then check whether people can find the guidance they need."
             ]
           },
           {
             "title": "Security and compliance",
             "paragraphs": [
-              "At Shopify, I worked with security specialists to prepare SOC 2 and SOX-oriented evidence and explanations for auditors. I researched GDPR for compliance reporting and documented access, provisioning, and disruption procedures for internal audiences."
+              "I separate the procedure someone needs to follow from the evidence an auditor needs to verify. That distinction informs how I write access, provisioning, and disruption documentation."
             ]
           },
           {
             "title": "Operations and leadership",
             "paragraphs": [
-              "I coordinate content changes with the people who write, maintain, and use the documentation. At Vitruvi, I led a content steering committee, helped evaluate and roll out learning tools, and used analytics to prioritize improvements. At Shopify, I coordinated documentation work across time zones for a knowledge base used by eight groups."
+              "I bring subject-matter experts, product teams, and support together to agree who owns a change and what to prioritize. I look for ways to reduce duplicate work and make follow-up easier."
             ]
           },
           {
             "title": "Service and communication",
             "paragraphs": [
-              "As a Shopify Technical Support Advisor, I triaged account and storefront issues and wrote Zendesk case notes for reliable handoffs. I applied the same habits of clear communication and careful record-keeping in constituent outreach and in sensitive work with families."
+              "I explain the next step in plain language and record enough context for the next person to pick up the case. That applies to technical support, constituent outreach, and sensitive client communication."
             ]
           },
           {
@@ -229,7 +229,7 @@
       {
         "title": "Professional summary",
         "paragraphs": [
-          "Technical writer and editor with seven years of experience across B2B software, IT, and security. I preserve technical meaning while turning complex material into product guidance for customers, style guidance for developers, and evidence summaries for auditors. I use document control practices such as version tracking and content reviews to keep published material current."
+          "Technical writer and editor with seven years of experience across B2B software, IT, and security. I make complex information usable for customers, developers, and auditors, with a focus on technical editing, document control, and systems development."
         ]
       },
       {
@@ -277,7 +277,6 @@
         "bullets": [
           "Raymond D. Cohen Foundation Grant, 2014 — editorial internship and accessibility-media work.",
           "Kim Moews Award, 2013/2014 — writing award for an analysis of The Road by Cormac McCarthy.",
-          "Dean's List, Vancouver Island University, 2014; Durham College Honour Roll, Winter 2025.",
           "Published and credited editorial work in BCS Group magazines, including an article for parents of children with special needs.",
           "Self-published Nowhereland, a book of poetry, after learning Adobe InDesign and managing the print-production process."
         ]
