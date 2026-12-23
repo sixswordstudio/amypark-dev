@@ -318,23 +318,27 @@ class ResumePage:
     def contents(self):
         links = "".join(f'<li><a href="#{profile_anchor(section)}">{escape(section["title"])}</a></li>'
                         for section in self.sections)
-        return f'''<aside class="right-rail" aria-label="Résumé contents">
-          <div class="rail-heading">On this page</div><ul class="toc-list">{links}</ul>
-        </aside>'''
+        return f'''<nav class="resume-contents" aria-label="Résumé contents">
+          <ul class="toc-list">{links}</ul>
+        </nav>'''
+
+    def render_section(self, section):
+        heading = escape(section["title"])
+        anchor = profile_anchor(section)
+        body = render_profile_text(section)
+        entries = "".join(render_profile_entry(entry, timeline=anchor == "professional-experience")
+                          for entry in section.get("entries", ()))
+        if group := section.get("compact_group"):
+            roles = "".join(f'<div>{render_profile_entry(entry, heading_level=4)}</div>'
+                            for entry in group["entries"])
+            entries += (f'<div class="profile-compact-group"><h3>{escape(group["title"])}</h3>'
+                        f'<div class="profile-compact-roles">{roles}</div></div>')
+        return f'<section><h2 id="{anchor}">{heading}</h2>{body}{entries}</section>'
 
     def render(self):
-        sections = []
-        for section in self.sections:
-            heading = escape(section["title"])
-            anchor = profile_anchor(section)
-            body = render_profile_text(section)
-            entries = "".join(map(render_profile_entry, section.get("entries", ())))
-            if group := section.get("compact_group"):
-                roles = "".join(f'<div>{render_profile_entry(entry, heading_level=4)}</div>'
-                                for entry in group["entries"])
-                entries += (f'<div class="profile-compact-group"><h3>{escape(group["title"])}</h3>'
-                            f'<div class="profile-compact-roles">{roles}</div></div>')
-            sections.append(f'<section><h2 id="{anchor}">{heading}</h2>{body}{entries}</section>')
+        experience, education, skills, *other_sections = self.sections
+        reference = self.render_section(education) + self.render_section(skills)
+        supplemental = "".join(map(self.render_section, other_sections))
         meta = [f'<span>{escape(self.content.get("meta", "Amy Park"))}</span>']
         for contact in self.content.get("contacts", ()):
             meta.append(f'<a href="{escape(contact["url"])}" aria-label="{escape(contact["accessibility"])}">'
@@ -345,7 +349,14 @@ class ResumePage:
           <p class="issue-deck">{escape(self.intro)}</p>
           <div class="page-meta profile-meta">{"".join(meta)}</div>
         </header>
-        <div class="prose resume-prose">{"".join(sections)}</div>'''
+        {self.contents()}
+        <div class="prose resume-prose">
+          <div class="resume-columns">
+            {self.render_section(experience)}
+            <div class="resume-reference">{reference}</div>
+          </div>
+          <div class="resume-supplemental">{supplemental}</div>
+        </div>'''
 
 
 def profile_anchor(section):
@@ -359,12 +370,22 @@ def render_profile_text(content):
     return paragraphs + listing
 
 
-def render_profile_entry(entry, *, heading_level=3):
+def render_profile_entry(entry, *, heading_level=3, timeline=False):
     metadata = " · ".join(escape(entry[field]) for field in ("organization", "period") if field in entry)
     detail = f'<p class="profile-entry-meta">{metadata}</p>' if metadata else ""
     anchor = f' id="{escape(entry["id"])}"' if "id" in entry else ""
     heading = f'<h{heading_level}{anchor}>{escape(entry["title"])}</h{heading_level}>'
-    return heading + detail + render_profile_text(entry)
+    body = render_profile_text(entry)
+    if timeline:
+        period = escape(entry["period"])
+        organization = escape(entry["organization"])
+        return (
+            f'<article class="resume-role">{heading}'
+            f'<p class="resume-role-period">{period}</p>'
+            f'<p class="profile-entry-meta">{organization}</p>'
+            f'<div class="resume-role-body">{body}</div></article>'
+        )
+    return heading + detail + body
 
 
 def navigation_link(href, label, css, *, active=False, current=False):
@@ -397,7 +418,7 @@ def render_sidebar(catalog, section, selected):
     </aside>'''
 
 
-def page(title, description, section, body, catalog, *, canonical="", selected="", context_rail="",
+def page(title, description, section, body, catalog, *, canonical="", selected="",
          structured_data=None, title_suffix="Amy Park", margin_notes=False):
     canonical_link = f'<link rel="canonical" href="{escape(canonical)}">' if canonical else ""
     if structured_data:
@@ -410,7 +431,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
     resume = section == "resume"
     resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link", current=resume)
     note_script = '<script src="/assets/margin-notes.js" defer></script>' if margin_notes else ""
-    rail = context_rail or '<aside class="right-rail" aria-hidden="true"></aside>'
+    rail = '<aside class="right-rail" aria-hidden="true"></aside>'
     return f'''<!doctype html>
 <html lang="en" data-base-path="{KB_PATH}">
 <head>
@@ -420,7 +441,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
   <meta name="description" content="{escape(description)}">
   {canonical_link}
   <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=neutral-nav">
-  <link rel="stylesheet" href="/assets/site.css?v=9">
+  <link rel="stylesheet" href="/assets/site.css?v=10">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
   <script src="{KB_PATH}/assets/kb.js?v=portfolio" defer></script>
   {note_script}
@@ -659,7 +680,7 @@ def build(source, public):
         write(stage / "index.html", render_home(catalog, latest_body, canonical_origin, author))
         write(stage / "resume/index.html",
               page(resume.search_title, resume.search_description, "resume", resume.render(), catalog,
-                   canonical=resume_url, context_rail=resume.contents(),
+                   canonical=resume_url,
                    structured_data=resume.structured_data(resume_url, person_id)))
 
         if briefs.exists():

@@ -38,14 +38,14 @@
             "organization": "Vitruvi Software | Remote",
             "period": "December 2022–April 2024",
             "bullets": [
-              "Served as the sole technical writer for a GIS-enabled, end-to-end telecom construction platform, producing user, product, process, project, and internal documentation.",
+              "Served as the sole technical writer for a GIS-enabled telecom construction platform, translating complex product features and workflows into clear documentation for users, developers, and internal teams.",
               "Created UI text, error messages, tooltips, in-app assistance, release notes, knowledge articles, reports, proposals, forms, templates, slide decks, learning modules, standard operating procedures, and work-method guides.",
-              "Wrote the in-app content style guide for developers and revised the knowledge-base design to align with the product interface.",
-              "Partnered with product managers, engineers, designers, support, marketing, and other stakeholders in an Agile environment; led a steering committee for user-facing content and coordinated NPS activity to prevent duplicated effort.",
-              "Implemented and supported adoption of content, learning, and user-engagement tools, including vendor evaluation and negotiation and developer collaboration.",
-              "Used knowledge-base analytics and user behaviour to identify gaps, plan quarterly improvements, and optimize search; increased search click-through rate by 101 percent year over year.",
+              "Developed the in-app content style guide for developers and updated the knowledge base to align its terminology, structure, and visual design with the product interface.",
+              "Worked with product managers, engineers, designers, support, and marketing to refine technical content in an Agile environment. Led a steering committee for user-facing content and coordinated NPS activity to prevent duplicated effort.",
+              "Evaluated and negotiated with vendors and worked with developers to roll out content, learning, and user-engagement tools.",
+              "Reviewed knowledge-base analytics and user behaviour to identify content gaps, prioritize quarterly improvements, and measure their impact. Search click-through rose 101 percent year over year.",
               "Wrote Python scripts and used service APIs to automate release-note and documentation work within existing product-development pipelines.",
-              "Supported quality assurance and user-acceptance testing with release-critical documentation and usability feedback."
+              "Supported quality assurance and user-acceptance testing by preparing release-critical documentation and reporting usability issues."
             ]
           },
           {
@@ -53,14 +53,14 @@
             "organization": "Shopify | Remote",
             "period": "May 2018–May 2022",
             "bullets": [
-              "Wrote and maintained internal and external documentation for IT, security, technology acceleration, and Trust audiences during a period of rapid global growth.",
+              "Maintained technical documentation for IT, security, technology acceleration, and Trust, adapting internal and external content to each audience during rapid global growth.",
               "Created training, onboarding, offboarding, hardware and software support, troubleshooting, provisioning, ownership, disruption, process, and compliance documentation.",
-              "Worked in docs-as-code environments using Markdown, Git, GitHub, command-line tools, VS Code, PDF generation, and private Jekyll publishing.",
-              "Collaborated with security teams and subject-matter experts to prepare SOC 2 and SOX-oriented evidence and auditor-facing explanations; researched GDPR and internal technology structures for compliance reporting.",
+              "Managed documentation revisions in Git and GitHub using a docs-as-code workflow with Markdown, command-line tools, VS Code, PDF generation, and private Jekyll publishing.",
+              "Worked with security teams and subject-matter experts to prepare audit evidence and clear explanations for SOC 2 and SOX reviews. Researched GDPR and internal technology structures for compliance reporting.",
               "Led the migration of a 135-page IT guide from Google Docs into a structured knowledge platform, evaluating GitHub, Guru, and an internal website before selecting and implementing the platform.",
               "Scaled the knowledge base to approximately 500–550 documents serving more than 250 people across eight globally distributed groups; adoption reached the high 90-percent range and repeat questions decreased.",
-              "Introduced topic ownership, verification status, templates, trust and adoption measures, search reporting, Slack-channel audits, and contributor reporting to make knowledge work visible and maintainable.",
-              "Designed and maintained information hierarchies, reviewed content for product and process changes, and coordinated work across organizations and time zones."
+              "Established topic ownership, verification status, and standardized templates to keep the knowledge base current. Used adoption measures, search reporting, Slack-channel audits, and contributor reporting to track how well it served teams.",
+              "Maintained the information architecture, reviewed guidance against product and process changes, and coordinated updates with stakeholders across organizations and time zones."
             ]
           },
           {
@@ -111,7 +111,7 @@
               "organization": "BCS Group | Toronto, Ontario",
               "period": "May–August 2014",
               "bullets": [
-                "Wrote, edited, and proofread content for Abilities, Today's Kids in Motion, Homefront, Rehab and Community Care, and Caregiver Solutions publications.",
+                "Wrote, edited, and proofread articles for Abilities, Today's Kids in Motion, Homefront, Rehab and Community Care, and Caregiver Solutions, adapting copy for each publication’s readers.",
                 "Maintained WordPress content and distribution data and provided front-desk, email, filing, subscription, and office-administration support under deadline."
               ]
             },
@@ -182,13 +182,13 @@
           {
             "title": "Documentation engineering",
             "paragraphs": [
-              "At Shopify, I migrated a 135-page IT guide into a structured knowledge base that grew to roughly 500–550 documents. I introduced topic owners, verification status, and templates so teams could maintain the content as systems and processes changed."
+              "I use document control practices such as version tracking, standardized templates, and content reviews. At Shopify, I migrated a 135-page IT guide to a central knowledge base and used topic ownership and verification status to help teams keep it current."
             ]
           },
           {
             "title": "Technical communication",
             "paragraphs": [
-              "At Vitruvi, I wrote in-product help, error messages, release notes, and work-method guides for a telecom construction platform. I also wrote a content style guide so developers could use consistent language across the product. At Shopify, I created onboarding, troubleshooting, and provisioning guides for IT and security teams."
+              "I write and edit for clarity, consistency, and audience needs across guides, procedures, training, and in-product help. At Vitruvi, I worked with engineers, product managers, and designers and wrote a style guide for consistent terminology. At BCS Group, I edited and proofread material for five publications."
             ]
           },
           {
@@ -206,7 +206,7 @@
           {
             "title": "Operations and leadership",
             "paragraphs": [
-              "At Vitruvi, I led a committee for user-facing content and coordinated customer-feedback work so teams could avoid duplicating effort. I also evaluated and helped implement content and learning tools. At Shopify, I coordinated documentation work across time zones for a knowledge base used by eight groups."
+              "I coordinate content changes with the people who write, maintain, and use the documentation. At Vitruvi, I led a content steering committee, helped evaluate and roll out learning tools, and used analytics to prioritize improvements. At Shopify, I coordinated documentation work across time zones for a knowledge base used by eight groups."
             ]
           },
           {

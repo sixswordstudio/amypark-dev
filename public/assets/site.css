@@ -114,11 +114,6 @@
 @media (max-width: 820px) {
   .resume-site .resume-sidebar { visibility: visible; }
 }
-.resume-prose > section > h2 {
-  padding-bottom: .45rem;
-  font-family: var(--resume-serif);
-  border-bottom: 1px solid var(--border);
-}
 .resume-site .toc-list a:hover { color: var(--accent); }
 
 .annotated-paragraph { display: flow-root; position: relative; }
@@ -143,4 +138,55 @@
 @media screen and (min-width: 1121px) and (prefers-reduced-motion: no-preference) {
   .margin-note { transition: opacity 420ms ease-out, transform 510ms cubic-bezier(.2, .7, .3, 1); }
   .margin-note[data-awaiting-reveal] { opacity: 0; transform: translate(7px, 15px); }
+}
+
+/* Résumé experience is a timeline with education and skills alongside on wide screens. */
+.resume-site .shell { grid-template-columns: minmax(0, 1fr); }
+.resume-site .content-col {
+  grid-column: 1;
+  max-width: 80rem;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+.resume-site .right-rail { display: none; }
+.resume-site .resume-contents { display: none; }
+.resume-contents .toc-list { display: flex; flex-wrap: wrap; gap: .4rem 1.15rem; margin: 0; }
+.resume-contents .toc-list li { margin: 0; }
+
+.resume-prose section > h2 { font-family: var(--resume-serif); border-bottom: 1px solid var(--border); padding-bottom: .4rem; }
+.resume-columns > section > h2:first-child, .resume-reference > section:first-child > h2:first-child { margin-top: 0; }
+.resume-supplemental { max-width: 72ch; margin-top: 2rem; }
+.resume-role {
+  position: relative;
+  padding: .9rem 0 .85rem 1rem;
+  border-inline-start: 1px solid var(--border);
+}
+.resume-role::before {
+  content: "";
+  position: absolute;
+  top: 1.28rem;
+  inset-inline-start: -.25rem;
+  width: .44rem;
+  height: .44rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.brief-site .prose .resume-role h3 { margin: 0 0 .25rem; }
+.brief-site .prose .resume-role-period {
+  margin: 0 0 .25rem;
+  color: var(--ink-muted);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+.brief-site .prose .resume-role .profile-entry-meta { margin: 0 0 .45rem; }
+.brief-site .prose .resume-role-body ul { margin-bottom: 0; }
+
+@media screen and (min-width: 660px) {
+  .resume-role { display: grid; grid-template-columns: minmax(7.5rem, 1fr) minmax(0, 4.5fr); column-gap: 1rem; }
+  .resume-role > :is(h3, .profile-entry-meta, .resume-role-body) { grid-column: 2; }
+  .resume-role > .resume-role-period { grid-column: 1; grid-row: 1 / span 2; }
+}
+@media screen and (min-width: 1020px) {
+  .resume-site .resume-contents { display: block; margin-bottom: 1.6rem; }
+  .resume-columns { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.25rem); }
+  .resume-reference { padding-inline-start: clamp(1rem, 2.5vw, 2rem); border-inline-start: 1px solid var(--border); }
 }

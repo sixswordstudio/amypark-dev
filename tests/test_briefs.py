@@ -93,6 +93,12 @@ class BriefBuildTests(unittest.TestCase):
         resume = self.html("resume/index.html")
         self.assertIn('<h1 class="page-title">Amy Park</h1>', resume)
         self.assertIn('class="resume-link" aria-current="page"', resume)
+        self.assertIn('class="resume-columns"', resume)
+        self.assertIn('class="resume-role-period">December 2022–April 2024', resume)
+        reference = resume.split('<div class="resume-reference">', 1)[1]
+        self.assertLess(reference.index('id="education"'), reference.index('id="competencies"'))
+        self.assertIn("standardized templates", resume)
+        self.assertNotIn("Workday", resume)
         order = ("professional-experience", "education", "competencies", "professional-summary",
                  "selected-development-and-systems-projects", "awards-and-publications", "languages")
         for attribute, prefix in (("id", ""), ("href", "#")):
