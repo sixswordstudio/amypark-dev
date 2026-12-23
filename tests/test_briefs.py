@@ -120,7 +120,7 @@ class BriefBuildTests(unittest.TestCase):
         self.assertIn('class="resume-link" aria-current="page"', resume)
         self.assertIn('class="resume-columns"', resume)
         self.assertIn('class="resume-role-period">December 2022–April 2024', resume)
-        reference = resume.split('<div class="resume-reference">', 1)[1]
+        reference = resume.split('<div class="resume-reference" data-resume-group>', 1)[1]
         self.assertLess(reference.index('id="education"'), reference.index('id="competencies"'))
         self.assertIn("standardized templates", resume)
         self.assertNotIn("Workday", resume)
@@ -139,6 +139,15 @@ class BriefBuildTests(unittest.TestCase):
         self.assertIn('>LinkedIn</a>', resume)
         self.assertNotIn('href="mailto:', resume)
         self.assertNotIn('href="tel:', resume)
+        self.assertIn('class="resume-controls" hidden', resume)
+        self.assertIn('data-edition="chronological"', resume)
+        self.assertIn('data-edition="career"', resume)
+        self.assertIn('data-edition="passion-projects"', resume)
+        self.assertIn('data-edition="side-quests"', resume)
+        self.assertIn('data-editions="passion-projects side-quests"><h3>Desktop Game Overlay', resume)
+        self.assertIn('data-evidence="documentation">English: expert professional proficiency.', resume)
+        self.assertIn('src="/assets/resume.js?v=1"', resume)
+        self.assertNotIn('/assets/resume.js', self.html("index.html"))
 
     def test_resume_search_metadata_describes_public_experience(self):
         self.build()

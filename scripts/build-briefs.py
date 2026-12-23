@@ -270,6 +270,16 @@ def issue_navigation(older, newer):
     return f'<nav class="issue-nav" aria-label="Issue navigation">{"".join(links)}</nav>'
 
 
+RESUME_EDITIONS = (
+    ("chronological", "Chronological"), ("career", "Career"),
+    ("passion-projects", "Passion projects"), ("side-quests", "Side quests"),
+)
+RESUME_TOPICS = (
+    ("all", "All"), ("technical", "Technical"),
+    ("documentation", "Documentation"), ("compliance", "Audit &amp; compliance"),
+)
+
+
 @dataclass(frozen=True)
 class ResumePage:
     content: dict
@@ -323,6 +333,27 @@ class ResumePage:
           <ul class="toc-list">{links}</ul>
         </nav>'''
 
+    def controls(self):
+        editions = "".join(
+            f'<button type="button" data-edition="{key}">{label}</button>'
+            for key, label in RESUME_EDITIONS
+        )
+        topics = "".join(
+            f'<button type="button" data-topic="{key}" aria-pressed="{str(key == "all").lower()}">{label}</button>'
+            for key, label in RESUME_TOPICS
+        )
+        return f'''<div class="resume-controls" hidden>
+          <div class="resume-control-row">
+            <span class="resume-control-label" id="resume-edition-label">View by</span>
+            <div class="resume-editions" aria-labelledby="resume-edition-label">{editions}</div>
+          </div>
+          <div class="resume-control-row">
+            <span class="resume-control-label" id="resume-topic-label">Highlight</span>
+            <div class="resume-topics" role="group" aria-labelledby="resume-topic-label">{topics}</div>
+          </div>
+          <p class="resume-filter-status" role="status" aria-atomic="true"></p>
+        </div>'''
+
     def render_section(self, section):
         heading = escape(section["title"])
         anchor = profile_anchor(section)
@@ -330,11 +361,10 @@ class ResumePage:
         entries = "".join(render_profile_entry(entry, timeline=anchor == "professional-experience")
                           for entry in section.get("entries", ()))
         if group := section.get("compact_group"):
-            roles = "".join(f'<div>{render_profile_entry(entry, heading_level=4)}</div>'
-                            for entry in group["entries"])
-            entries += (f'<div class="profile-compact-group"><h3>{escape(group["title"])}</h3>'
+            roles = "".join(render_profile_entry(entry, heading_level=4) for entry in group["entries"])
+            entries += (f'<div class="profile-compact-group" data-resume-group><h3>{escape(group["title"])}</h3>'
                         f'<div class="profile-compact-roles">{roles}</div></div>')
-        return f'<section><h2 id="{anchor}">{heading}</h2>{body}{entries}</section>'
+        return f'<section data-resume-group><h2 id="{anchor}">{heading}</h2>{body}{entries}</section>'
 
     def render(self):
         experience, education, skills, *other_sections = self.sections
@@ -350,13 +380,16 @@ class ResumePage:
           <p class="issue-deck">{escape(self.intro)}</p>
           <div class="page-meta profile-meta">{"".join(meta)}</div>
         </header>
-        {self.contents()}
-        <div class="prose resume-prose">
-          <div class="resume-columns">
-            {self.render_section(experience)}
-            <div class="resume-reference">{reference}</div>
+        {self.controls()}
+        <div id="resume-edition-panel">
+          {self.contents()}
+          <div class="prose resume-prose">
+            <div class="resume-columns" data-resume-group>
+              {self.render_section(experience)}
+              <div class="resume-reference" data-resume-group>{reference}</div>
+            </div>
+            <div class="resume-supplemental" data-resume-group>{supplemental}</div>
           </div>
-          <div class="resume-supplemental">{supplemental}</div>
         </div>'''
 
 
@@ -364,14 +397,30 @@ def profile_anchor(section):
     return section.get("id") or tag_slug(section["title"])
 
 
+def resume_edition_attributes(editions):
+    return f' data-resume-item data-editions="{escape(" ".join(editions))}"'
+
+
+def render_profile_statement(tag, statement):
+    attributes = ""
+    if isinstance(statement, dict):
+        if editions := statement.get("editions"):
+            attributes += resume_edition_attributes(editions)
+        if topics := statement.get("topics"):
+            attributes += f' data-evidence="{escape(" ".join(topics))}"'
+        statement = statement["text"]
+    return f"<{tag}{attributes}>{escape(statement)}</{tag}>"
+
+
 def render_profile_text(content):
-    paragraphs = "".join(f'<p>{escape(paragraph)}</p>' for paragraph in content.get("paragraphs", ()))
-    bullets = "".join(f'<li>{escape(bullet)}</li>' for bullet in content.get("bullets", ()))
+    paragraphs = "".join(render_profile_statement("p", paragraph) for paragraph in content.get("paragraphs", ()))
+    bullets = "".join(render_profile_statement("li", bullet) for bullet in content.get("bullets", ()))
     listing = f"<ul>{bullets}</ul>" if bullets else ""
     return paragraphs + listing
 
 
 def render_profile_entry(entry, *, heading_level=3, timeline=False):
+    attributes = resume_edition_attributes(entry.get("editions", ("career",)))
     metadata = " · ".join(escape(entry[field]) for field in ("organization", "period") if field in entry)
     detail = f'<p class="profile-entry-meta">{metadata}</p>' if metadata else ""
     anchor = f' id="{escape(entry["id"])}"' if "id" in entry else ""
@@ -381,12 +430,12 @@ def render_profile_entry(entry, *, heading_level=3, timeline=False):
         period = escape(entry["period"])
         organization = escape(entry["organization"])
         return (
-            f'<article class="resume-role">{heading}'
+            f'<article class="resume-role"{attributes}>{heading}'
             f'<p class="resume-role-period">{period}</p>'
             f'<p class="profile-entry-meta">{organization}</p>'
             f'<div class="resume-role-body">{body}</div></article>'
         )
-    return heading + detail + body
+    return f'<div{attributes}>{heading}{detail}{body}</div>'
 
 
 def navigation_link(href, label, css, *, active=False, current=False):
@@ -432,6 +481,8 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
     resume = section == "resume"
     resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link", current=resume)
     note_script = '<script src="/assets/margin-notes.js" defer></script>' if margin_notes else ""
+    resume_assets = """<link rel="stylesheet" href="/assets/resume.css?v=1">
+  <script src="/assets/resume.js?v=1" defer></script>""" if resume else ""
     rail = '<aside class="right-rail" aria-hidden="true"></aside>'
     return f'''<!doctype html>
 <html lang="en" data-base-path="{KB_PATH}">
@@ -445,7 +496,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
   <link rel="stylesheet" href="/assets/site.css?v=11">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
   <script src="{KB_PATH}/assets/kb.js?v=portfolio" defer></script>
-  {note_script}
+  {note_script}{resume_assets}
 </head>
 <body class="brief-site{" resume-site" if resume else ""}">
   <a class="skip-link" href="#main">Skip to content</a>

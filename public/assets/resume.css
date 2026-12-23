@@ -1,0 +1,138 @@
+.resume-controls {
+  --technical: #315c85;
+  --documentation: #a44f28;
+  --compliance: #536745;
+  margin-block: 1.65rem 1.4rem;
+  padding-block: .35rem .55rem;
+  border-block: 1px solid var(--border);
+  background: var(--bg);
+}
+[data-theme="dark"] .resume-controls,
+[data-theme="dark"] #resume-edition-panel {
+  --technical: #9cbce6;
+  --documentation: #e6a180;
+  --compliance: #aec19c;
+}
+.resume-control-row {
+  display: grid;
+  grid-template-columns: 5.75rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: .2rem;
+}
+.resume-control-label {
+  color: var(--ink-muted);
+  font-size: .73rem;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.resume-editions,
+.resume-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .65rem;
+}
+.resume-editions { gap: .15rem clamp(.85rem, 2vw, 1.7rem); }
+.resume-controls button {
+  min-height: 2.75rem;
+  padding: .25rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.resume-editions button {
+  border-bottom: 2px solid transparent;
+  font: 400 1.22rem/1.2 var(--resume-serif);
+}
+.resume-editions button:hover,
+.resume-editions [aria-selected="true"] { color: var(--ink); }
+.resume-editions [aria-selected="true"] { border-color: var(--accent); }
+
+.resume-topics button {
+  --topic-colour: var(--ink-muted);
+  min-height: 2.5rem;
+  padding-inline: .72rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font: inherit;
+  font-size: .85rem;
+}
+.resume-topics button:not([data-topic="all"])::before {
+  content: "";
+  display: inline-block;
+  width: .4rem;
+  height: .4rem;
+  margin-inline-end: .4rem;
+  border-radius: 50%;
+  background: var(--topic-colour);
+  vertical-align: .13em;
+}
+.resume-topics button:hover,
+.resume-topics [aria-pressed="true"] { border-color: var(--topic-colour); }
+.resume-topics [aria-pressed="true"] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--topic-colour) 13%, var(--bg));
+}
+.resume-topics [data-topic="technical"],
+[data-highlight="technical"] { --topic-colour: var(--technical, #315c85); }
+.resume-topics [data-topic="documentation"],
+[data-highlight="documentation"] { --topic-colour: var(--documentation, #a44f28); }
+.resume-topics [data-topic="compliance"],
+[data-highlight="compliance"] { --topic-colour: var(--compliance, #536745); }
+
+.resume-filter-status {
+  margin: .2rem 0 0 5.75rem;
+  color: var(--ink-muted);
+  font-size: .78rem;
+  line-height: 1.45;
+}
+#resume-edition-panel { min-width: 0; }
+[data-highlight="technical"] [data-evidence~="technical"],
+[data-highlight="documentation"] [data-evidence~="documentation"],
+[data-highlight="compliance"] [data-evidence~="compliance"] {
+  border-radius: .12rem;
+  background: color-mix(in srgb, var(--topic-colour) 15%, var(--bg));
+  box-shadow: -.27rem 0 0 0 var(--topic-colour);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .resume-controls button { transition: border-color .16s, background-color .16s, color .16s; }
+  .resume-prose [data-evidence] { transition: background-color .2s, box-shadow .2s; }
+}
+@media screen and (min-width: 1020px) {
+  .resume-controls:not([hidden]) {
+    position: sticky;
+    top: 59px;
+    z-index: 2;
+  }
+  .resume-site .resume-controls:not([hidden]) + #resume-edition-panel .prose [id] {
+    scroll-margin-top: 12rem;
+  }
+  .resume-columns:has(> [hidden]) { display: block; }
+  .resume-columns:has(> section[hidden]) .resume-reference {
+    max-width: 72ch;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
+@media (max-width: 560px) {
+  .resume-control-row { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .resume-control-row + .resume-control-row { margin-top: .5rem; }
+  .resume-editions,
+  .resume-topics {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    justify-items: start;
+    column-gap: 1rem;
+  }
+  .resume-filter-status { margin: .35rem 0 0; }
+}
+@media screen {
+  .resume-controls[hidden],
+  #resume-edition-panel [hidden] { display: none !important; }
+}
+@media print {
+  .resume-controls { display: none; }
+  .resume-prose [hidden] { display: revert !important; }
+  .resume-prose [data-evidence] { box-shadow: none !important; background: transparent !important; }
+}
