@@ -1,31 +1,21 @@
 ---
 status: published
 date: 2026-08-10
-title: Trust documentation just became runtime documentation
-summary: This week’s most important development is not a new documentation framework. It is that several trends we have been following for months have crossed from “interesting architecture” into operational responsibility.
+title: I’d like to see the picture after you download it
+summary: The label was there when the image left the studio. Now for a little trip through the export menu.
 tags: ["Governance", "Security"]
-description: Why trust documentation needs runtime evidence, and how MCP, authorization models, and schema-driven portals change the documentation lifecycle.
+description: The label was there when the image left the studio. Now for a little trip through the export menu.
 ---
 
-This week’s most important development is not a new documentation framework. It is that several trends we have been following for months have crossed from “interesting architecture” into **operational responsibility**.
+Imagine a family photograph of six people on a beach. Five are looking at the camera. Through a small miracle of modern software the sixth has finally opened his eyes.
 
-AI systems are now being governed through machine-readable policies, audit events, tool registries, and legally significant disclosure mechanisms. At the same time, documentation platforms are exposing themselves directly to agents through MCP and structured Markdown. The practical consequence is that the boundary between “documentation” and “system configuration” is getting thinner.
+In the photo editor there’s a little notice explaining that AI helped with the picture. It’s in the grey area just outside the frame. I’m wondering how much of that news is going to make it into the Christmas card.
 
-For a technical writer learning programming, that changes the target skill set considerably. The valuable person is increasingly not the one who can simply make documentation prettier or faster to produce. It is the person who can design a reliable knowledge pipeline in which the right source is retrieved, the right rule is applied, the right UI is rendered, and the resulting claim can be traced back to evidence.
+## The trip to the printer
 
-## 1. Trust documentation just became runtime documentation
+On August 2 the [EU AI Act’s Article 50 transparency provisions](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content) began to apply. They cover several situations, including telling people when they’re interacting with certain AI systems and marking certain kinds of generated or altered material in a form a machine can read. [The details](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content) depend on the job, the circumstances and who’s doing it.
 
-The EU AI Act’s Article 50 transparency obligations began applying on **August 2, 2026**. They cover several concrete situations, including notifying people when they are interacting directly with certain AI systems, machine-readable marking of AI-generated or manipulated content, and disclosure requirements around deepfakes and some AI-generated public-interest material. The European Commission has now published both implementation guidelines and a Code of Practice intended to help organizations demonstrate compliance. [Digital Strategy](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)
-
-This is particularly consequential for B2B documentation because compliance can no longer live entirely inside a “Trust & Security” page maintained by marketing, legal, or security. A statement such as “AI-generated content is identified” is meaningful only if the actual application generates the marker, preserves it through relevant workflows, exposes the appropriate disclosure, and can demonstrate that those mechanisms exist.
-
-That turns the documentation problem into a traceability problem.
-
-Imagine an application that generates images. A customer-facing trust page may say that generated images contain provenance information. Somewhere else, engineering implements the metadata. QA maintains a test. Legal interprets Article 50. Product decides which exports retain the marker. Security records evidence.
-
-If those are independent artifacts, they will eventually disagree.
-
-A more durable architecture treats them as connected objects:
+Let’s take a fictional image service whose team has worked out what applies to one of its exports. I’d like to follow the decision into the file that lands in Downloads.
 
 ```text
 Regulatory obligation
@@ -41,9 +31,7 @@ Evidence
 Customer-facing claim
 ```
 
-The technical writer’s role becomes unusually interesting at the bottom and middle of that chain. You are not interpreting the law independently, nor proving compliance yourself. You are making sure the explanation accurately reflects what the software actually does and that the relationship can be audited.
-
-That means trust content increasingly benefits from structured records such as:
+Here’s the card I’d give the engineer in charge of the export. I’m particularly keen to keep the visible notice and the [machine-readable marker](#margin-note-marker) in separate boxes.
 
 ```yaml
 controlId: AI-TRANSPARENCY-01
@@ -73,55 +61,25 @@ owners:
 lastVerified: 2026-08-06
 ```
 
-Now the web page does not need to own the compliance truth. It can render an approved interpretation of a governed record.
-
-That distinction is fundamental.
-
-A React component such as:
+A web page could look up the result of the last inspection and display it like this.
 
 ```jsx
 <TransparencyStatus control={control} />
 ```
 
-should not itself contain the sentence:
+I’d have some fairly stiff questions for the author of this alternative.
 
 ```jsx
 <p>All AI-generated images are compliant with Article 50.</p>
 ```
 
-The first renders state.
+Especially after I’d sent a copy through the family group chat and saved it again at the other end.
 
-The second secretly invents state.
+## The guide goes back into the machine
 
-That tiny difference is one of the fault lines between ordinary frontend work and trustworthy documentation engineering.
+[GitBook](https://www.gitbook.com/blog/create-documentation-with-ai-and-mcp) makes a home for software manuals. This week I got interested in [an excursion through one of those manuals](https://www.gitbook.com/blog) that ends with the visitor putting something back on the shelf.
 
-### The skill worth developing
-
-Learn to model **claims as data**.
-
-When you encounter a documentation statement such as:
-
-> Audit logs are retained for 90 days.
-
-train yourself to immediately ask:
-
-What object establishes that fact?
-
-Is it configuration? A policy? An API response? Infrastructure? A database value? A contractual commitment?
-
-Then ask how the documentation could detect when that fact changes.
-
-That is an extraordinarily powerful habit.
-
----
-
-## 2. MCP is moving from “let AI read docs” to “let AI participate in the documentation lifecycle”
-
-GitBook recently published a workflow showing an AI assistant using its MCP server not merely to search documentation, but to understand an existing documentation corpus, draft new content in context, and publish that content back into the documentation system. [GitBook](https://www.gitbook.com/blog/create-documentation-with-ai-and-mcp)
-
-That is a much larger architectural shift than adding an AI chatbot to a documentation site.
-
-The first generation looked like this:
+Here’s the familiar trip.
 
 ```text
 Documentation
@@ -131,7 +89,7 @@ AI retrieves it
 AI answers question
 ```
 
-The emerging pattern is circular:
+With a connection through the Model Context Protocol an assistant can consult the existing pages, draft a new one in the house style and, with the right permissions, send it back into [GitBook](https://www.gitbook.com/blog/create-documentation-with-ai-and-mcp).
 
 ```text
 Product knowledge
@@ -149,33 +107,7 @@ Human verifies
 Documentation changes
 ```
 
-That is a **knowledge feedback loop**.
-
-And feedback loops require much stronger controls than one-way publishing systems.
-
-If an AI agent learns from the documentation and then edits the same documentation, you have created the possibility of recursive error propagation.
-
-Suppose documentation incorrectly says:
-
-> `pageSize` defaults to 20.
-
-An agent reads that value.
-
-Later it generates a tutorial.
-
-The tutorial repeats 20.
-
-Another agent creates a migration guide from the tutorial.
-
-A support assistant answers customers using the migration guide.
-
-You now have four artifacts agreeing with each other.
-
-None of them are necessarily correct.
-
-This is why the emerging documentation architecture needs **source hierarchy**.
-
-Something like:
+Now imagine that our assistant finds a promise about every photo retaining its label. Half a dozen articles say so. Where did the first one get it? Here’s my proposed order of inquiry.
 
 ```text
 LEVEL 1
@@ -194,61 +126,11 @@ LEVEL 5
 Generated summaries and AI answers
 ```
 
-An agent should be allowed to derive downward.
+Google gives programs [a way into its own manuals](https://developers.googleblog.com/introducing-the-developer-knowledge-api-and-mcp-server/) through a developer service and an MCP server. I’d start the search there for a question about a Google tool. For a question about our Christmas card I’m still going to want the picture.
 
-It should not silently promote an assertion upward.
+## The signature on the parcel
 
-That gives you a very useful programming analogy.
-
-Think of canonical knowledge as an inheritance hierarchy.
-
-Derived classes can inherit behavior from authoritative parents.
-
-They should not redefine the parent without an explicit override.
-
-Documentation systems increasingly need the equivalent of type safety around knowledge.
-
-### Why this matters for technical writers
-
-The valuable AI skill is not increasingly elaborate prompting.
-
-It is designing **what the agent is allowed to believe**.
-
-That involves:
-
-- source precedence
-- validation
-- content ownership
-- permissions
-- review thresholds
-- change detection
-- provenance
-
-This is much closer to software architecture than traditional copyediting.
-
-GitBook’s broader 2026 direction reinforces that pattern. The platform has been adding MCP support, structured AI workflows, skill files, reusable content, and machine-readable access alongside its human publishing interface. [GitBook](https://www.gitbook.com/blog)
-
-The takeaway is not “learn GitBook.”
-
-The takeaway is that documentation platforms themselves are becoming programmable knowledge services.
-
----
-
-## 3. Documentation now needs an authorization model
-
-One of the most important consequences of agentic documentation is surprisingly easy to overlook.
-
-Traditional documentation systems primarily ask:
-
-> Can this person read or edit this content?
-
-Agent-aware systems need a more nuanced question:
-
-> Can this actor use this information for this action?
-
-GitHub’s current agent governance illustrates why this distinction matters. Enterprise audit events can identify actions performed by an AI agent, associate those actions with the initiating user, and link them to an agent session through structured fields such as `actor_is_agent`, `agent_session_id`, `action`, and `user`. GitHub can also stream richer Copilot API activity records in supported enterprise configurations. [GitHub Docs](https://docs.github.com/en/copilot/reference/agentic-audit-log-events)
-
-This means organizations can increasingly model:
+If an assistant puts a new page up, I’d like to be able to send a query back to the person who asked it to. [GitHub’s enterprise activity records](https://docs.github.com/en/copilot/reference/agentic-audit-log-events) can tie an action to the agent, the person who got it started and the session they were in.
 
 ```text
 Human
@@ -262,15 +144,7 @@ Resource
 Action
 ```
 
-Documentation may participate at several points.
-
-A document might be readable by employees but inappropriate as authoritative input for an automated deployment agent.
-
-Another might be safe for search but contain procedural instructions that should never be executed autonomously.
-
-Another might be customer-visible but deliberately omit internal implementation details.
-
-So an agent-aware knowledge record could eventually look something like:
+Try following [that trail](https://docs.github.com/en/copilot/reference/agentic-audit-log-events) for a job with a little more at stake. This page explains how to replace the keys a company uses to sign its software. Read down to the last permission.
 
 ```json
 {
@@ -290,51 +164,19 @@ So an agent-aware knowledge record could eventually look something like:
 }
 ```
 
-That may look exotic today.
+I’d be delighted to get a summary of that procedure with my morning mail. Finding out that the keys had been replaced overnight would wake me up considerably faster.
 
-Architecturally, however, it is simply access control applied to knowledge.
+## A forwarding address
 
-And the same principles that programming students learn around authorization suddenly become relevant to documentation:
+At Spotify, [Backstage](https://backstage.io/docs/releases/v1.50.0/) grew out of the difficulty engineers had finding their way around the services other teams ran. Newer editions have been moving more of the decisions about how to put the portal together into settings a program can check against a common set of rules.
 
-Authentication asks:
-
-> Who are you?
-
-Authorization asks:
-
-> What may you do?
-
-Documentation engineering increasingly needs:
-
-> What may you do **with this knowledge**?
-
-That is a deeper problem than information architecture.
-
-It is information **governance**.
-
----
-
-## 4. Developer portals are becoming schema-driven applications
-
-Backstage continues to provide a useful window into where internal developer portals are heading.
-
-Its recent releases have been steadily replacing ad hoc frontend configuration with a more declarative system. Backstage 1.50 moved its new frontend extension configuration toward Standard Schema, while 1.51 continued removing older navigation mechanisms in favor of page metadata, and 1.52 changed frontend discovery behavior to support per-plugin endpoint configuration. [Backstage](https://backstage.io/docs/releases/v1.50.0/)
-
-Taken separately, these are implementation details.
-
-Taken together, they reveal the architecture.
-
-Developer portals are becoming increasingly **schema-driven**.
-
-Rather than embedding assumptions everywhere:
+Here’s a piece of the furniture that used to go straight into a page.
 
 ```jsx
 <MyPlugin url="/internal/catalog" />
 ```
 
-the portal increasingly consumes declared configuration and lets infrastructure determine how the component should behave.
-
-Conceptually:
+Here’s the path I’d try with [a check at the entrance](https://backstage.io/docs/releases/v1.50.0/).
 
 ```text
 Configuration
@@ -348,9 +190,7 @@ Plugin
 Rendered experience
 ```
 
-That same pattern is ideal for sophisticated documentation systems.
-
-Suppose a knowledge portal stores:
+Now the guide to an old payments service can bring along the address of its successor.
 
 ```json
 {
@@ -361,50 +201,11 @@ Suppose a knowledge portal stores:
 }
 ```
 
-The page should not need a writer to manually insert:
-
-> ⚠ This version is deprecated.
-
-A `VersionStatus` component can derive that presentation.
-
-Likewise:
-
 ```jsx
 <VersionStatus document={document} />
 ```
 
-could automatically render:
-
-> Version 4.7 is deprecated. Use 5.0.
-
-Now imagine changing the product lifecycle record once and seeing:
-
-- documentation warnings update
-- search results demoted
-- AI retrieval blocked
-- portal health scores change
-- migration links appear
-- internal dashboards update
-
-That is the power of schema-driven documentation.
-
-The content stops carrying every consequence of its own state.
-
-The system derives consequences from the state.
-
-### Why React matters here
-
-This is where React becomes extremely relevant to a technical writer without requiring you to become a conventional frontend specialist.
-
-Your real learning target is not:
-
-> How do I make buttons?
-
-It is:
-
-> How do I render knowledge from state?
-
-React teaches exactly that relationship:
+[React](https://react.dev/blog) gives us a way to introduce a small working piece like that into an otherwise ordinary article. I’m quite fond of its [gradual approach](https://react.dev/learn/installation) to moving in.
 
 ```text
 Data
@@ -418,8 +219,6 @@ Components
 Interface
 ```
 
-A documentation engineer can apply the same model:
-
 ```text
 Knowledge
   ↓
@@ -432,40 +231,6 @@ Documentation components
 Reader experience
 ```
 
-Those are structurally the same system.
-
-That is why React is such a useful bridge technology for this career path.
-
----
-
-## 5. There was no major React core development this week, and that itself suggests the right learning priority
-
-The official React blog currently shows no major August 2026 framework announcement. The latest major React organizational announcement remains the February 2026 creation of the React Foundation, while the official learning materials continue emphasizing components, state, events, conditional rendering, and compositional architecture. [React](https://react.dev/blog)
-
-That makes this a good week not to chase framework news.
-
-Documentation engineering does not require memorizing every emerging React API.
-
-It requires mastering the parts of React that model information systems well.
-
-For this niche, I would prioritize:
-
-**Props**, because documentation components should receive facts rather than invent them.
-
-**Derived state**, because things like stale/verified/deprecated should usually be calculated from source data.
-
-**Conditional rendering**, because documentation experiences frequently vary by version, role, lifecycle, permissions, or compliance state.
-
-**Array transformations**, because portals are mostly collections of entities being filtered, mapped, sorted, grouped, and displayed.
-
-**Component composition**, because documentation systems should build complex views from small semantic components.
-
-And increasingly **server/client boundaries**, because most documentation should remain durable, indexable content while only genuinely interactive elements need browser-side state.
-
-React’s own installation guidance continues to emphasize gradual adoption, which is particularly appropriate here. A documentation site does not need to become a giant single-page application merely because some parts benefit from React. [React](https://react.dev/learn/installation)
-
-In fact, the mature pattern is usually:
-
 ```text
 Markdown
 for durable explanation
@@ -477,21 +242,9 @@ React
 for derived and interactive presentation
 ```
 
-That three-layer model is worth tattooing onto the architecture of almost any modern documentation system.
+## One sentence under glass
 
-Metaphorically, at least. Your tattoo real estate has better things to do. 😏
-
----
-
-# The thing I would build now
-
-I would advance the miniature documentation portal concept we have been developing, but add something new:
-
-**provenance**.
-
-Take six documentation records.
-
-Each should contain:
+For this week’s experiment I’d take a single promise about how long a software pass lasts and give it a home address, a caretaker and a date somebody last tried it.
 
 ```js
 {
@@ -513,8 +266,6 @@ Each should contain:
 }
 ```
 
-For example:
-
 ```js
 {
   id: "auth-001",
@@ -535,13 +286,11 @@ For example:
 }
 ```
 
-Then build a React component:
+Make the sentence itself the part you can inspect.
 
 ```jsx
 <ClaimEvidence claim={claim} />
 ```
-
-that renders something like:
 
 ```text
 API tokens expire after 90 days.
@@ -553,7 +302,7 @@ VERIFIED
 August 4, 2026
 ```
 
-Then create derived logic:
+Then work out what you’d like the page to say if the source goes missing or the date of the last test gets a bit embarrassing.
 
 ```js
 function getClaimStatus(claim, today) {
@@ -562,8 +311,6 @@ function getClaimStatus(claim, today) {
   // missing-source
 }
 ```
-
-Now your portal can distinguish between:
 
 ```text
 DOCUMENT STATUS
@@ -574,19 +321,11 @@ DOCUMENT STATUS
 ✕ Deprecated
 ```
 
-Here is where the exercise gets interesting.
-
-Do **not** store:
+There are two ways of remembering the verdict. One relies on us being here the day the calendar turns over.
 
 ```js
 claim.status = "stale";
 ```
-
-Calculate it.
-
-Because “stale” is not really stored information.
-
-It is a relationship between:
 
 ```text
 verification date
@@ -595,30 +334,6 @@ current date
 +
 freshness policy
 ```
-
-That is exactly the distinction between **source state** and **derived state** that keeps appearing in both programming and documentation engineering.
-
-Once that clicks, you are no longer merely building a documentation site.
-
-You are building a tiny **knowledge integrity system**.
-
----
-
-# The bigger pattern
-
-Across the last several briefs, we have watched the same architecture emerge from different directions.
-
-Google exposes canonical developer documentation through a machine-readable API and MCP interface. [Google Developers Blog](https://developers.googleblog.com/introducing-the-developer-knowledge-api-and-mcp-server/)
-
-GitBook lets agents both consume and participate in documentation workflows. [GitBook](https://www.gitbook.com/blog/create-documentation-with-ai-and-mcp)
-
-GitHub exposes structured governance and audit information around agent actions. [GitHub Docs](https://docs.github.com/en/copilot/reference/agentic-audit-log-events)
-
-Backstage is moving developer portals toward increasingly declarative, schema-driven frontend systems. [Backstage](https://backstage.io/docs/releases/v1.50.0/)
-
-And the EU AI Act now makes certain AI transparency behaviors legally operational rather than aspirational. [Digital Strategy](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)
-
-These developments look unrelated until you put them on the same diagram:
 
 ```text
                     KNOWLEDGE
@@ -644,26 +359,6 @@ These developments look unrelated until you put them on the same diagram:
         Code       Runtime       Evidence
 ```
 
-That middle layer is becoming a real engineering discipline.
+I’d like the Christmas card to get the same treatment. Take the copy that came back through the family chat, feed it to the checker and see what survived.
 
-Someone has to decide what is canonical.
-
-Someone has to model the metadata.
-
-Someone has to build the frontend.
-
-Someone has to establish provenance.
-
-Someone has to design the retrieval rules.
-
-Someone has to explain the result.
-
-Someone has to notice when the explanation stops matching reality.
-
-Historically, those responsibilities have been scattered among engineering, DevRel, security, technical writing, platform engineering, compliance, and knowledge management.
-
-The interesting career opportunity is precisely in the cracks between them.
-
-That is why **Documentation Engineer** keeps looking less like an inflated title for technical writer and more like a coherent specialization of its own.
-
-And the programming you are learning is not incidental to it. React state, object modelling, APIs, Git, schemas, testing, conditional logic, and architecture are the machinery underneath the next generation of documentation systems. The writing background supplies the other half: knowing which distinctions matter enough to encode in the first place. 🧭
+I suspect Uncle John will have his eyes open either way.
