@@ -55,13 +55,15 @@
 }
 .brief-site .prose a[href^="#margin-note-"] {
   color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: .2em;
+  text-decoration: underline dotted var(--accent) 2px;
+  text-underline-offset: .22em;
+  cursor: help;
 }
-.brief-site .prose a[href^="#margin-note-"]:hover,
-.brief-site .prose a[href^="#margin-note-"]:focus-visible { color: var(--accent); }
+.brief-site .prose a[href^="#margin-note-"]:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: var(--accent);
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+}
 .brief-site .prose { overflow-wrap: anywhere; }
 .brief-site .prose [id] { scroll-margin-top: 5rem; }
 .brief-site .prose figure { margin: 1.5rem 0; }
@@ -131,27 +133,38 @@
 .margin-note {
   margin: -.25rem 0 1.25rem;
   padding-inline-start: .8rem;
-  border-inline-start: 1px solid currentColor;
+  border-inline-start: 1px solid var(--accent);
+  color: var(--ink);
+  font: 1rem/1.45 var(--font-serif);
+}
+.margin-note[hidden] { display: none; }
+.margin-note[data-term]::before {
+  content: attr(data-term);
+  display: block;
+  margin-bottom: .25rem;
   color: var(--accent);
-  font: italic 1rem/1.45 var(--font-serif);
+  font: 600 .85rem/1.35 var(--font-sans);
 }
 @media screen and (min-width: 1121px) {
   .margin-notes-shell { container-type: inline-size; }
-  .margin-note {
+  .margin-note[data-term] {
     position: absolute;
-    inset-block-start: 0;
+    inset-block-start: var(--term-offset, 0px);
     inset-inline-start: calc(100% + var(--reading-gutter) + var(--rail-gutter) +
       max(0px, (100cqw - var(--sidebar-width) - var(--rail-width) - var(--reading-width)) / 2));
     width: calc(var(--rail-width) - 2 * var(--rail-gutter));
     margin: 0;
   }
 }
-@media screen and (min-width: 1121px) and (prefers-reduced-motion: no-preference) {
-  .margin-note { transition: opacity 420ms ease-out, transform 510ms cubic-bezier(.2, .7, .3, 1); }
-  .margin-note[data-awaiting-reveal]:not(:target):not(:focus) {
-    opacity: 0;
-    transform: translate(7px, 15px);
+@media screen and (prefers-reduced-motion: no-preference) {
+  .margin-note[data-term]:not([hidden]) { animation: note-appear 150ms ease-out; }
+  @keyframes note-appear {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: none; }
   }
+}
+@media print {
+  .margin-note[hidden] { display: block; }
 }
 
 /* Résumé experience is a timeline with education and skills alongside on wide screens. */

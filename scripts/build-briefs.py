@@ -531,7 +531,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
                   for key, href, label in SITE_NAV)
     resume = section == "resume"
     resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link", current=resume)
-    note_script = '<script src="/assets/margin-notes.js" defer></script>' if margin_notes else ""
+    note_script = '<script src="/assets/margin-notes.js?v=2" defer></script>' if margin_notes else ""
     resume_assets = """<link rel="stylesheet" href="/assets/resume.css?v=5">
   <script src="/assets/resume.js?v=6" defer></script>""" if resume else ""
     rail = '<aside class="right-rail" aria-hidden="true"></aside>'
@@ -544,7 +544,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
   <meta name="description" content="{escape(description)}">
   {canonical_link}
   <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=neutral-nav">
-  <link rel="stylesheet" href="/assets/site.css?v=12">
+  <link rel="stylesheet" href="/assets/site.css?v=13">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
   <script src="{KB_PATH}/assets/kb.js?v=portfolio" defer></script>
   {note_script}{resume_assets}

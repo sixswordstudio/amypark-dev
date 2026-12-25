@@ -238,7 +238,7 @@ class BriefBuildTests(unittest.TestCase):
             self.assertIn('<div class="annotated-paragraph"><p>An <strong>important</strong> paragraph.</p>'
                           '<aside class="margin-note" aria-label="In plain English">The basic idea &lt;explained&gt;.</aside>',
                           html)
-            self.assertIn('src="/assets/margin-notes.js"', html)
+            self.assertIn('src="/assets/margin-notes.js?v=2"', html)
         self.assertNotIn('class="margin-note"', self.html("briefs/older/index.html"))
         self.assertNotIn("margin-notes.js", self.html("briefs/older/index.html"))
         notes.write_text(json.dumps({"A missing paragraph.": "An orphaned note."}))
