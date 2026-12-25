@@ -1,49 +1,23 @@
 ---
 status: published
 date: 2026-09-14
-title: The AI documentation problem is turning into a retrieval architecture problem
-summary: Something important happened this week that is easy to miss if you look at developer-documentation news product by product.
+title: What happens to page 100,001?
+summary: There’s a limit to what fits in the directory an AI assistant takes away from a website. A manual publisher hit it.
 tags: ["AI Agents", "Retrieval"]
-description: How GitBook, machine readership analytics, and verification tools show that reliable AI documentation depends on retrieval architecture.
+description: There’s a limit to what fits in the directory an AI assistant takes away from a website. A manual publisher hit it.
 ---
 
-Something important happened this week that is easy to miss if you look at developer-documentation news product by product.
+I’ve given this story the wrong unit of measurement. You can lose a page a great deal sooner than that.
 
-React shipped a meaningful release. GitBook published an unusually candid account of rebuilding its own documentation. GitHub gave its review agents more ways to execute and validate code. ReadMe started explicitly counting traffic from agent-discovery surfaces. Mintlify had to redesign `llms.txt` because large documentation estates no longer fit neatly into a single machine-oriented index. And compliance platforms are automating larger portions of the evidence-and-decision chain around vendors and AI systems. [React](https://react.dev/blog/2026/09/09/react-19-3)
+The limit at [Mintlify](https://www.mintlify.com/blog) was 100,000 characters. That’s how much room the company allowed in a text file called llms.txt. Mintlify runs documentation sites for software companies. The file is a sort of pocket directory an AI assistant can pick up on the way in.
 
-These look like different stories.
+Every title, address, and helpful little description takes up some of the allowance. Put a moderately prolific software company on the premises and eventually somebody’s instructions get left off the list.
 
-I think they are one story.
+I’d put money on the entire missing page being available to anyone who knows the address.
 
-**Documentation is becoming observable infrastructure.**
+## An excursion to the stacks
 
-The previous generation of docs-as-code made documentation reproducible. We could build it, version it, review it, test links, deploy it, and roll it back.
-
-The emerging generation needs to answer harder questions:
-
-> Did an agent actually find the correct information?
-
-> Which version did it retrieve?
-
-> Did anyone act on that information?
-
-> Did the documented workflow still work when tested against the product?
-
-> Can we distinguish human readership from machine consumption?
-
-> Can we trace a trust claim to current evidence?
-
-That is a much more interesting engineering problem.
-
-## The AI documentation problem is turning into a retrieval architecture problem
-
-Mintlify published a useful post on September 1 about something wonderfully unglamorous: its `llms.txt` files were getting too large.
-
-Large documentation sites were exceeding Mintlify's 100,000-character limit, which meant pages could simply disappear from the machine-oriented index. Their solution was not to create an even larger blob. They moved toward a hierarchical collection of files so an agent can discover the documentation corpus without ingesting the entire thing simultaneously. [Mintlify](https://www.mintlify.com/blog)
-
-This deserves more attention than “Mintlify improved `llms.txt`.”
-
-The first instinct behind AI-ready documentation was basically:
+On September 1 [Mintlify described](https://www.mintlify.com/blog) how it broke the directory into smaller directories. Here’s the original travel plan.
 
 ```text
 Human documentation
@@ -53,15 +27,7 @@ Convert everything into machine-friendly text
 Give it to the agent
 ```
 
-That works beautifully until the documentation system becomes large enough to resemble an actual enterprise documentation system.
-
-Then you encounter the same problem humans have always had.
-
-There is too much information.
-
-The solution is not more context. It is **information architecture**.
-
-An agent needs something conceptually similar to a documentation homepage:
+And here’s the walk I’d take if I were in a hurry to cancel a key.
 
 ```text
 Documentation index
@@ -80,33 +46,7 @@ Documentation index
                └── Permissions
 ```
 
-The index tells the agent what exists. It can descend into the appropriate branch and retrieve only the relevant material.
-
-This is enormously important because one of the stranger assumptions of early AI documentation work was that information architecture might matter *less* once a model could search semantically.
-
-I think the opposite is happening.
-
-Semantic retrieval makes **good information architecture more valuable**, because the architecture can provide signals that similarity alone cannot.
-
-A paragraph about “revoking access” might appear in:
-
-- API token documentation,
-- employee offboarding,
-- OAuth configuration,
-- partner administration,
-- emergency incident procedures.
-
-All five are semantically relevant.
-
-Only one may be operationally appropriate for the user's question.
-
-Hierarchy, product scope, audience, permissions, lifecycle, version, and ownership help retrieval distinguish them.
-
-That means the technical writer's old instincts about taxonomy and navigation are not becoming obsolete. They are being promoted into retrieval infrastructure.
-
-For someone learning programming, there is a direct lesson here: start thinking about documentation as a **tree or graph of typed objects**, not simply pages.
-
-A documentation record might eventually contain:
+Tuck this inside the entry for the page on [revoking tokens](#margin-note-revoke). I like the idea of getting the version number before I make the trip.
 
 ```js
 {
@@ -120,25 +60,9 @@ A documentation record might eventually contain:
 }
 ```
 
-The prose is still essential.
+A week later the people at [GitBook](https://www.gitbook.com/blog/how-we-rebuilt-gitbooks-docs) told the story of rebuilding their own manual. GitBook sells software for organizing technical information. I take considerable comfort in hearing that the people who do this for a living can also wake up one morning and find themselves in a house with two kitchens.
 
-But now the system knows what the prose *is*.
-
-That distinction is foundational.
-
----
-
-## GitBook rebuilt its docs, and the interesting part was not AI
-
-GitBook published a post on September 7 describing a ground-up reconstruction of its own documentation. Years of feature-driven growth had produced what many mature documentation teams eventually inherit: content that was individually reasonable but collectively lacked a coherent architecture.
-
-GitBook consolidated the corpus into one GitHub repository and reorganized the documentation around user journeys rather than the internal structure of the product. The team used its own AI tooling, including MCP-connected tools, during the migration. [GitBook](https://www.gitbook.com/blog/how-we-rebuilt-gitbooks-docs)
-
-The AI aspect is useful.
-
-The **user-journey restructuring** is more important.
-
-Documentation tends to accumulate according to organizational events:
+Here’s how the floor plan can develop over the years.
 
 ```text
 Feature ships
@@ -158,9 +82,7 @@ Acquisition happens
 Another documentation island appears
 ```
 
-Five years later, the navigation quietly reflects the company's history rather than the user's problem.
-
-You get something like:
+Read these names as someone who’s just joined the company.
 
 ```text
 Platform
@@ -172,63 +94,11 @@ Developer Tools
 Legacy Integrations
 ```
 
-Every heading made sense when somebody created it.
+[The team](https://www.gitbook.com/blog/how-we-rebuilt-gitbooks-docs) brought the material together in a single GitHub repository and organized it around what visitors came to do. Their AI tools helped with the move. I suspect the longer conversation was about which kitchen had the good knives.
 
-Together they form an archaeological site.
+## An extraordinarily short visit
 
-This is a recurring failure mode in B2B documentation because product teams naturally think in terms of **product ownership**, while users think in terms of **goals**.
-
-The product organization says:
-
-> Identity Platform owns SSO.
-
-The customer says:
-
-> I need employees to log in with Okta.
-
-Those are completely different ontologies.
-
-AI does not rescue bad architecture from this problem. In some circumstances it makes the problem harder to notice because a chatbot can paper over confusing navigation.
-
-That is dangerous.
-
-If AI retrieval becomes the only reason users can navigate your knowledge base, the underlying corpus can continue deteriorating invisibly.
-
-GitBook's rebuild is therefore a useful reminder that AI should be used to accelerate architectural work, not replace it.
-
-A strong documentation engineer should still be able to look at a corpus and ask:
-
-> What are the user journeys?
-
-> Which pages represent concepts?
-
-> Which represent procedures?
-
-> Which represent reference?
-
-> Where are we duplicating a fact?
-
-> Where are our categories artifacts of the org chart?
-
-Those are information-design questions.
-
-Programming makes them more powerful because once the distinctions become explicit metadata, tooling can enforce them.
-
----
-
-## We are finally getting analytics for machine readers
-
-ReadMe shipped a particularly revealing analytics change on September 4.
-
-Its Page Views analytics now count access to `llms.txt` and other agent-discovery routes, including its API catalog, agent-skills index, and MCP-server card. Search was also improved so API reference pages can be found by endpoint path. [ReadMe](https://docs.readme.com/main/changelog/themes-multiplayer-editing)
-
-This sounds like a metrics tweak.
-
-It represents an important philosophical change.
-
-For most of the web's history, documentation analytics assumed a reader with eyeballs.
-
-We measured:
+On September 4 [ReadMe](https://docs.readme.com/main/changelog/themes-multiplayer-editing) started counting visits to the machine directory, its list of services, its skills index, and the calling card for its MCP server. A writer used to [the old figures](https://docs.readme.com/main/changelog/themes-multiplayer-editing) might have a moment of alarm.
 
 ```text
 page views
@@ -239,27 +109,13 @@ time on page
 navigation path
 ```
 
-Agents break much of that model.
-
-An agent may retrieve one chunk, answer the user's question, and never navigate another page.
-
-From the perspective of conventional analytics:
-
 ```text
 session depth = terrible
 time on page = 0
 pages per visit = 1
 ```
 
-From the perspective of the user:
-
-> Perfect.
-
-The documentation answered the question immediately.
-
-Machine readership therefore needs different analytics.
-
-I would expect mature documentation platforms to evolve toward metrics such as:
+It could be quite an achievement to get the visitor out the door in a matter of seconds. I’d like to ask a few more questions in the lobby.
 
 ```text
 Agent retrievals
@@ -279,12 +135,6 @@ Retrieval-to-action conversion
 Agent-triggered documentation failures
 ```
 
-That last category is especially interesting.
-
-Suppose an agent retrieves your guide to creating an API token and then attempts the documented workflow through an MCP-connected product interface.
-
-The system could theoretically observe:
-
 ```text
 Documentation retrieved
        ↓
@@ -293,13 +143,7 @@ Procedure attempted
 Step 3 failed
 ```
 
-That is a completely new kind of documentation feedback.
-
-Historically, technical writers often discovered broken procedures through support tickets.
-
-The future version could detect **procedural failure telemetry**.
-
-Imagine your documentation dashboard saying:
+Here’s a fictional week at the desk that hands out API tokens. I’m interested in the 31 people who couldn’t find the menu.
 
 ```text
 CREATE API TOKEN
@@ -316,23 +160,13 @@ Failures:
 Possible UI/documentation drift detected.
 ```
 
-Now documentation quality is observable in roughly the same way software reliability is observable.
+Keep that menu name handy. We’ll need it in a minute.
 
-That is a very different profession from “maintain the help center.”
+## Somebody actually tried the command
 
----
+[GitHub](https://github.blog/changelog/2026-09-11-auto-resolution-and-analysis-updates-in-copilot-code-review/) keeps copies of software projects and gives programmers a place to look over a colleague’s proposed changes. On September 11 it gave Copilot, its automated reviewer, a wider selection of tools for building and testing the work in front of it. In the lighter review mode, several assistants can now contribute findings to the same report.
 
-## GitHub's review agents are becoming verification systems, and that matters enormously for docs-as-code
-
-On September 11, GitHub expanded Copilot code review so the review agent can use a much broader set of shell tools. It can run builds, execute tests and targeted scripts, and retrieve information through available tools and APIs rather than merely reasoning over a diff.
-
-GitHub also moved its Lite review mode to an ensemble architecture in which several agents contribute findings before results are combined. GitHub reports materially higher rates of addressed higher-severity findings in its experiments, while reducing review cost. [The GitHub Blog](https://github.blog/changelog/2026-09-11-auto-resolution-and-analysis-updates-in-copilot-code-review/)
-
-The important documentation lesson is not “AI review got better.”
-
-It is that **verification is migrating closer to generation**.
-
-Consider an ordinary documentation change:
+I’ve got a lovely assignment for [the new reviewer](https://github.blog/changelog/2026-09-11-auto-resolution-and-analysis-updates-in-copilot-code-review/). Here’s a line from a made-up installation guide.
 
 ```md
 Run:
@@ -340,29 +174,17 @@ Run:
 npm run build-docs
 ```
 
-A language model can inspect that sentence and decide that it looks perfectly reasonable.
-
-A tool-enabled reviewer can ask:
+Would you mind?
 
 ```bash
 npm run build-docs
 ```
 
-and discover:
-
 ```text
 npm error Missing script: "build-docs"
 ```
 
-That difference is enormous.
-
-One system evaluates plausibility.
-
-The other consults reality.
-
-This is where AI-assisted documentation becomes genuinely interesting.
-
-The mature workflow is not:
+I’d hang on to that error message. Look how little room there is for a surprise in this arrangement.
 
 ```text
 AI writes documentation
@@ -372,7 +194,7 @@ AI reads documentation
 AI says "looks good"
 ```
 
-It is:
+And how quickly we got one when we tried this.
 
 ```text
 AI proposes documentation
@@ -390,31 +212,13 @@ Results are compared
 Human reviews unresolved meaning
 ```
 
-Notice what has happened to the AI in that diagram.
-
-It is no longer the authority.
-
-It is the orchestrator of evidence.
-
-That is the right architecture.
-
-A technical writer learning programming should pay particular attention to this transition because it dramatically increases the value of learning testing.
-
-If you understand JavaScript well enough to write:
+Once the build works I’d give the reviewer a little test for the request that creates a token.
 
 ```js
 expect(result.status).toBe(201);
 ```
 
-you have acquired the beginnings of a superpower for technical documentation.
-
-Instead of writing:
-
-> Creating a project returns `201 Created`.
-
-you can potentially tie the sentence to a test that asks whether that statement remains true.
-
-Now imagine doing the same with browser procedures using Playwright.
+And these directions for getting there.
 
 ```text
 Open Settings
@@ -426,31 +230,11 @@ Click Create API token
 Confirm dialog appears
 ```
 
-If the button disappears, documentation CI can fail.
+Take another look at the menu the 31 readers were hunting for. Anybody fancy trying the directions on the current edition of the site?
 
-That is where docs-as-code has been trying to get for twenty years.
+## A change of scenery
 
-Not simply documentation stored beside code.
-
-**Documentation whose claims can sometimes be checked against code.**
-
----
-
-## React 19.3 contains two surprisingly relevant lessons for documentation systems
-
-React 19.3 shipped on September 9, making View Transitions and Fragment Refs stable. The release also adds Trusted Types support in React DOM and some Server Components improvements. [React](https://react.dev/blog/2026/09/09/react-19-3)
-
-For a technical writer studying frontend development, the tempting thing to do is chase every new API.
-
-I would not.
-
-Two ideas in the release are specifically useful for documentation-system thinking.
-
-### Fragment Refs make semantic grouping more powerful
-
-Fragment Refs allow developers to interact with a logical group of DOM elements without introducing an unnecessary wrapper element. That matters for UI systems where semantic structure and DOM structure should not be distorted merely to satisfy component behavior. [React](https://react.dev/blog/2026/09/09/react-19-3)
-
-Documentation interfaces are full of logical groups:
+[React](https://react.dev/blog/2026/09/09/react-19-3) gives a web developer the pieces to assemble a working guide. On September 9 [version 19.3](https://react.dev/blog/2026/09/09/react-19-3) brought View Transitions and [Fragment refs](https://react.dev/blog/2026/09/09/react-19-3) into the stable release. One can ease the reader from one view to another. The other lets a programmer reach a group of elements on the page together. Here are some families I’d like to keep together during a move.
 
 ```text
 Procedure steps
@@ -466,27 +250,7 @@ Search results
 Version-specific fragments
 ```
 
-Historically, frontend components often accumulate wrapper `<div>` elements because JavaScript needs a handle on a group of things.
-
-That can complicate semantics, styling, accessibility, or layout.
-
-The broader lesson is not “writers need Fragment Refs.”
-
-It is:
-
-> **Component architecture should respect information semantics.**
-
-If three elements conceptually form a procedure, your component system should represent the procedure rather than forcing the content structure to contort around implementation convenience.
-
-That principle applies well beyond React.
-
-### Trusted Types is a reminder that documentation interfaces execute untrusted content
-
-React 19.3 also introduces Trusted Types support for React DOM. Trusted Types are a browser security mechanism designed to reduce DOM-based cross-site scripting by restricting dangerous string-to-DOM operations. [React](https://react.dev/blog/2026/09/09/react-19-3)
-
-Why should documentation people care?
-
-Because sophisticated documentation systems increasingly render material from many sources:
+There’s another arrival called [Trusted Types](https://react.dev/blog/2026/09/09/react-19-3). Take a look at all the places material can come from before it reaches the browser.
 
 ```text
 Markdown
@@ -508,31 +272,13 @@ code snippets
 support content
 ```
 
-The old mental model treated documentation as static authored material.
+I’d use a browser policy to require a visit to an approved function on the way into any opening that takes raw HTML. I’d be especially interested in how [the finished page](https://react.dev/blog/2026/09/09/react-19-3) handles a sample that includes someone else’s markup.
 
-Modern documentation portals are applications ingesting content.
+## The buyer at the door
 
-Once you understand that distinction, frontend security suddenly becomes relevant to documentation engineering.
+A purchaser about to send company records to a new supplier has a related problem. Can anybody find the current answer to a question about how the supplier handles data?
 
-A Markdown renderer is not merely typography.
-
-An MDX pipeline is not merely publishing.
-
-A code playground is not merely an example.
-
-They are **content execution boundaries**.
-
-That is another reason learning frontend fundamentals is worthwhile for a writer moving into this field. Accessibility, rendering, security, state, and content architecture are increasingly inseparable.
-
----
-
-## Trust documentation is becoming decision infrastructure
-
-The trust-and-compliance side of this story took another step forward this week.
-
-On September 9, Drata launched an agentic third-party-risk workflow that automates parts of vendor intake, inherent-risk classification, evidence collection, criteria-based assessment, residual-risk evaluation, and decision tracking. Earlier releases have similarly focused on automatically mapping controls and continuously collecting evidence around AI agents. [Drata](https://drata.com/updates)
-
-Strip away the vendor terminology and look at the architecture:
+[Drata](https://drata.com/updates) helps companies gather the paperwork behind those decisions. On September 9 it introduced a [workflow for investigating vendors](https://drata.com/updates). Follow one assurance through a purchasing decision.
 
 ```text
 Vendor
@@ -550,64 +296,32 @@ Decision
 Record
 ```
 
-That is a **knowledge pipeline**.
-
-The value lies not merely in producing a security questionnaire faster. The system preserves the relationship between evidence and decision.
-
-Trust documentation is evolving in the same direction.
-
-Consider a statement on a trust center:
-
-> Customer data is encrypted at rest.
-
-There are several maturity levels for that claim.
-
-Level one:
+Each stop below gives a buyer a little more to go on.
 
 ```text
 Somebody wrote the sentence.
 ```
 
-Level two:
-
 ```text
 Security reviewed the sentence.
 ```
-
-Level three:
 
 ```text
 The sentence belongs to a control
 with an owner and review date.
 ```
 
-Level four:
-
 ```text
 The control is attached to continuously
 collected technical evidence.
 ```
-
-Level five:
 
 ```text
 A change in evidence can flag the
 customer-facing claim for review.
 ```
 
-That final architecture is dramatically more trustworthy.
-
-And increasingly necessary.
-
-The EU AI Act's Article 50 transparency requirements have been applicable since August 2, including requirements relating to disclosure of certain direct AI interactions and machine-readable marking of some generated or manipulated content. [Digital Strategy Europe](https://digital-strategy.ec.europa.eu/de/policies/guidelines-ai-transparency-obligations)
-
-Those obligations make static trust prose particularly brittle.
-
-Suppose your trust center says:
-
-> AI-generated exports contain machine-readable provenance markers.
-
-That claim really belongs to a system:
+For companies dealing with [the EU AI Act’s transparency provisions](https://digital-strategy.ec.europa.eu/de/policies/guidelines-ai-transparency-obligations), I’d take one applicable disclosure and follow it into the interface where a person first encounters the software.
 
 ```text
 Regulatory interpretation
@@ -623,27 +337,9 @@ Evidence
 Public claim
 ```
 
-If engineering changes the export pipeline, the public claim should not exist in another universe.
+## A tiny lost-and-found
 
-This is the emerging discipline I would watch closely: **claim-to-evidence architecture**.
-
-It is simultaneously technical writing, GRC, software architecture, and knowledge management.
-
-Few people currently speak all four dialects.
-
-That usually means opportunity.
-
----
-
-## The most useful portfolio project this week is not another docs site
-
-At this point, I would stop building increasingly fancy documentation pages and start building a **documentation observability dashboard**.
-
-Keep it tiny.
-
-Imagine ten documents.
-
-Each has:
+For this week’s project, keep a directory, a diary of what visitors asked for, and the results of a few attempts to follow the directions. Here’s room for all three.
 
 ```js
 {
@@ -656,8 +352,6 @@ Each has:
 }
 ```
 
-Now add retrieval events:
-
 ```js
 {
   query: "how do I revoke an API token",
@@ -667,8 +361,6 @@ Now add retrieval events:
 }
 ```
 
-Add verification:
-
 ```js
 {
   documentId: "token-revocation",
@@ -677,7 +369,7 @@ Add verification:
 }
 ```
 
-And suddenly your UI can answer questions such as:
+I’d have a go at these questions with the first week’s entries.
 
 ```text
 Which documentation gets used most by agents?
@@ -690,44 +382,6 @@ Which procedures currently have failing tests?
 
 Which documents have no owner?
 ```
-
-Now you're practicing React for a reason.
-
-You need array transformations because you are aggregating events.
-
-You need derived state because “high risk” might depend on traffic + freshness + test status.
-
-You need components because `DocumentHealth`, `RetrievalQuality`, and `VerificationState` are meaningful domain concepts.
-
-You need TypeScript because retrieval events, documents, and verification records are different kinds of objects.
-
-You need API thinking because eventually these records would come from different systems.
-
-You need testing because the dashboard itself is making claims.
-
-And you need technical-writing judgment because someone still has to decide what “healthy documentation” means.
-
-That is an excellent programming exercise precisely because the programming is subordinate to a meaningful systems problem.
-
----
-
-# The field is moving from content management to knowledge reliability
-
-The pattern is becoming difficult to ignore.
-
-Mintlify encountered the scaling limits of presenting an entire documentation corpus to agents and moved toward hierarchical discovery. [Mintlify](https://www.mintlify.com/blog)
-
-GitBook reorganized years of accumulated documentation around user journeys while using AI as a migration tool rather than pretending AI eliminated information architecture. [GitBook](https://www.gitbook.com/blog/how-we-rebuilt-gitbooks-docs)
-
-ReadMe has begun measuring machine-oriented documentation routes as actual documentation traffic. [ReadMe](https://docs.readme.com/main/changelog/themes-multiplayer-editing)
-
-GitHub's review agents increasingly execute tests and interrogate environments rather than limiting themselves to textual inspection. [The GitHub Blog](https://github.blog/changelog/2026-09-11-auto-resolution-and-analysis-updates-in-copilot-code-review/)
-
-React is continuing to give frontend systems richer tools while reinforcing the importance of safe rendering and meaningful component structure. [React](https://react.dev/blog/2026/09/09/react-19-3)
-
-And compliance tooling is increasingly connecting evidence, assessment, controls, and decisions rather than maintaining trust as a stack of static PDFs. [Drata](https://drata.com/updates)
-
-Put those together and the next generation of documentation infrastructure looks something like this:
 
 ```text
                    PRODUCT REALITY
@@ -760,32 +414,6 @@ Put those together and the next generation of documentation infrastructure looks
              Retrieval / tests / drift
 ```
 
-That final layer is the new piece.
+Then I’d take the most popular page in the directory and move its entry to the very bottom. Give the assistant a fresh start and ask the same question.
 
-For a long time, documentation teams were able to publish knowledge but had very poor instruments for determining whether the system still represented reality.
-
-That is beginning to change.
-
-And it sharpens the definition of a **documentation engineer** again.
-
-The job is not merely to engineer the publication mechanism.
-
-It is to engineer some portion of the system that keeps knowledge **structured, retrievable, authorized, testable, observable, and connected to evidence** as the product changes.
-
-That is why the programming subjects that may currently feel like separate school topics actually hang together remarkably well here.
-
-React teaches you how state becomes presentation.
-
-TypeScript teaches you how concepts become enforceable structures.
-
-APIs teach you how systems exchange facts.
-
-Git teaches you how knowledge changes over time.
-
-Testing teaches you how claims can be challenged.
-
-Databases teach you how relationships between knowledge objects can be represented.
-
-And technical writing teaches you the hardest part: **which distinctions matter enough to model in the first place.**
-
-That last skill is the one the code cannot conveniently invent for you. 🔬
+How far down the list does it get?

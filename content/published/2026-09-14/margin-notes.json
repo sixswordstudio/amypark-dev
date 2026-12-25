@@ -1,0 +1,6 @@
+{
+  "Tuck this inside the entry for the page on [revoking tokens](#margin-note-revoke). I like the idea of getting the version number before I make the trip.": {
+    "id": "revoke",
+    "text": "A token lets a program act on an account. Revoking it withdraws that permission even if the program kept a copy."
+  }
+}
