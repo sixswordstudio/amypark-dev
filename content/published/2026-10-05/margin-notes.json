@@ -1,0 +1,10 @@
+{
+  "On October 1 Google updated its preview server for the [Model Context Protocol](https://developers.google.com/workspace/docs/release-notes). MCP gives software assistants a common way to ask applications like Docs to do things. Now an assistant can send along a [required revision](#margin-note-revision) when it asks to write.": {
+    "id": "revision",
+    "text": "It’s the edition the editor insists on finding when the train gets in. If the document has moved on, a fresh look is in order."
+  },
+  "A [cache](#margin-note-cache) makes a fine place to start looking when two readers swear they’re looking at the same address and describe entirely different pages.": {
+    "id": "cache",
+    "text": "The site keeps a ready-made copy to spare the next visitor a wait. Picking the right label for that copy matters quite a bit when an editor can see tomorrow’s edition."
+  }
+}
