@@ -1,244 +1,58 @@
 ---
 status: published
 date: 2026-07-06
-title: The biggest trend: documentation now has two audiences
-summary: This is the clearest pattern emerging across the industry.
+title: Two readers walk into a manual
+summary: One has the afternoon. The other has a job to do before the cursor stops blinking. Welcome to the first edition of The Dev Brief.
 tags: ["AI Agents", "Docs as Code"]
-description: Why developer documentation now serves people and AI agents, and what that shift changes about docs-as-code, editorial review, and knowledge bases.
+description: One has the afternoon. The other has a job to do before the cursor stops blinking. Welcome to the first edition of The Dev Brief.
 ---
 
-## 🌊 The biggest trend: documentation now has *two audiences*
+There’s a very particular way I read the instructions for putting a piece of furniture together. I find the drawing of the finished bookcase. I count the shelves. I go looking for the bag of peculiar little metal things that will shortly be rolling under the fridge.
 
-This is the clearest pattern emerging across the industry.
+Somewhere around step nine I turn the booklet upside down and have a really good look at the drawing again.
 
-Until recently you wrote for:
+I’m fascinated by the prospect of having a second reader in the room who comes in at step nine, gets a very good look at the page, and leaves with the electric drill.
 
-- humans
+## In through the side door
 
-Now you write for:
+Welcome to the first Monday edition of The Dev Brief. I want to spend a little time each week following a piece of writing into a working piece of software to see what happens to it along the way.
 
-- humans
-- AI coding agents
+For our first outing I’d like to take a trip through a developer website. A person comes in looking for a way to add a picture to a project. They poke around the examples, get distracted by the gallery, open three tabs and eventually find the paragraph that explains which files they can send.
 
-That sounds subtle, but it's changing everything.
+Someone working in Cursor, an editor with an AI assistant built in, can give the same errand to a program. Coding assistants like Claude Code and Codex can go looking for instructions and use what they find to write the lines that send the picture.
 
-Companies are beginning to treat documentation almost like another API. Instead of assuming a person will browse five pages before understanding something, they're assuming an AI agent (Cursor, Claude Code, Codex, Windsurf, etc.) will fetch exactly the pieces it needs and generate code from them. Recent research suggests this changes how documentation is consumed and even makes traditional analytics like page views and session depth much less meaningful. [arXiv](https://arxiv.org/abs/2604.02544)
+[Researchers following these visitors](https://arxiv.org/abs/2604.02544) have a small accounting problem on their hands. One quick trip to the manual can look pretty dismal by the old standards of pages per visit and minutes spent reading. I’d love to see the next line in the log. Did the picture arrive?
 
-### Why this matters for you
+## Meanwhile, around the back
 
-This fits almost perfectly with your background.
+A growing number of writers keep the manual in the same place the developers keep the software. Git is the filing system that lets everyone keep a copy, make changes and bring the results back to compare.
 
-You aren't becoming "just" a programmer.
+I’m quite partial to the moment a writer opens a [pull request](#margin-note-pull-request). A temporary edition of the site can spring up with the edit in place. A machine can take a lap through the links, test a few sample programs and report back by the time a colleague has made coffee.
 
-You're becoming someone who understands:
+Now look who’s holding the pencil. A [study of nearly 2,000 proposed documentation changes](https://arxiv.org/abs/2601.20171) found AI agents contributing edits that often underwent very little further revision by people.
 
-- documentation
-- React
-- developer experience
-- information architecture
+I have a small test in mind for that temporary website. Put a perfectly good picture in the examples folder. Pick a format the software has never accepted. See how far the picture gets on the strength of the new instructions.
 
-That combination is becoming surprisingly valuable.
+## The page that earns its keep
 
----
+I’d give the two visitors a place to meet. For an experiment, build a small developer portal for our imaginary photo service.
 
-## 📚 Docs-as-Code is maturing
+First put up a page of directions in Markdown. It’s a pleasant way to write a page with a few marks for headings and links. Give the service a reference page where a programmer can look up the exact names of the things they need to send. Then add a changelog so somebody coming back after six months can find out why their old example has packed up.
 
-The conversation has shifted.
+Now for the fun part. React is a library that lets a web developer build a working piece of a page and use it in several places. I’d give the reader a file chooser, a little window showing the request that would go out, and a choice of which edition of the service to try. MDX lets a writer tuck that experiment right between two paragraphs.
 
-Five years ago it was:
+If the exercise works, I’d have the website put itself together again every time we accept an edit. GitHub Actions can take the night shift. I’d like a search box, a way to take the lights down in the evening, and a regular appointment to read the questions that got people nowhere.
 
-> "Should we move documentation into Git?"
+## An unexpected visitor
 
-Now it's:
+Eventually somebody from a company considering buying our photo service is going to drop in with a very good question. Where do the pictures go after we delete them?
 
-> "How do we make documentation part of engineering?"
+A lot of companies keep a trust centre for visitors like this. It’s where they explain the precautions they take with customer information and make records like audit reports available to prospective buyers. You’ll find names like SOC 2 and ISO 27001 here. Behind each one are people who’ve spent a considerable amount of time asking for proof.
 
-That means documentation increasingly lives beside the codebase.
+I’d like to give our visitor a tour of the trip a photograph makes through the service. Where do the little preview pictures live? How long does the backup stick around? When the visitor leaves I’d like to know which answers we had to go downstairs and ask somebody for.
 
-Expect to see:
+That’s the bit of the job I want to follow in this newsletter. Somewhere between the writing desk and the room where the software runs, a person gets to decide how we’ll find out whether the directions still work. You’ll sometimes see the job advertised under documentation engineer.
 
-- pull requests for docs
-- documentation tests
-- CI checks
-- linting
-- automatic link validation
-- preview deployments
-- ownership alongside engineering teams
+Next Monday I’ve got a small programming problem for us. There are 30 albums in a collection and room for ten on the screen.
 
-The documentation repository is becoming another software project rather than a Word document.
-
----
-
-## 🤖 AI-generated documentation is normal now—but review is becoming the job
-
-One recent study examined nearly 2,000 documentation pull requests and found AI agents are already creating a large share of documentation updates. More concerningly, many of those changes are merged with relatively little human revision. [arXiv](https://arxiv.org/abs/2601.20171)
-
-The opportunity for technical writers isn't competing with AI.
-
-It's becoming the person who asks:
-
-- Is this actually true?
-- Is this understandable?
-- Is anything missing?
-- Does this match the product?
-
-Quality assurance becomes more valuable than typing words.
-
----
-
-## ⚛️ React trend to pay attention to
-
-Don't think of React as "frontend."
-
-Think of it as an interface language.
-
-Technical writers are increasingly building:
-
-- interactive documentation
-- embedded sandboxes
-- live API examples
-- playgrounds
-- search interfaces
-- knowledge portals
-
-Every month you spend learning React makes you more capable of building documentation instead of only writing it.
-
-Considering you're already building React assignments, you're accidentally training for where technical writing is headed.
-
----
-
-## 🧠 Knowledge bases are becoming products
-
-This is my favorite trend.
-
-Documentation teams are increasingly thinking like product teams.
-
-Instead of asking:
-
-> Did we publish docs?
-
-They ask:
-
-- Can people find answers?
-- Can AI find answers?
-- Are users succeeding?
-- What content is missing?
-- Which pages prevent support tickets?
-
-Knowledge architecture is becoming a measurable discipline.
-
----
-
-## 🔒 Trust & compliance documentation is expanding
-
-This area keeps growing.
-
-Companies increasingly need documentation for:
-
-- AI governance
-- security controls
-- privacy
-- audit evidence
-- SOC 2
-- ISO 27001
-- customer trust centers
-
-These documents have traditionally been dry compliance work, but they're becoming customer-facing assets that help close enterprise deals.
-
-Technical writers who understand both software and compliance can become extremely valuable.
-
----
-
-## 💡 Practical project idea for you
-
-I'd build something like this over the next year:
-
-**Developer Portal Starter Kit**
-
-React frontend
-
-↓
-
-Markdown documentation
-
-↓
-
-Search
-
-↓
-
-API reference
-
-↓
-
-Knowledge articles
-
-↓
-
-Component library
-
-↓
-
-Trust Center
-
-↓
-
-Changelog
-
-↓
-
-Dark mode
-
-↓
-
-GitHub Actions deployment
-
-It doesn't need to be huge.
-
-Imagine if your portfolio contained a miniature version of what companies like Stripe, Vercel, or GitHub publish. That would demonstrate programming, information architecture, UX thinking, and technical writing all at once.
-
----
-
-## 🎯 One skill I'd focus on this week
-
-Learn one documentation framework deeply rather than many superficially.
-
-A strong combination would be:
-
-- React
-- Markdown
-- Git
-- GitHub Actions
-- MDX
-- static site generation
-- component-based documentation
-
-Those seven pieces fit together remarkably well.
-
----
-
-## 🔮 Trend to watch over the next 12 months
-
-I think we'll see a new specialization emerge:
-
-> **Documentation Engineer**
-
-Not simply a technical writer.
-
-Not simply a frontend developer.
-
-Someone who builds the documentation platform itself:
-
-- React
-- search
-- CI/CD
-- content architecture
-- AI integration
-- analytics
-- developer experience
-
-Given your experience as a former B2B technical writer and your current programming studies, that's a niche where your skills naturally overlap.
-
----
-
-Good news: your weekly Monday briefing is also scheduled, so this was the "preview edition." Future editions will focus on what's changed that week, include notable product releases, open-source tooling, interesting React patterns, and practical ideas you can apply immediately.
+I’d like to know what happened to the first ten.
