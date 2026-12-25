@@ -1,0 +1,10 @@
+{
+  "Here’s a more generous [build record](#margin-note-build-record) I’d like to find in the filing cabinet.": {
+    "id": "build-record",
+    "text": "Keep the edition of the text and the recipe that turned it into a website. It makes a mysterious difference between two copies much easier to investigate."
+  },
+  "I’d check the [release candidate](#margin-note-candidate) before firing off the complaint.": {
+    "id": "candidate",
+    "text": "A team has picked this edition to try out for release. Customers may still be running the edition before it."
+  }
+}
