@@ -1,0 +1,6 @@
+{
+  "One last check before we hand the keys over to an assistant. Look at the [conditions joined by double ampersands](#margin-note-and).": {
+    "id": "and",
+    "text": "Move down the list until one condition fails. At that point the page has already lost its place on the itinerary."
+  }
+}
