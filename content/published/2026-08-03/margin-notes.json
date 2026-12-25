@@ -1,0 +1,6 @@
+{
+  "The people who keep the public manual at [Docusaurus](https://docusaurus.io/blog) have a move coming up too. The software turns text files into a website. Version 3.10 lets teams try individual changes planned for version 4 by turning on little switches called [future flags](#margin-note-flags). I’d take the move one box at a time.": {
+    "id": "flags",
+    "text": "Flip one switch on a test copy and you can try tomorrow’s behaviour with today’s site. If search breaks, you know which change to investigate."
+  }
+}
