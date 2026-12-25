@@ -327,7 +327,7 @@ Technical documentation
 Compliance evidence
 ```
 
-For the people preparing a public explanation, [SafeBase](https://drata.com/updates/rich-text-editor-for-trust-centers) now offers a [rich-text editor](https://drata.com/updates/rich-text-editor-for-trust-centers) alongside Markdown. I’d try taking a table through both views. The new editor can handle an existing table and still needs a little help getting one started.
+For the people preparing a public explanation, [SafeBase](https://drata.com/updates/rich-text-editor-for-trust-centers) now offers a [rich-text editor](https://drata.com/updates/rich-text-editor-for-trust-centers) alongside [Markdown](#margin-note-markdown). I’d try taking a table through both views. The new editor can handle an existing table and still needs a little help getting one started.
 
 ```text
 Multiple editing experiences

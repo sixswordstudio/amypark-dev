@@ -37,7 +37,7 @@ search_docs("How do I configure SSO?")
 read_page(result.url)
 ```
 
-The intriguing bit is where the tools live. [WebMCP](https://webmachinelearning.github.io/webmcp/) is a proposal to let a website introduce its services to an assistant working inside the browser. Open the page and the tools can come along for the ride. There’s a family resemblance to the Model Context Protocol that assistants use to talk to other services. Here’s how I’d pick a desk to visit.
+The intriguing bit is where the tools live. [WebMCP](https://webmachinelearning.github.io/webmcp/) is a proposal to let a website introduce its services to an assistant working inside the [browser](#margin-note-window). Open the page and the tools can come along for the ride. There’s a family resemblance to the Model Context Protocol that assistants use to talk to other services. Here’s how I’d pick a desk to visit.
 
 | Surface | Primary purpose | Typical context |
 |---|---|---|

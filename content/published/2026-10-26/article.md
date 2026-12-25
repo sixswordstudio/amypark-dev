@@ -58,7 +58,7 @@ Modify authentication middleware
 to correct an internal race condition.
 ```
 
-The middle one looks promising. Here’s what a particularly enthusiastic investigator might find in the piece of React that draws the settings page.
+The middle one looks promising. Here’s what a particularly enthusiastic investigator might find in the piece of [React](#margin-note-react) that draws the settings page.
 
 ```tsx
 function WorkspaceSettings() {

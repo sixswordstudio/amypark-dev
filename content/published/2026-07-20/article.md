@@ -34,7 +34,7 @@ expected:
   visibleText: Documentation QA
 ```
 
-There’s a small matter of interpretation at the second stop. Does the plus sign still have the name “New project” in the information the browser gives a screen reader? Did our test look for those words on the face of the button? If the assistant guessed what the plus sign meant and got through on the first try, I’d still like to see the screenshot.
+There’s a small matter of interpretation at the second stop. Does the plus sign still have the name “New project” in the information the browser gives a [screen reader](#margin-note-screen)? Did our test look for those words on the face of the button? If the assistant guessed what the plus sign meant and got through on the first try, I’d still like to see the screenshot.
 
 ## Which edition is in the glovebox?
 

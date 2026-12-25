@@ -2,5 +2,9 @@
   "An operation can be [idempotent](#margin-note-repeat) and make quite a dramatic change to the office on its first outing. Here’s a candidate.": {
     "id": "repeat",
     "text": "Ask twice and the intended result is the same as asking once. You can still get two entries in the log recording your visits."
+  },
+  "Version 1.53 of Backstage brought some practical changes for these visitors. Programs connecting to its MCP actions service now need to use [Streamable HTTP](#margin-note-stream). The older connection that relied on Server-Sent Events has gone. And the people writing actions are being encouraged to tell visitors a little more about what happens when they use one.": {
+    "id": "stream",
+    "text": "It’s a way for the assistant and the portal to exchange messages over the web. A reply can come back in pieces as work gets done."
   }
 }

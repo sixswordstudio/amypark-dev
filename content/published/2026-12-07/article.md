@@ -87,7 +87,7 @@ const [count, setCount] = useState(4820);
 const [loading, setLoading] = useState(false);
 ```
 
-Pick December and I can give November’s number a whole new career. Let’s have the server put the month it counted right on the parcel.
+Pick December and I can give November’s number a whole new career. Let’s have the [server](#margin-note-server) put the month it counted right on the parcel.
 
 ```
 interface AnalyticsResponse {

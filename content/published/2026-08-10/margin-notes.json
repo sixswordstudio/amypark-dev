@@ -2,5 +2,9 @@
   "Here’s the card I’d give the engineer in charge of the export. I’m particularly keen to keep the visible notice and the [machine-readable marker](#margin-note-marker) in separate boxes.": {
     "id": "marker",
     "text": "A program can look for this signal in the exported material. Try opening the saved file with a checker after it’s been through the usual editing tools."
+  },
+  "With a connection through the Model Context Protocol an assistant can consult the existing pages, draft a new one in the house style and, with the right [permissions](#margin-note-permissions), send it back into [GitBook](https://www.gitbook.com/blog/create-documentation-with-ai-and-mcp).": {
+    "id": "permissions",
+    "text": "An assistant might have a pass to search every published page and still need a separate invitation to edit one."
   }
 }

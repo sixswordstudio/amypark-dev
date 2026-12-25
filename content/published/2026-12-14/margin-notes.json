@@ -10,5 +10,9 @@
   "There’s a particularly interesting decision in this little [state machine](#margin-note-state-machine). What can the next reader do if a fix has gone through review and they’re still stuck?": {
     "id": "state-machine",
     "text": "Start at “open” and follow the permitted moves. Each stop has a short list of places the investigation can go next."
+  },
+  "On December 8, [GitHub](https://blog.github.com/changelog/) made scanning those logs for leaked [credentials](#margin-note-credentials) generally available. A project can have an immaculate set of public pages and a remarkably indiscreet record of how it built them.": {
+    "id": "credentials",
+    "text": "A key or token can let a test job sign in. A working copy left in the log might give someone else the same opportunity."
   }
 }

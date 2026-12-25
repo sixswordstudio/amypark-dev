@@ -175,7 +175,7 @@ Portal permissions
 Agent retrieval permissions
 ```
 
-Now add a visitor with an AI assistant. [Redocly’s October changes](https://redocly.com/docs/realm/changelog) include project-specific tools that assistants can call through the Model Context Protocol, plus support for tools a website can offer through the browser. One particularly interesting addition lets an assistant send feedback about the manual.
+Now add a visitor with an AI assistant. [Redocly’s October changes](https://redocly.com/docs/realm/changelog) include project-specific tools that assistants can call through the Model Context Protocol, plus support for tools a website can offer through the [browser](#margin-note-browser). One particularly interesting addition lets an assistant send feedback about the manual.
 
 Before I let it do that I’d like to spend a minute with this instruction.
 

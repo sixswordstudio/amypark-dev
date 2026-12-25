@@ -6,5 +6,9 @@
   "There’s a revision back at the office and a revision hanging on the wall. I’m particularly interested in the last successful [sync](#margin-note-sync).": {
     "id": "sync",
     "text": "It’s the last time a fresh copy made it all the way to the directory. The directory can still be open for business after a failed delivery."
+  },
+  "On October 28 GitHub [described how its assistants can draw on that history](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/) and remember things about a particular [repository](#margin-note-repo). I’d find that enormously useful the next time I went to resurrect a forgotten project. I’d also like a way to leave a forwarding address for Len.": {
+    "id": "repo",
+    "text": "A project’s shared collection of files and their history. The old instructions and the discussion that retired them can both turn up in a search."
   }
 }

@@ -78,7 +78,7 @@ function evaluateRetrieval(results, expectedDocument) {
 }
 ```
 
-The first place in this JavaScript list is numbered zero. Minus one is the result that would get me out of my chair. We’ve gone all the way down the list and the page I was hoping to find is missing.
+The first place in this [JavaScript list](#margin-note-list) is numbered zero. Minus one is the result that would get me out of my chair. We’ve gone all the way down the list and the page I was hoping to find is missing.
 
 Before I start rewriting the page, I’d go looking for the person in charge of the counter.
 

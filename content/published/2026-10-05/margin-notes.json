@@ -6,5 +6,9 @@
   "A [cache](#margin-note-cache) makes a fine place to start looking when two readers swear they’re looking at the same address and describe entirely different pages.": {
     "id": "cache",
     "text": "The site keeps a ready-made copy to spare the next visitor a wait. Picking the right label for that copy matters quite a bit when an editor can see tomorrow’s edition."
+  },
+  "For the people preparing a public explanation, [SafeBase](https://drata.com/updates/rich-text-editor-for-trust-centers) now offers a [rich-text editor](https://drata.com/updates/rich-text-editor-for-trust-centers) alongside [Markdown](#margin-note-markdown). I’d try taking a table through both views. The new editor can handle an existing table and still needs a little help getting one started.": {
+    "id": "markdown",
+    "text": "It’s ordinary text with a few marks for the publisher. Two documents in this format can be compared line by line, a handy way to recover an old decision."
   }
 }

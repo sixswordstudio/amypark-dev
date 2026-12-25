@@ -203,7 +203,7 @@ confirmation_required: true
 
 ## An hour before closing
 
-Here’s a small review desk to build in TypeScript. Feed it an edit, the results of the tests, and the decision of the person who checked the evidence. A spelling correction gets first crack at the express lane.
+Here’s a small review desk to build in [TypeScript](#margin-note-typescript). Feed it an edit, the results of the tests, and the decision of the person who checked the evidence. A spelling correction gets first crack at the express lane.
 
 ![A low-risk spelling or formatting change with verified evidence and passing automated validation is eligible for automatic approval under the illustrative policy.](./assets/2026-11-30-documentation-review-gate-snapshot.png)
 

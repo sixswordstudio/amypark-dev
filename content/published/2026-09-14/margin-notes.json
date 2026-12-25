@@ -2,5 +2,9 @@
   "Tuck this inside the entry for the page on [revoking tokens](#margin-note-revoke). I like the idea of getting the version number before I make the trip.": {
     "id": "revoke",
     "text": "A token lets a program act on an account. Revoking it withdraws that permission even if the program kept a copy."
+  },
+  "Here’s a fictional week at the desk that hands out [API tokens](#margin-note-token). I’m interested in the 31 people who couldn’t find the menu.": {
+    "id": "token",
+    "text": "Programs can present these passes when they make a request. An administrator can give one a limited life and cancel it early if a device goes missing."
   }
 }

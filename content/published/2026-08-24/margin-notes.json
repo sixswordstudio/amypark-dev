@@ -2,5 +2,9 @@
   "On Friday, [Google](https://developers.google.com/knowledge/release-notes) gave programmers a peek at the marks it awards in a contest like this. Its Developer Knowledge API lets an application search Google’s technical manuals and take away relevant passages. Each passage now comes with a [relevance score](#margin-note-relevance).": {
     "id": "relevance",
     "text": "Google returns a number between zero and one for how well the passage matches the question. The .93 in our made-up contest says nothing about the manager’s permissions."
+  },
+  "The first place in this [JavaScript list](#margin-note-list) is numbered zero. Minus one is the result that would get me out of my chair. We’ve gone all the way down the list and the page I was hoping to find is missing.": {
+    "id": "list",
+    "text": "The first item sits at position zero. A search can use minus one to tell us it went all the way to the end without spotting the page."
   }
 }

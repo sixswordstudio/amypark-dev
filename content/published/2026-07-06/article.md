@@ -39,7 +39,7 @@ I’d give the two visitors a place to meet. For an experiment, build a small de
 
 First put up a page of directions in Markdown. It’s a pleasant way to write a page with a few marks for headings and links. Give the service a reference page where a programmer can look up the exact names of the things they need to send. Then add a changelog so somebody coming back after six months can find out why their old example has packed up.
 
-Now for the fun part. React is a library that lets a web developer build a working piece of a page and use it in several places. I’d give the reader a file chooser, a little window showing the request that would go out, and a choice of which edition of the service to try. MDX lets a writer tuck that experiment right between two paragraphs.
+Now for the fun part. [React](#margin-note-react) is a library that lets a web developer build a working piece of a page and use it in several places. I’d give the reader a file chooser, a little window showing the request that would go out, and a choice of which edition of the service to try. MDX lets a writer tuck that experiment right between two paragraphs.
 
 If the exercise works, I’d have the website put itself together again every time we accept an edit. GitHub Actions can take the night shift. I’d like a search box, a way to take the lights down in the evening, and a regular appointment to read the questions that got people nowhere.
 

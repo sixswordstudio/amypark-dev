@@ -1,7 +1,7 @@
 ---
 status: published
 date: 2026-12-21
-title: The edits disappeared. There were too many of them.
+title: The file was too big. The screen said nothing had changed.
 summary: A curious bug in a code review tool got fixed last week. It’s worth a closer look, especially now that AI agents are getting into the business of vouching for other people’s software.
 tags: ["API Design", "Developer Portals", "Governance", "Security", "Verification"]
 description: A curious bug in a code review tool got fixed last week. It’s worth a closer look, especially now that AI agents are getting into the business of vouching for other people’s software.
@@ -10,7 +10,7 @@ homepage_jumps: {"the-quarterly-ritual": "The audit", "the-90-minute-build": "Ev
 homepage_feature: the-90-minute-build
 ---
 
-Make enough changes to a document in Redocly and a peculiar thing used to happen. All the edits would disappear.
+Somewhere in the upper reaches of Redocly’s display limit, a peculiar thing used to happen to a document. All the edits would disappear.
 
 You could still open the file. Whatever you’d written was in there. But the window where a colleague would ordinarily see what you’d added in green and what you’d cut in red came up blank. As far as anyone looking at that window could tell, you’d done absolutely nothing to the place.
 
@@ -101,7 +101,7 @@ class PhotoSubmission {
 }
 ```
 
-Every photo gets its own instance of PhotoSubmission. Mine has a few million bytes of Lake Ontario in it. Yours might have a dog. We both get to use the same little piece of code at the bottom that puts the caption and tags in one pile and the image bytes in another.
+Every photo gets its own [instance](#margin-note-instance) of PhotoSubmission. Mine has a few million bytes of Lake Ontario in it. Yours might have a dog. We both get to use the same little piece of code at the bottom that puts the caption and tags in one pile and the image bytes in another.
 
 My photo passes every type check in that class.
 

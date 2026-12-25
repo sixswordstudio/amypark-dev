@@ -29,7 +29,7 @@ Validate links and examples
 Deploy
 ```
 
-On October 28, GitHub made [Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) generally available. Now the writer can describe an assignment in a Markdown file. GitHub turns it into instructions the service can run. I’m interested in a job that gets underway when someone edits the product and forgets all about the manual.
+On October 28, GitHub made [Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) generally available. Now the writer can describe an assignment in a [Markdown](#margin-note-markdown) file. GitHub turns it into instructions the service can run. I’m interested in a job that gets underway when someone edits the product and forgets all about the manual.
 
 ```
 Product change detected

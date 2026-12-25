@@ -14,5 +14,9 @@
   "First give each copy a [hash](#margin-note-hash). Here’s the function.": {
     "id": "hash",
     "text": "The program runs the page through a calculation that produces a short fingerprint. Even a change to the footer can give the next copy a different one."
+  },
+  "Pick December and I can give November’s number a whole new career. Let’s have the [server](#margin-note-server) put the month it counted right on the parcel.": {
+    "id": "server",
+    "text": "The dashboard asks another program for the figures. That program can still be counting December while the browser has November’s answer on hand."
   }
 }

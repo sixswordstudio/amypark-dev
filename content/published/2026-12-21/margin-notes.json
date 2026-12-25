@@ -54,5 +54,9 @@
   "I’d put the reviewer’s reasoning on the [record that connects the report to the sentence](#margin-note-evidence-mapping). I suspect the next person to work on that page will be glad of it.": {
     "id": "evidence-mapping",
     "text": "The same restore test could back up several promises. This entry gives the reviewer room to explain exactly how far the results go for this one."
+  },
+  "Every photo gets its own [instance](#margin-note-instance) of PhotoSubmission. Mine has a few million bytes of Lake Ontario in it. Yours might have a dog. We both get to use the same little piece of code at the bottom that puts the caption and tags in one pile and the image bytes in another.": {
+    "id": "instance",
+    "text": "The class gives us a place for a caption. This particular copy is the one with Lake Ontario in it. The next picture gets its own copy."
   }
 }

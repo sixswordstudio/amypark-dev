@@ -47,7 +47,7 @@ Query the catalog.
 Perform an operational action.
 ```
 
-Version 1.53 of Backstage brought some practical changes for these visitors. Programs connecting to its MCP actions service now need to use Streamable HTTP. The older connection that relied on Server-Sent Events has gone. And the people writing actions are being encouraged to tell visitors a little more about what happens when they use one.
+Version 1.53 of Backstage brought some practical changes for these visitors. Programs connecting to its MCP actions service now need to use [Streamable HTTP](#margin-note-stream). The older connection that relied on Server-Sent Events has gone. And the people writing actions are being encouraged to tell visitors a little more about what happens when they use one.
 
 Look at this name.
 

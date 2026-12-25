@@ -19,7 +19,7 @@ I’m particularly interested in the version of this conversation that takes pla
 
 [GitHub](https://github.blog/changelog/month/07-2026/) runs a service where software teams keep the code, the discussion about the code, and a fairly candid account of everything that’s gone wrong with it. The last part lives in a filing system called Issues.
 
-The company’s Copilot assistant can propose some housekeeping in there and leave the decision to a person. I’d like to try building that invitation to review. Here’s a little component in React, a library for assembling interactive pages.
+The company’s Copilot assistant can propose some housekeeping in there and leave the decision to a person. I’d like to try building that invitation to review. Here’s a little [component](#margin-note-component) in React, a library for assembling interactive pages.
 
 ```jsx
 function AgentProposal({

@@ -217,7 +217,7 @@ Then see how far we can get with this admirably candid entry.
 status: sorta-current
 ```
 
-TypeScript can limit the choice of words inside a program. A checker at the door can inspect the files that come in from writers.
+[TypeScript](#margin-note-typescript) can limit the choice of words inside a program. A checker at the door can inspect the files that come in from writers.
 
 ```ts
 owner: string;

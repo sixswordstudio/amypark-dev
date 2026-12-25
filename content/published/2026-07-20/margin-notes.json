@@ -2,5 +2,9 @@
   "One last check before we hand the keys over to an assistant. Look at the [conditions joined by double ampersands](#margin-note-and).": {
     "id": "and",
     "text": "Move down the list until one condition fails. At that point the page has already lost its place on the itinerary."
+  },
+  "There’s a small matter of interpretation at the second stop. Does the plus sign still have the name “New project” in the information the browser gives a [screen reader](#margin-note-screen)? Did our test look for those words on the face of the button? If the assistant guessed what the plus sign meant and got through on the first try, I’d still like to see the screenshot.": {
+    "id": "screen",
+    "text": "It uses the names and roles the browser has for the things on the page. A button with a plus sign can still introduce itself as “New project.”"
   }
 }

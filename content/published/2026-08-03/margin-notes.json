@@ -2,5 +2,9 @@
   "The people who keep the public manual at [Docusaurus](https://docusaurus.io/blog) have a move coming up too. The software turns text files into a website. Version 3.10 lets teams try individual changes planned for version 4 by turning on little switches called [future flags](#margin-note-flags). I’d take the move one box at a time.": {
     "id": "flags",
     "text": "Flip one switch on a test copy and you can try tomorrow’s behaviour with today’s site. If search breaks, you know which change to investigate."
+  },
+  "The company’s Copilot assistant can propose some housekeeping in there and leave the decision to a person. I’d like to try building that invitation to review. Here’s a little [component](#margin-note-component) in React, a library for assembling interactive pages.": {
+    "id": "component",
+    "text": "A little piece of the screen with its own job. This one gets the proposed action and gives the reviewer somewhere to respond."
   }
 }

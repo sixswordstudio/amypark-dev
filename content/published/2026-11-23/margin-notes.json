@@ -10,5 +10,9 @@
   "There’s an excellent word for a job you can do twice and end up with the same result. It’s [idempotent](#margin-note-idempotent).": {
     "id": "idempotent",
     "text": "Run the publisher again with the very same Monday edition. The archive should still contain one copy and the feed should still have one entry for it."
+  },
+  "One line on there deserves a private conversation. A draft warning about a security flaw may need to go to the people preparing a fix before anyone else sees it. On the 20th GitHub made finer [permissions](#margin-note-permissions) for security advisories generally available to organizations using supported custom roles. You can be quite specific about who gets an early look.": {
+    "id": "permissions",
+    "text": "These settings decide who can read a draft warning or work on it before the fix is ready to announce."
   }
 }

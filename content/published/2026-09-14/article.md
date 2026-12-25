@@ -143,7 +143,7 @@ Procedure attempted
 Step 3 failed
 ```
 
-Here’s a fictional week at the desk that hands out API tokens. I’m interested in the 31 people who couldn’t find the menu.
+Here’s a fictional week at the desk that hands out [API tokens](#margin-note-token). I’m interested in the 31 people who couldn’t find the menu.
 
 ```text
 CREATE API TOKEN

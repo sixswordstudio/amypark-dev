@@ -19,7 +19,7 @@ Across town, figuratively speaking, [GitHub](https://github.com) had a much less
 
 On October 6 the company [explained a curious dip](https://github.blog/changelog/2026-10-06-update-your-ide-to-restore-agent-activity-in-copilot-usage-metrics) in the figures it supplies to businesses that pay for Copilot, its coding assistant. Some of the work developers did inside their programming tools had been credited to the command-line edition. Some had dropped out of the count altogether.
 
-When certain sessions switched to using Copilot’s software development kit, a detail about where the session started stopped making it into the record. Imagine a switchboard that keeps connecting every call and quietly stops writing down the extensions.
+When certain sessions switched to using Copilot’s [software development kit](#margin-note-sdk), a detail about where the session started stopped making it into the record. Imagine a switchboard that keeps connecting every call and quietly stops writing down the extensions.
 
 [An update for Visual Studio Code](https://github.blog/changelog/2026-10-06-update-your-ide-to-restore-agent-activity-in-copilot-usage-metrics), version 1.139.0, fixes the problem going forward. Other editors have updates expected through November. For the weeks already on the books, the missing detail never made it to the switchboard.
 

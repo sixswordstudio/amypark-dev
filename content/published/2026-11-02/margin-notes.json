@@ -6,5 +6,9 @@
   "There’s a new way to follow the assistant around too. Version 1.1.0 of Redocly’s AI assistant component hands back a list of the tools it used when a search finishes. A developer can collect that list in a [callback](#margin-note-callback) called onAISearchComplete.": {
     "id": "callback",
     "text": "You leave a function with the search box. When the answer arrives, the box calls the function and hands over the details of the trip."
+  },
+  "On October 28, GitHub made [Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) generally available. Now the writer can describe an assignment in a [Markdown](#margin-note-markdown) file. GitHub turns it into instructions the service can run. I’m interested in a job that gets underway when someone edits the product and forgets all about the manual.": {
+    "id": "markdown",
+    "text": "The job description lives in a text file. That means the team can review an edit to the robot’s instructions alongside an edit to the guide."
   }
 }

@@ -166,7 +166,7 @@ There’s one more place worth looking for that sample key. The machine building
 
 ![The repository leads to build, API specification retrieval, example tests, and deployment. Build, retrieval, tests, and deployment each feed workflow logs.](./assets/2026-12-14-publishing-pipeline.png)
 
-On December 8, [GitHub](https://blog.github.com/changelog/) made scanning those logs for leaked credentials generally available. A project can have an immaculate set of public pages and a remarkably indiscreet record of how it built them.
+On December 8, [GitHub](https://blog.github.com/changelog/) made scanning those logs for leaked [credentials](#margin-note-credentials) generally available. A project can have an immaculate set of public pages and a remarkably indiscreet record of how it built them.
 
 | Boundary               | Security concern                             |
 | ---------------------- | -------------------------------------------- |

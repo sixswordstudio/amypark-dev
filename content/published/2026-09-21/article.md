@@ -84,7 +84,7 @@ Action attempted
 Outcome observed
 ```
 
-On September 18 [ReadMe](https://readme.com/), another company that runs developer guides, gave all its customers [a look at the calls](https://docs.readme.com/main/changelog/ask-ai-v2) coming through their MCP servers. These are the services assistants use to ask for information or get something done. A publisher can see which programs came in, which tools they tried, and how often they got an error. There’s a [new edition of Ask AI](https://docs.readme.com/main/changelog/ask-ai-v2) in the same release.
+On September 18 [ReadMe](https://readme.com/), another company that runs developer guides, gave all its customers [a look at the calls](https://docs.readme.com/main/changelog/ask-ai-v2) coming through their [MCP](#margin-note-mcp) servers. These are the services assistants use to ask for information or get something done. A publisher can see which programs came in, which tools they tried, and how often they got an error. There’s a [new edition of Ask AI](https://docs.readme.com/main/changelog/ask-ai-v2) in the same release.
 
 A day earlier [GitHub](https://github.com/) started reporting which custom assistants, skills, plugins and shortcuts people use with its coding tools. I’d take [those figures](https://github.blog/changelog/2026-09-17-agentic-cli-customizations-now-in-the-usage-metrics-api/) and [the library records](https://docs.readme.com/main/changelog/ask-ai-v2) along to the same meeting. They’re two interesting views of the journey. Matching up an individual traveller would take more information.
 

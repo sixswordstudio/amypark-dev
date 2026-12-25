@@ -6,5 +6,9 @@
   "Programmers call the result [derived state](#margin-note-derived). These two calculations are remarkably close relatives.": {
     "id": "derived",
     "text": "The page works out what to show from facts it already keeps. The date can roll over without somebody hunting down another copy of the word “current.”"
+  },
+  "[TypeScript](#margin-note-typescript) can limit the choice of words inside a program. A checker at the door can inspect the files that come in from writers.": {
+    "id": "typescript",
+    "text": "You can give the editor a short list of acceptable statuses. It can then catch an unexpected spelling while the writer still has the file open."
   }
 }

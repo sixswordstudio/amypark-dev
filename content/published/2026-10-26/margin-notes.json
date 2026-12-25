@@ -6,5 +6,9 @@
   "Start with the thing a customer can do, the page where we explain it, and a report of a possible [mismatch](#margin-note-drift).": {
     "id": "drift",
     "text": "The product and the page have wandered apart. Sometimes the product has changed. Occasionally somebody got an early start on the manual."
+  },
+  "The middle one looks promising. Here’s what a particularly enthusiastic investigator might find in the piece of [React](#margin-note-react) that draws the settings page.": {
+    "id": "react",
+    "text": "Look for the number the page gives the settings display. React can put it on the screen without ever getting a vote on who gets into the room."
   }
 }

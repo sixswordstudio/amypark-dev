@@ -22,7 +22,7 @@ function getVisibleAlbums(albums, page, pageSize) {
 
 Eleven.
 
-I’m very interested in the sentence an AI assistant might write about this piece of JavaScript. Something along the lines of “Returns the albums displayed on the selected page” would sail through a remarkable number of editorial checks. I can picture the period sitting very neatly at the end.
+I’m very interested in the sentence an AI assistant might write about this piece of [JavaScript](#margin-note-javascript). Something along the lines of “Returns the albums displayed on the selected page” would sail through a remarkable number of editorial checks. I can picture the period sitting very neatly at the end.
 
 We’re going to miss ten extremely good records.
 

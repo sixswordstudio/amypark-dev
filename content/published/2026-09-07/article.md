@@ -89,7 +89,7 @@ agentUse:
   modifyFromInstructions: false
 ```
 
-With the necessary permissions in hand, the assistant goes looking for a manual. It finds these two.
+With the necessary [permissions](#margin-note-permission) in hand, the assistant goes looking for a manual. It finds these two.
 
 ```text
 docs/current/api-authentication.md

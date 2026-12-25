@@ -61,7 +61,7 @@ On the 17th, GitHub also added Adaptive review, the ability to look across repos
 | Data deletion procedure  | Behavioural verification and explicit approval      |
 | Compliance claim         | Authoritative evidence and control-owner approval   |
 
-One line on there deserves a private conversation. A draft warning about a security flaw may need to go to the people preparing a fix before anyone else sees it. On the 20th GitHub made finer permissions for security advisories generally available to organizations using supported custom roles. You can be quite specific about who gets an early look.
+One line on there deserves a private conversation. A draft warning about a security flaw may need to go to the people preparing a fix before anyone else sees it. On the 20th GitHub made finer [permissions](#margin-note-permissions) for security advisories generally available to organizations using supported custom roles. You can be quite specific about who gets an early look.
 
 ## The most tedious conversation in computing
 

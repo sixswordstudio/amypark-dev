@@ -89,7 +89,7 @@ AI retrieves it
 AI answers question
 ```
 
-With a connection through the Model Context Protocol an assistant can consult the existing pages, draft a new one in the house style and, with the right permissions, send it back into [GitBook](https://www.gitbook.com/blog/create-documentation-with-ai-and-mcp).
+With a connection through the Model Context Protocol an assistant can consult the existing pages, draft a new one in the house style and, with the right [permissions](#margin-note-permissions), send it back into [GitBook](https://www.gitbook.com/blog/create-documentation-with-ai-and-mcp).
 
 ```text
 Product knowledge

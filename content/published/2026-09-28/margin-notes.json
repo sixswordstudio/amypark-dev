@@ -6,5 +6,9 @@
   "The [same dashboard](https://docs.readme.com/main/changelog) now lets a writer bring a draft up to date with the edition the team is editing together. Git calls the operation a [rebase](#margin-note-rebase).": {
     "id": "rebase",
     "text": "First pick up what your colleagues have published. Now replay your edits on top, stopping anywhere the two sets need sorting out."
+  },
+  "The intriguing bit is where the tools live. [WebMCP](https://webmachinelearning.github.io/webmcp/) is a proposal to let a website introduce its services to an assistant working inside the [browser](#margin-note-window). Open the page and the tools can come along for the ride. There’s a family resemblance to the Model Context Protocol that assistants use to talk to other services. Here’s how I’d pick a desk to visit.": {
+    "id": "window",
+    "text": "The browser is the program displaying the page. A site can offer tools to a visiting assistant while the page is open there."
   }
 }

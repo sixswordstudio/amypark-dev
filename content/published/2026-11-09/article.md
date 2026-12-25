@@ -21,7 +21,7 @@ I wonder how often a coding assistant makes the same choice.
 
 GitHub stores the working history of software projects. That includes an extraordinary amount of gossip about why things work the way they do. People debate a decision in the comments on a proposed edit, make the change and leave the entire conversation there for posterity.
 
-On October 28 GitHub [described how its assistants can draw on that history](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/) and remember things about a particular repository. I’d find that enormously useful the next time I went to resurrect a forgotten project. I’d also like a way to leave a forwarding address for Len.
+On October 28 GitHub [described how its assistants can draw on that history](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/) and remember things about a particular [repository](#margin-note-repo). I’d find that enormously useful the next time I went to resurrect a forgotten project. I’d also like a way to leave a forwarding address for Len.
 
 Here’s a filing card for a source. My favourite field is the one right at the bottom.
 

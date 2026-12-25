@@ -2,5 +2,9 @@
   "I’m quite partial to the moment a writer opens a [pull request](#margin-note-pull-request). A temporary edition of the site can spring up with the edit in place. A machine can take a lap through the links, test a few sample programs and report back by the time a colleague has made coffee.": {
     "id": "pull-request",
     "text": "It’s an invitation to look at an edit before it joins the shared edition. Colleagues can try the new version, leave notes on particular lines and ask for another pass."
+  },
+  "Now for the fun part. [React](#margin-note-react) is a library that lets a web developer build a working piece of a page and use it in several places. I’d give the reader a file chooser, a little window showing the request that would go out, and a choice of which edition of the service to try. MDX lets a writer tuck that experiment right between two paragraphs.": {
+    "id": "react",
+    "text": "Think of the file chooser as a working exhibit. React gives it a place to remember the selected picture and update the preview when the reader picks another one."
   }
 }

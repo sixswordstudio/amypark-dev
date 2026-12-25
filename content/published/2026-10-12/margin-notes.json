@@ -6,5 +6,9 @@
   "A [codemod](#margin-note-codemod) can recognize this old badge.": {
     "id": "codemod",
     "text": "The tool reads the structure of a program. It can pick out a particular component and change its arguments while leaving an anecdote about that component alone."
+  },
+  "When certain sessions switched to using Copilot’s [software development kit](#margin-note-sdk), a detail about where the session started stopped making it into the record. Imagine a switchboard that keeps connecting every call and quietly stops writing down the extensions.": {
+    "id": "sdk",
+    "text": "A collection of parts for building an application. In this case it helped editors connect to Copilot and had a hand in which details made the trip."
   }
 }

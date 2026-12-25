@@ -6,5 +6,9 @@
   "I’d spend the first half hour trying every kind of change in that list. For the second half I’d take a closer look at who supplies the [change type](#margin-note-change-type).": {
     "id": "change-type",
     "text": "This field decides which route the edit takes. A person or a separate check has to look at the actual words and decide which label fits."
+  },
+  "Here’s a small review desk to build in [TypeScript](#margin-note-typescript). Feed it an edit, the results of the tests, and the decision of the person who checked the evidence. A spelling correction gets first crack at the express lane.": {
+    "id": "typescript",
+    "text": "It lets us say exactly which kinds of change the desk handles. The editor can flag a spelling mistake in a category before we run the program."
   }
 }
