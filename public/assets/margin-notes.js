@@ -54,7 +54,9 @@
     term.setAttribute('aria-controls', note.id);
     term.setAttribute('aria-describedby', definition.id);
     term.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'touch' && !pinned) reveal(concept);
+      if (event.pointerType === 'touch') return;
+      pinned = false;
+      reveal(concept);
     });
     term.addEventListener('focus', () => {
       if (term.matches(':focus-visible')) reveal(concept);
@@ -67,6 +69,8 @@
     });
     term.addEventListener('click', event => {
       event.preventDefault();
+      // Mouse hover already revealed the note. Reserve toggling for taps and keys.
+      if (event.pointerType === 'mouse' && wide.matches) return;
       if (current === concept && pinned) {
         dismiss();
         return;

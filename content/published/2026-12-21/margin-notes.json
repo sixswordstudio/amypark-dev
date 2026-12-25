@@ -1,42 +1,62 @@
 {
   "This week's central concept is [**verifiability by design**](#margin-note-verifiability): building documentation systems in which important claims can be investigated, tested, and traced back to their supporting evidence.": {
     "id": "verifiability",
-    "text": "If your docs say a system does something, give readers a way to check."
+    "text": "A manual says deleted workspaces can be restored. A link to the latest restore test lets a reader check when it worked and which version the team tested."
+  },
+  "One internal security control—such as a quarterly access review—often satisfies rules across SOC 2, ISO 27001, and customer contracts at the same time. In database terms, this is a [**many-to-many relationship**](#margin-note-many-to-many):": {
+    "id": "many-to-many",
+    "text": "One access review can satisfy several rules. A single rule can also call for several controls. The database keeps a record of each pairing."
   },
   "A standardized [discovery endpoint](#margin-note-api-discovery) establishes a known location at which software can obtain information about available APIs.": {
     "id": "api-discovery",
-    "text": "Think of it as a directory that software can find at a predictable address."
+    "text": "This is a known address where a program can ask which APIs are available. The answer can vary with the caller’s permissions."
   },
   "Redocly's release also expands support for [OpenAPI 3.2](https://learn.openapis.org/specification/media-types.html), including `prefixEncoding` (encoding by item position) and `itemEncoding` (encoding applied to each item in a sequence). Both fields describe how structured data is [serialized](#margin-note-serialization) inside an HTTP request body.": {
     "id": "serialization",
-    "text": "Serialization turns values in your app into a sequence of bytes that can travel in the request body."
+    "text": "The app converts values into bytes for the request. Here, it encodes the caption and tags as JSON and sends the image bytes separately."
   },
   "An application's in-memory object and the bytes it sends across a network are two different things. Inside your codebase, an [OOP class](#margin-note-oop-class) encapsulates related fields as a single typed unit:": {
     "id": "oop-class",
-    "text": "The class is a blueprint. Each photo submission you create from it is an instance with its own caption, tags, and image."
+    "text": "PhotoSubmission defines the fields that belong together. Each instance holds the values for one particular photo."
   },
   "Before that `PhotoSubmission` instance leaves the client, the HTTP library flattens it into a [wire format](#margin-note-wire-format):": {
     "id": "wire-format",
-    "text": "This is the layout the server receives. Here, the caption and tags travel together as JSON, followed by the photo’s bytes."
+    "text": "This is how the data travels over the network. The server receives a JSON part followed by the image bytes."
   },
   "OpenAPI 3.2's `prefixEncoding` documents the exact media type expected for each [positional part](#margin-note-part-order) of the resulting `multipart/form-data` stream:": {
     "id": "part-order",
-    "text": "Order matters here. The first rule in prefixEncoding describes the first part (JSON). The second describes the next part (a JPEG)."
+    "text": "A part’s position determines which rule applies. In this example the first part must be JSON and the second must be a JPEG."
   },
   "On the wire, the server never sees a `PhotoSubmission` class. It receives raw HTTP [boundaries and headers](#margin-note-multipart-labels) that must match the contract:": {
     "id": "multipart-labels",
-    "text": "Boundary lines separate the parts. Each part’s headers tell the server its name and what kind of data follows."
+    "text": "A boundary marks where one part ends and the next begins. The headers identify each part by name and describe its contents."
   },
   "API integrations often break at this [serialization boundary](#margin-note-serialization-boundary) even when every property name and data type in the class is right. Accurate docs explain both the object schema and the wire format.": {
     "id": "serialization-boundary",
-    "text": "The class allows a PNG, but this example expects a JPEG. A photo can pass the checks in your code and still fail the server’s checks."
+    "text": "A PNG fits the class definition. The request in this example calls for a JPEG, so the same photo can be valid in memory and fail validation on the server."
+  },
+  "This continues the movement toward [workload-based authentication](#margin-note-workload-authentication) rather than relying exclusively on persistent credentials distributed among automation environments.": {
+    "id": "workload-authentication",
+    "text": "The publishing job presents proof of its identity when it runs. That lets the service grant access to the job separately from the person who scheduled it."
   },
   "An [empty diff](#margin-note-empty-diff) communicates that there are no changes. An unavailable diff communicates that the system cannot display the changes.": {
     "id": "empty-diff",
-    "text": "A blank screen can mean two things. Either nothing changed, or the app couldn’t show you what changed."
+    "text": "A diff compares two versions of a file. An empty one means the comparison found no changes. A missing comparison leaves that question open."
+  },
+  "A [discriminated union](#margin-note-discriminated-union) gives each state a name and specifies which fields belong to it:": {
+    "id": "discriminated-union",
+    "text": "When the code checks that status is “available”, TypeScript knows it can read content. If the status is “error”, the field it can read is message."
+  },
+  "**In practice:** A documentation team can use its [CI pipeline](#margin-note-ci-pipeline) to attach a Markdown validation report or test results to a pull request. Reviewers can then inspect the checks alongside the proposed edits.": {
+    "id": "ci-pipeline",
+    "text": "CI stands for continuous integration. Each proposed edit can trigger a series of automated tasks, such as building the site and checking its links."
   },
   "Evidence does not necessarily establish every claim to which it appears relevant. The [mapping](#margin-note-evidence-mapping) preserves the reasoning explaining why a particular artifact supports a particular assertion.": {
     "id": "evidence-mapping",
-    "text": "A file attached to a claim isn’t proof on its own. Keep a record of what the file shows and how it backs up the claim."
+    "text": "The link records why a particular file supports a claim. For a quarterly review, that might mean identifying the dates and accounts the report covers."
+  },
+  "This is a more defensible model than attaching a single `verified` [Boolean](#margin-note-boolean) to every documentation page. A page can contain several claims, and those claims may have different evidence, review histories, and validity periods.": {
+    "id": "boolean",
+    "text": "A Boolean stores either true or false. A single flag can’t tell a reviewer whether evidence is missing, expired, or awaiting approval."
   }
 }

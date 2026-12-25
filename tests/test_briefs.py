@@ -223,7 +223,7 @@ class BriefBuildTests(unittest.TestCase):
         self.assertIn('<p class="issue-deck">A synthetic test article.</p>', issue)
         for view in (home, issue):
             self.assertIn('<a href="#margin-note-concept"><strong>key concept</strong></a>', view)
-            self.assertIn('id="margin-note-concept" tabindex="-1" aria-label="In plain English"', view)
+            self.assertIn('id="margin-note-concept" tabindex="-1" aria-label="Definition"', view)
             self.assertIn('An explanation &lt;in plain English&gt;.', view)
 
     def test_margin_notes_follow_matching_paragraph_on_only_the_annotated_issue(self):
@@ -236,9 +236,9 @@ class BriefBuildTests(unittest.TestCase):
         for output in ("index.html", "briefs/annotated/index.html"):
             html = self.html(output)
             self.assertIn('<div class="annotated-paragraph"><p>An <strong>important</strong> paragraph.</p>'
-                          '<aside class="margin-note" aria-label="In plain English">The basic idea &lt;explained&gt;.</aside>',
+                          '<aside class="margin-note" aria-label="Definition">The basic idea &lt;explained&gt;.</aside>',
                           html)
-            self.assertIn('src="/assets/margin-notes.js?v=2"', html)
+            self.assertIn('src="/assets/margin-notes.js?v=3"', html)
         self.assertNotIn('class="margin-note"', self.html("briefs/older/index.html"))
         self.assertNotIn("margin-notes.js", self.html("briefs/older/index.html"))
         notes.write_text(json.dumps({"A missing paragraph.": "An orphaned note."}))

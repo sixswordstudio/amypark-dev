@@ -161,7 +161,7 @@ def render(markdown, link, *, margin_notes=None, image_sizes=None):
                     raise ValueError("Margin notes need nonempty text")
                 paragraph_html = (
                     f'<div class="annotated-paragraph">{paragraph_html}'
-                    f'<aside class="margin-note"{attributes} aria-label="In plain English">{html.escape(note)}</aside></div>'
+                    f'<aside class="margin-note"{attributes} aria-label="Definition">{html.escape(note)}</aside></div>'
                 )
             out.append(paragraph_html)
     if unused_notes:

@@ -29,7 +29,7 @@ Drata released compliance agents in [open beta](https://drata.com/updates/drata-
 
 ### **Why this is a database problem**
 
-One internal security control—such as a quarterly access review—often satisfies rules across SOC 2, ISO 27001, and customer contracts at the same time. In database terms, this is a **many-to-many relationship**:
+One internal security control—such as a quarterly access review—often satisfies rules across SOC 2, ISO 27001, and customer contracts at the same time. In database terms, this is a [**many-to-many relationship**](#margin-note-many-to-many):
 
 ![A framework contains requirements, control mappings connect requirements to controls, and controls produce evidence](./assets/2026-12-21-framework-to-control-mapping.png)
 
@@ -210,7 +210,7 @@ GitHub's changelog records a new capability allowing GitHub Apps to trust Action
 
 Source: [GitHub December changelog](https://blog.github.com/changelog/).
 
-This continues the movement toward workload-based authentication rather than relying exclusively on persistent credentials distributed among automation environments.
+This continues the movement toward [workload-based authentication](#margin-note-workload-authentication) rather than relying exclusively on persistent credentials distributed among automation environments.
 
 For documentation engineering, consider a scheduled workflow that generates a weekly briefing, commits a Markdown file, and triggers a website deployment.
 
@@ -225,9 +225,9 @@ The security design should establish:
 
 The distinction becomes increasingly important when agents perform repository operations independently of the person who originally configured them.
 
-For your own weekly briefing publication workflow, this is directly applicable. Ideally, the publishing identity would have narrowly scoped access to the intended repository, with the ability to create or update the relevant Markdown content and no unnecessary administrative privileges.
+For a weekly briefing, the publishing job needs permission to create or update Markdown in one repository. It can publish the issue without administrative access.
 
-**Practical takeaway:** Study GitHub Apps, GitHub Actions permissions, OpenID Connect, and workload identity federation. Together, these explain how automation can operate under its own attributable authority.
+**In practice:** GitHub Apps and GitHub Actions permissions define what a workflow may do. OpenID Connect and workload identity federation let a service verify which workflow is asking.
 
 ## **6. React and frontend engineering: an empty result is not an unavailable result**
 
@@ -239,27 +239,23 @@ Other fixes addressed preview links pointing to unsuccessful deployments, missin
 
 Source: [Redocly December 18 changelog](https://redocly.com/docs/platform/changelog).
 
-The empty-diff defect is an exceptionally useful example for someone learning React and systems development.
+How should a React component show the difference between an unchanged file and a comparison it couldn’t load?
 
 An [empty diff](#margin-note-empty-diff) communicates that there are no changes. An unavailable diff communicates that the system cannot display the changes.
 
-Those are different facts.
-
 If a reviewer sees an empty diff, they might reasonably conclude that nothing requires inspection. If the diff is unavailable because it exceeds a limit, the reviewer needs another way to investigate the proposed changes.
-
-The frontend has a responsibility to represent that distinction.
 
 ### **Model permitted states explicitly**
 
-A beginner might represent a diff using a string:
+One way to store the diff in React is to use a string:
 
 ```
 const [diff, setDiff] = useState("");
 ```
 
-Unfortunately, an empty string could mean that the request has not completed, that the file contains no changes, that the response failed, or that the diff cannot be displayed.
+The problem is that the same empty string can stand for a pending request, an unchanged file, a failed request, or a diff too large to display.
 
-A discriminated union provides a more precise representation:
+A [discriminated union](#margin-note-discriminated-union) gives each state a name and specifies which fields belong to it:
 
 ```
 type DiffState =
@@ -289,13 +285,11 @@ function DiffViewer({ state }: { state: DiffState }) {
 }
 ```
 
-This example deliberately omits fetching, retry behaviour, and alternative diff retrieval. Its purpose is to demonstrate accurate representation of application state.
+The example focuses on how the interface represents each state. Fetching, retries, and alternate ways to retrieve the diff are separate concerns.
 
 The underlying principle extends far beyond code review. A trust center must distinguish missing evidence from failed evidence. A search interface must distinguish no matching results from a failed search. A permissions interface must distinguish denied access from an unavailable authorization service.
 
-Each condition implies a different appropriate response from the user.
-
-**Practical takeaway:** Learn TypeScript discriminated unions and exhaustive state handling. These are powerful mechanisms for translating technical-writing distinctions into frontend architecture.
+**In practice:** A useful test for the component is to give it two responses with no visible changes, one marked `unchanged` and one marked `too-large`. The messages should tell the reviewer which one needs a second look.
 
 Recommended reading: [TypeScript: Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html) and [React: Conditional Rendering](https://react.dev/learn/conditional-rendering).
 
@@ -307,17 +301,15 @@ App Developer Magazine reported that Redis's response to a security incident inc
 
 Source: [Redis Security Incident Prompts Key Rotation](https://appdevelopermagazine.com/redis-security-incident-prompts-key-rotation/).
 
-This is a useful real-world example of security documentation functioning as an operational intervention.
-
 A package signing key establishes a relationship between a software distribution and a trusted publisher. When the relevant trust material changes, existing installations may need to update their configuration before they can continue verifying packages.
 
 The documentation challenge is considerable. An effective incident communication must identify affected installation methods, distinguish relevant environments, explain the required remediation, provide authoritative instructions, and establish how administrators can verify successful completion.
 
 A generic instruction to update Redis would be insufficient if the administrator first needs to update the trust configuration used by the package manager.
 
-This is also a useful illustration of why security advisories should contain explicit applicability conditions. Users who installed software through different distribution channels may require different actions.
+An advisory needs to say which installations it covers. Different distribution channels can require different actions.
 
-**Practical takeaway:** Study package signing, public-key verification, Linux package repositories, and key rotation. For any real remediation, consult the current authoritative Redis instructions rather than treating this briefing as an operational runbook.
+**In practice:** Check the installation method against the current Redis advisory before following any key rotation instructions. The vendor’s guidance is the source for remediation steps.
 
 ## **8. AI tooling: interactive MCP applications and review artifacts**
 
@@ -339,11 +331,11 @@ For documentation engineers, this suggests an opportunity to improve pull-reques
 
 The goal is to make review more informative rather than merely more automated.
 
-**Practical takeaway:** Extend a documentation repository's CI pipeline to produce one inspectable review artifact. A Markdown validation report or a test-results file is a perfectly adequate starting point.
+**In practice:** A documentation team can use its [CI pipeline](#margin-note-ci-pipeline) to attach a Markdown validation report or test results to a pull request. Reviewers can then inspect the checks alongside the proposed edits.
 
 # **This week's programming laboratory: the Evidence Registry**
 
-This week's developments suggest a small portfolio project that would connect your technical-writing experience with database programming, TypeScript, React, and security governance.
+The Evidence Registry brings the reporting into a single project. It uses a database to connect claims to records, TypeScript to evaluate those records, and React to display the results.
 
 The application maintains a collection of technical claims and records the evidence available to support them.
 
@@ -370,7 +362,7 @@ Evidence does not necessarily establish every claim to which it appears relevant
 
 Review records then preserve the history of decisions about that relationship.
 
-This is a more defensible model than attaching a single `verified` Boolean to every documentation page. A page can contain several claims, and those claims may have different evidence, review histories, and validity periods.
+This is a more defensible model than attaching a single `verified` [Boolean](#margin-note-boolean) to every documentation page. A page can contain several claims, and those claims may have different evidence, review histories, and validity periods.
 
 ## **Implement the evaluation function**
 
@@ -410,9 +402,9 @@ function evaluateEvidence(
 
 The function establishes the status of an individual evidence record under a simplified policy. It does not establish regulatory compliance or prove that the associated technical claim is true.
 
-That limitation is intentional. Good software functions make narrowly defined guarantees that callers can understand and test.
+A test can confirm that an expired record returns `expired`. Whether the record supports the claim is a separate review decision.
 
-## **A manageable 90-minute development sprint**
+## **A 90-minute development sprint**
 
 | Time       | Action                                                                    |
 | ---------- | ------------------------------------------------------------------------- |
@@ -423,9 +415,9 @@ That limitation is intentional. Good software functions make narrowly defined gu
 | 25 minutes | Build a React table showing claims and their evidence status.             |
 | 10 minutes | Write the README explaining the application's guarantees and limitations. |
 
-Avoid integrating an AI model in the first version. Establish the knowledge model and review rules before introducing automated interpretation.
+The first version keeps the data model and review rules independent of any AI model.
 
-Later, an agent could propose evidence mappings while your application independently evaluates expiration, approval status, and access permissions.
+An agent could later propose evidence mappings while the application independently checks expiration, approval status, and access permissions.
 
 # **The technical writer's reading desk**
 
@@ -444,16 +436,10 @@ Across the last several editions, we have followed the emergence of proactive do
 
 This week adds another dimension: the systematic relationship between technical assertions and the evidence supporting them.
 
-The traditional technical writer investigates a system and communicates what they learn. The documentation engineer can additionally build infrastructure that preserves the investigation itself.
+A technical writer investigating a claim often has to retrace earlier work. Where did the evidence come from, who reviewed it, and when does it need another look?
 
 A database can retain the relationship between a claim and its supporting records. An API can expose those relationships to authorized consumers. A frontend can communicate uncertainty accurately. An automated workflow can identify expired evidence. An AI agent can propose interpretations for human review.
 
 These capabilities are particularly valuable in enterprise security and compliance, where an apparently minor documentation statement may influence procurement decisions, contractual expectations, or audit findings.
 
-Given your background in technical writing and trust documentation, alongside your current programming studies, I would pay particular attention to evidence engineering as a potential professional specialization. It connects your existing understanding of technical communication with relational modelling, software architecture, access management, and automated governance.
-
-The intellectual advantage is that you already understand many of the semantic problems that these systems need to solve. Programming gives you additional mechanisms for solving them.
-
-**The concept to carry forward this week is verifiability by design.** A dependable knowledge system should preserve the relationships that allow someone to investigate its claims, identify their limitations, and determine whether the available evidence supports the conclusions being communicated.
-
-That is a substantially more ambitious undertaking than generating accurate-looking prose. And a considerably more interesting one. 🔬
+**Verifiability by design** gives readers a way to follow that investigation. They can see what the evidence covers, where its limits are, and whether it still supports the claim.
