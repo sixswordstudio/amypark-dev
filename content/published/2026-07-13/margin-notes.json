@@ -1,0 +1,10 @@
+{
+  "Take a trip along the first line inside that function. Multiply the page by the size of the display and you know how many albums to walk past. To begin at the beginning, we have to ask for [page zero](#margin-note-zero).": {
+    "id": "zero",
+    "text": "JavaScript starts counting positions at zero. The first ten records occupy positions zero through nine. The slice stops just before position ten."
+  },
+  "That little bit of writing above the article is called [front matter](#margin-note-front). I’d give five pages a set of these and deal them out in a random order to see who can find their way in.": {
+    "id": "front",
+    "text": "The publishing software reads these fields before it gets to the story. It can put an edition number in a search result and tell an assistant what the reader needs to have ready."
+  }
+}
