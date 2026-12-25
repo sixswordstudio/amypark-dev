@@ -1,0 +1,10 @@
+{
+  "The file called [llms.txt](#margin-note-llms) now keeps the names the writers picked. Here’s where I’d tuck the labels away.": {
+    "id": "llms",
+    "text": "Open this text file to see the short directory a site has prepared for software readers. The headings help them decide which links to follow."
+  },
+  "The [same dashboard](https://docs.readme.com/main/changelog) now lets a writer bring a draft up to date with the edition the team is editing together. Git calls the operation a [rebase](#margin-note-rebase).": {
+    "id": "rebase",
+    "text": "First pick up what your colleagues have published. Now replay your edits on top, stopping anywhere the two sets need sorting out."
+  }
+}

@@ -1,23 +1,23 @@
 ---
 status: published
 date: 2026-09-28
-title: WebMCP turns a documentation site into a browser-local API
-summary: This week, developer documentation crossed an important architectural boundary.
+title: The help page grew a set of buttons you can’t see
+summary: A company that publishes software manuals has started leaving tools in the browser for a rather unusual visitor.
 tags: ["AI Agents", "API Design", "Developer Portals"]
-description: How WebMCP makes documentation a browser-local interface, and why tool descriptions, accessibility, and human and machine navigation need to align.
+description: A company that publishes software manuals has started leaving tools in the browser for a rather unusual visitor.
 ---
 
-This week, developer documentation crossed an important architectural boundary.
+Pick a job you’ve done often enough on a website that you could probably do it on somebody else’s computer over the phone.
 
-Until recently, the emerging pattern looked like this:
+Top right. Little cog. Down a bit. The other cog.
+
+We’ve spent an extraordinary amount of computing power teaching machines how to follow directions like that. Last Monday a company called Mintlify quietly gave some of them a shortcut.
 
 ```text
 Human reads documentation
           or
 Agent retrieves documentation
 ```
-
-The newest pattern looks more like:
 
 ```text
 Human reads documentation
@@ -27,41 +27,9 @@ Agent retrieves structured knowledge
 Agent invokes documented capabilities
 ```
 
-On September 21, Mintlify began automatically exposing documentation functions such as `search_docs`, `read_page`, and `get_site_overview` as typed WebMCP tools. Five days later, the Web Machine Learning Community Group published a new WebMCP draft. Meanwhile, ReadMe tightened the connection between human navigation and machine-facing indexes, GitHub announced an enterprise-wide default policy that can govern MCP access, and Drata continued turning trust documentation into an authenticated workflow rather than a collection of downloadable PDFs. [mintlify.com](https://www.mintlify.com/blog/mintlify-now-supports-webmcp)
+## Please ring for service
 
-Taken together, these changes suggest a sharper career thesis:
-
-> **Documentation is becoming part of the executable interface of software.**
-
-That does not mean prose is turning into code.
-
-It means names, descriptions, categories, prerequisites, permissions, warnings, and procedural boundaries are increasingly consumed by systems that can act on them. Ambiguous documentation no longer merely produces a confused reader. It can produce a poorly selected tool call, an unnecessary permission prompt, a failed operation, or—at the dangerous end—a consequential action the user did not adequately understand.
-
-The writer’s old question was:
-
-> What does the user need to know?
-
-The emerging question is:
-
-> **What must a human or agent know before this capability can be selected and used safely?**
-
-That is a much more technical form of communication design.
-
-## WebMCP turns a documentation site into a browser-local API
-
-WebMCP is a proposed browser standard for exposing structured tools to an AI agent operating inside the browser. A website registers tools with names, descriptions, input schemas, execution behaviour, and safety annotations. Instead of interpreting the visible interface, the agent can discover those tools and invoke them directly. [webmachinelearning.github.io](https://webmachinelearning.github.io/webmcp/)
-
-Mintlify’s September 21 implementation makes the idea wonderfully concrete. Supported documentation sites automatically expose five tools:
-
-- `search_docs`
-- `read_page`
-- `get_site_overview`
-- `read_skill`
-- `navigate_page`
-
-Without WebMCP, an agent attempting to answer “How do I configure SSO?” might identify the search field, enter a query, inspect rendered search cards, choose one, open it, and extract the text.
-
-With WebMCP, it can call:
+[Mintlify](https://www.mintlify.com/blog/mintlify-now-supports-webmcp) hosts instruction manuals for developers. On September 21 it started making five tools available to AI assistants visiting supported sites. An assistant can ask for an overview, search the manual and fetch a page. Here’s how short a trip to the sign-in instructions could get.
 
 ```text
 search_docs("How do I configure SSO?")
@@ -69,11 +37,7 @@ search_docs("How do I configure SSO?")
 read_page(result.url)
 ```
 
-The agent moves from imitating a human’s mouse-and-keyboard behaviour to calling an explicit interface. [mintlify.com](https://www.mintlify.com/blog/mintlify-now-supports-webmcp)
-
-This is different from a conventional MCP server in an important way. A remote MCP server is a separately deployed service with its own endpoint and authentication arrangements. WebMCP is associated with the website currently loaded in the browser. It can expose capabilities that make sense inside that page’s current application and authentication context.
-
-Conceptually:
+The intriguing bit is where the tools live. [WebMCP](https://webmachinelearning.github.io/webmcp/) is a proposal to let a website introduce its services to an assistant working inside the browser. Open the page and the tools can come along for the ride. There’s a family resemblance to the Model Context Protocol that assistants use to talk to other services. Here’s how I’d pick a desk to visit.
 
 | Surface | Primary purpose | Typical context |
 |---|---|---|
@@ -82,9 +46,7 @@ Conceptually:
 | MCP server | External agent integration | Remote service |
 | WebMCP | Browser-agent interaction | Current website/session |
 
-That means frontend architecture now has another public surface.
-
-A React application traditionally has at least two outputs:
+Imagine our website has a menu for picking the edition of the software we’re using. Here’s one way to wire up the choices.
 
 ```text
 Application state
@@ -92,7 +54,7 @@ Application state
       └── accessibility tree
 ```
 
-WebMCP introduces a third:
+And here’s how I’d get the assistant a seat at the same table.
 
 ```text
 Application state
@@ -101,11 +63,7 @@ Application state
       └── agent tool registry
 ```
 
-These surfaces must agree. If the page says an operation is read-only while the WebMCP tool actually changes state, the system has a contract defect. If the UI disables an action because the user lacks permission but the tool registration does not represent that restriction correctly, the agent interface may misstate the application’s capabilities.
-
-This is the frontend lesson I would pay attention to this week. A React component can no longer be evaluated solely by what it renders. It may also register capabilities with an external consumer, and those registrations need lifecycle management.
-
-A simplified pattern might eventually look like:
+[This sketch](https://www.mintlify.com/blog/mintlify-now-supports-webmcp) uses React, a library that puts pieces of the page together and takes them down again. I’m particularly interested in the part at the end where we clean up after ourselves.
 
 ```tsx
 useEffect(() => {
@@ -131,51 +89,22 @@ useEffect(() => {
 }, [documentationIndex]);
 ```
 
-The cleanup matters. If the component disappears or its underlying data changes, the tool contract should not remain registered in a stale state. The current specification even discusses rapid unregister-and-register scenarios where input schemas change while another document is attempting to execute a tool. [webmachinelearning.github.io](https://webmachinelearning.github.io/webmcp/)
+If I spend ten minutes reading the instructions for version three and then switch to version four, I’d like the old search tool to pack up and leave with its page. [The people working on the proposal](https://webmachinelearning.github.io/webmcp/) have been giving some thought to what happens when the new occupant moves in very quickly.
 
-That is ordinary frontend state-management logic applied to an agent-facing interface.
-
-## Tool descriptions are becoming operational documentation
-
-A WebMCP tool contains a name, a human-readable title, a description, an input schema, execution behaviour, and annotations. Those fields look like API documentation because they are API documentation.
-
-The crucial difference is proximity to execution.
-
-Consider two descriptions:
+Here’s a job description for a tool I’d be hesitant to employ.
 
 ```text
 Manage user access.
 ```
 
-and:
+I have a much better idea of what to expect from this one.
 
 ```text
 Revoke a user’s active API tokens. This immediately ends
 token-based access but does not suspend the user account.
 ```
 
-A human can ask questions after reading the first description.
-
-An agent may have to decide whether this is the correct tool before it calls anything.
-
-Good tool documentation therefore needs to establish:
-
-- the operation’s purpose;
-- the state it changes;
-- prerequisites and authorization requirements;
-- what it deliberately does not change;
-- whether the operation is reversible;
-- what success looks like;
-- common failure conditions;
-- what returned data can be trusted.
-
-This week’s WebMCP draft includes annotations for read-only operations, untrusted content, and consequential actions. Chrome’s security guidance recommends `consequentialHint` for significant or difficult-to-reverse operations, `readOnlyHint` when a tool does not mutate state, and `untrustedContentHint` when results include user-generated or externally supplied material. It also recommends highly constrained description sizes—currently 500 characters per tool description and 150 characters per parameter description. [developer.chrome.com](https://developer.chrome.com/docs/ai/webmcp/secure-tools)
-
-That creates a fascinating technical-writing problem.
-
-A warning buried in a 1,500-word guide may be perfectly visible to a careful human reader. An agent choosing among 30 tools needs the operational distinction embedded in the tool contract itself.
-
-This pushes documentation toward layered explanation:
+[Chrome’s team](https://developer.chrome.com/docs/ai/webmcp/secure-tools) has advice on labelling operations that can change things and those that carry serious consequences. I’d put a particularly large label on the second tool. And I’d check the visitor’s permissions inside the service.
 
 ```text
 Tool name and description
@@ -191,19 +120,11 @@ Full documentation
     └── concepts, workflows, edge cases and recovery
 ```
 
-The writer is no longer merely creating a page about the interface. The writer may help design the semantic surface through which the interface is discovered.
+The [September 26 draft](https://webmachinelearning.github.io/webmcp/) still has unfinished business. I’d take a spare copy of the directions to that second cog.
 
-There is a caution here. The September 26 WebMCP document is a **Community Group draft**, not a settled web standard. Its declarative section still contains unfinished material and explicit TODOs. This is a technology worth studying and prototyping, rather than a foundation on which I would place an irreversible production architecture today. [webmachinelearning.github.io](https://webmachinelearning.github.io/webmcp/)
+## A stranger in the lift
 
-## Information architecture must remain consistent across human and machine surfaces
-
-ReadMe shipped a small but revealing change on September 25: generated `llms.txt` files now preserve renamed navigation sections rather than reverting to generic labels such as Guides, API Reference, Recipes, and Changelog. The same update applies to translated versions. [docs.readme.com](https://docs.readme.com/main/changelog)
-
-This is easy to dismiss as a labelling fix.
-
-It is actually a correction to the system’s knowledge model.
-
-Suppose a B2B platform has deliberately renamed its sections:
+[ReadMe](https://docs.readme.com/main/changelog) publishes developer guides. On September 25 it fixed something that must have made for some interesting conversations between people sharing a screen with an assistant. Say the writers have gone to considerable trouble to put signs like these in the hallway.
 
 ```text
 Implementation
@@ -212,7 +133,7 @@ Integration Reference
 Operational Playbooks
 ```
 
-If the human site uses those categories while the agent index exports:
+Here’s what the assistant could find in its copy of the directory.
 
 ```text
 Guides
@@ -220,17 +141,7 @@ API Reference
 Recipes
 ```
 
-then the organization effectively has two taxonomies.
-
-The human sees the company’s intended model.
-
-The agent receives the documentation platform’s default model.
-
-That can distort retrieval because category names carry scope. “Operational Playbooks” signals a different kind of authority and audience than “Recipes.” “Security Administration” tells the consumer something that “Guides” does not.
-
-The broader lesson is that machine-facing indexes should be projections of the same information architecture used by the human site—not a parallel structure maintained by another feature team.
-
-A healthy architecture looks like:
+The file called [llms.txt](#margin-note-llms) now keeps the names the writers picked. Here’s where I’d tuck the labels away.
 
 ```text
 Canonical content model
@@ -242,10 +153,6 @@ Canonical content model
         ├── WebMCP tools
         └── translated navigation
 ```
-
-Each delivery surface may format the information differently, but the category, authority, version, and ownership signals should originate from one model.
-
-This is where databases and typed programming become useful to a technical writer. You start representing “section,” “audience,” “version,” and “status” as fields rather than decorative wording:
 
 ```ts
 interface DocumentationPage {
@@ -259,15 +166,7 @@ interface DocumentationPage {
 }
 ```
 
-Now you can test that every delivery surface preserves the distinctions.
-
-## Docs-as-code workflows are moving into editorial interfaces
-
-ReadMe’s September 25 release also added branch rebasing and conflict resolution to its dashboard. Writers can update a documentation branch from its parent and resolve conflicts file by file, either manually or with AI assistance. [docs.readme.com](https://docs.readme.com/main/changelog)
-
-This is another quiet sign of convergence.
-
-Docs-as-code historically required writers to enter the developer’s environment:
+The [same dashboard](https://docs.readme.com/main/changelog) now lets a writer bring a draft up to date with the edition the team is editing together. Git calls the operation a [rebase](#margin-note-rebase).
 
 ```text
 Git repository
@@ -281,13 +180,7 @@ pull request
 merge conflict
 ```
 
-Modern documentation platforms increasingly preserve that model while placing an editorial interface over it.
-
-The benefit is broader participation. A subject-matter expert can resolve a documentation conflict without becoming fluent in terminal Git.
-
-The risk is conceptual concealment. Rebasing is not merely clicking “bring me up to date.” It reconstructs a branch’s changes on top of a newer parent state. A conflict means two lines of development made incompatible claims about the same piece of content.
-
-For technical documentation, conflict resolution is often semantic:
+I’d like a human in the lift when these two passengers meet.
 
 ```text
 Branch A:
@@ -297,27 +190,11 @@ Parent branch:
 Tokens now expire after 12 hours.
 ```
 
-An AI can combine the sentences mechanically.
+## The box nobody ticked
 
-It cannot determine the current product truth without evidence.
+On September 24, [GitHub](https://github.blog/changelog/2026-09-24-default-enablement-of-copilot-features-for-copilot-business-and-enterprise/) announced a change that gives a blank setting a date to remember. On October 22, eligible features of its coding assistant Copilot can inherit a global default where the organization has left a choice open. That includes code review and the setting for MCP servers. An explicit yes or no stays put.
 
-Learning Git therefore remains worthwhile even when platforms hide the commands. Git teaches you what the interface is doing to history, which helps you recognize when a conflict requires product investigation rather than prose editing.
-
-## Enterprise AI policy is becoming living compliance documentation
-
-GitHub announced a consequential governance change on September 24.
-
-Copilot Business and Enterprise administrators now have a global default for eligible generally available features. They can choose:
-
-- enabled;
-- disabled;
-- let individual organizations decide.
-
-The policy covers eligible Copilot features as well as Copilot Code Review and the “MCP servers in Copilot” policy. It becomes effective on **October 22, 2026**. Explicit enablement or disablement decisions are preserved, while eligible settings left unconfigured inherit the chosen default. GitHub’s documentation says the default policy itself is enabled unless the administrator changes it. [GitHub Changelog](https://github.blog/changelog/2026-09-24-default-enablement-of-copilot-features-for-copilot-business-and-enterprise/)
-
-The important lesson is that **unconfigured is now a state with operational consequences**.
-
-Enterprise policy documentation has often treated configuration as a static table:
+Here’s the old inventory I’d be going through this week.
 
 | Capability | Status |
 |---|---|
@@ -325,9 +202,7 @@ Enterprise policy documentation has often treated configuration as a static tabl
 | Code review | Allowed |
 | Preview models | Blocked |
 
-That is no longer enough.
-
-A useful policy record needs temporal and inheritance information:
+And the extra information I’d pencil in beside each answer.
 
 ```ts
 interface FeaturePolicy {
@@ -342,12 +217,6 @@ interface FeaturePolicy {
 }
 ```
 
-This is the difference between documented intent and computable policy.
-
-If an enterprise says “MCP access must be individually approved” while its GitHub setting leaves MCP unconfigured under an enabled global default, the policy document and operational configuration disagree. On October 22, that disagreement may become visible through system behaviour.
-
-The documentation engineer’s role here is not necessarily to administer GitHub. It is to design a policy system capable of distinguishing:
-
 ```text
 Explicitly enabled
 Explicitly disabled
@@ -357,23 +226,15 @@ Delegated
 Unconfigured but scheduled to change
 ```
 
-That is knowledge modelling with direct governance consequences.
+There’s a rather lovely contrast over at SafeBase, where companies answer questions about their security arrangements. An administrator can now [set up single sign-on](https://drata.com/updates/safebase-self-service-saml-sso) by supplying the information from the company login service, proving the connection works and switching it on. Even replacing the certificate later on is part of the deal.
 
-## Trust centers are becoming inbound workflow systems
-
-Drata’s SafeBase releases this week show the same transition from publication to operation.
-
-On September 24, SafeBase added self-service SAML configuration. Administrators can upload identity-provider metadata, map a domain, verify the connection, enable SSO, and later rotate certificates without opening a support ticket. [Drata Product Updates](https://drata.com/updates/safebase-self-service-saml-sso)
-
-On September 25, its Salesforce integration added portal-link submissions. A sales representative can submit a customer questionnaire by pasting the customer portal’s URL rather than downloading and re-uploading files. The submission can also carry a due date into SafeBase. [Drata Product Updates](https://drata.com/updates/safebase-for-salesforce-v128-portal-link-submissions-due-dates)
-
-This tells us that a trust center is no longer adequately described as:
+A day later SafeBase gave salespeople [a place to paste a customer’s portal address](https://drata.com/updates/safebase-for-salesforce-v128-portal-link-submissions-due-dates) straight into Salesforce. Now a questionnaire can arrive with a deadline and somewhere to deliver the answer. Think of what used to be on this desk.
 
 ```text
 A website containing security documents
 ```
 
-A mature trust system now has at least four flows:
+Here’s the incoming mail.
 
 ```text
 Outbound assurance
@@ -389,14 +250,6 @@ Response workflow
 Assign ownership, track deadlines and return answers
 ```
 
-The portal-link feature is particularly revealing because it acknowledges a messy enterprise reality: the authoritative request may live inside somebody else’s system.
-
-The trust platform does not own the source interface.
-
-It owns the workflow around the request.
-
-That means the important documentation object is no longer merely the questionnaire answer. It is the answer plus context:
-
 ```ts
 interface TrustRequest {
   sourceType: "file" | "customer-portal";
@@ -409,27 +262,9 @@ interface TrustRequest {
 }
 ```
 
-This is why trust documentation increasingly resembles case management. Every claim has provenance. Every request has state. Every evidence package has access rules. Every deadline needs an owner.
+## A test with the lights out
 
-A technical writer with knowledge-management experience is unusually well positioned for this work because the hard problem is deciding which relationships must survive the journey between systems.
-
-## Accessibility is moving into both delivery and CI
-
-Mintlify also shipped documentation narration this week, allowing readers to listen while the interface highlights the current sentence and preserves their position. Its September 25 changelog added selective flags to the `mint a11y` command so teams can run or exclude specific contrast and alt-text checks in CI. [Mintlify](https://www.mintlify.com/blog)
-
-These features operate at different layers.
-
-Narration is a delivery mode.
-
-Accessibility linting is a quality-control mechanism.
-
-Neither replaces the other.
-
-Narration can support readers with visual, attentional, fatigue, language-processing, or situational needs. It does not prove that keyboard navigation works, heading structure is coherent, controls are labelled correctly, or code examples are understandable.
-
-Likewise, an automated accessibility command can detect certain mechanical failures. It cannot determine whether an architectural diagram has a meaningful textual equivalent or whether a warning’s wording adequately communicates the risk.
-
-The useful engineering model is:
+[Mintlify](https://www.mintlify.com/blog) also gave readers a way to listen while the page follows along and remembers their place. Its accessibility checker can run selected checks during a site build. I’d try these before taking a pair of headphones to the finished article.
 
 ```text
 Source checks
@@ -448,21 +283,13 @@ Human evaluation
     └── assistive-technology experience
 ```
 
-The interesting programming lesson is that accessibility work benefits from the same layered verification model as documentation correctness. Some claims can be linted. Some can be tested in a browser. Some require judgment.
-
-## What I would build this week: a tiny agent-facing documentation interface
-
-I would build a deliberately small **Documentation Tool Contract Lab**.
-
-Create three fictional pages:
+For a small browser experiment I’d put three pages behind our new directory.
 
 ```text
 Configure SSO
 Revoke an API token
 Download an audit report
 ```
-
-Represent them as typed objects:
 
 ```ts
 interface DocRecord {
@@ -475,22 +302,12 @@ interface DocRecord {
 }
 ```
 
-Then implement two ordinary TypeScript functions:
-
 ```ts
 searchDocs(query)
 readPage(id)
 ```
 
-Expose—or simulate exposing—them as WebMCP tools. Give each tool:
-
-- a precise name;
-- a short description;
-- a JSON input schema;
-- a read-only or consequential annotation;
-- structured success and failure results.
-
-Finally, write tests that ask:
+Here are the questions I’d ask from a customer account.
 
 ```text
 Does search return only canonical pages?
@@ -505,7 +322,7 @@ Does the visible navigation use the same section names
 as the machine-facing index?
 ```
 
-The interface itself can be a tiny React screen showing:
+And here’s what I’d watch as I changed editions with the search window open.
 
 ```text
 Registered tools
@@ -515,15 +332,7 @@ Last test result
 Human navigation vs agent taxonomy
 ```
 
-This one project would exercise TypeScript interfaces, arrays, search logic, JSON Schema, React state, effect cleanup, accessibility, automated tests, and documentation judgment.
-
-More importantly, it teaches the central architectural lesson from this week:
-
-> A documentation system now has to explain its product through several interfaces without allowing those interfaces to disagree.
-
-## The career signal this week
-
-The previous phase of documentation engineering focused on treating documentation like software:
+There’s a fair bit of work tucked away behind our two sets of directions now.
 
 ```text
 version it
@@ -531,8 +340,6 @@ review it
 test it
 deploy it
 ```
-
-The next phase is treating documentation as part of the software’s semantic interface:
 
 ```text
 describe capabilities
@@ -542,12 +349,6 @@ signal consequences
 observe use
 preserve provenance
 ```
-
-WebMCP makes documentation callable. ReadMe’s changes reinforce parity between human navigation and machine discovery. GitHub’s new defaults show that agent access is an enterprise policy surface whose unconfigured state can change over time. SafeBase demonstrates that trust content is becoming an authenticated, deadline-bearing workflow. Accessibility tooling is dividing verification among source checks, browser behaviour, and human experience.
-
-These are not separate trends.
-
-They are different consequences of the same transition:
 
 ```text
 CONTENT
@@ -561,24 +362,6 @@ ACTION
 GOVERNANCE
 ```
 
-The technical writer studying programming should therefore learn to ask questions that belong to both disciplines:
+For the final trial, move the cog to the bottom left.
 
-> What is the canonical source?
-
-> What type of object is this?
-
-> Which state transitions are valid?
-
-> Who is authorized to invoke it?
-
-> Is it read-only or consequential?
-
-> What context must accompany the result?
-
-> How will we detect disagreement between the interface and reality?
-
-That is the professional opportunity forming underneath this week’s releases.
-
-The writer is no longer standing outside the system, explaining what it does after the fact.
-
-The writer is increasingly helping define the structured layer through which humans and agents understand what the system is capable of doing—and what it should be permitted to do.
+I’d love to see who gets there first.
