@@ -1,0 +1,14 @@
+{
+  "On November 17, GitHub opened Copilot Evals to public preview. An [evaluation](#margin-note-eval) can exercise a custom assistant, a skill someone has taught it, or a tool it can call through the Model Context Protocol.": {
+    "id": "eval",
+    "text": "Give the assistant a job with a result you can check. Save the job and the result so you can try it again after someone edits the instructions."
+  },
+  "That’s [polling](#margin-note-polling). On November 18, GitHub put Event Streams into preview in version 2.105.0 of its command-line tool. A program can keep a connection open and listen for news as it happens.": {
+    "id": "polling",
+    "text": "A program can ask every minute whether the review is done. For a two-hour lunch break that’s 120 opportunities to hear the same answer."
+  },
+  "There’s an excellent word for a job you can do twice and end up with the same result. It’s [idempotent](#margin-note-idempotent).": {
+    "id": "idempotent",
+    "text": "Run the publisher again with the very same Monday edition. The archive should still contain one copy and the feed should still have one entry for it."
+  }
+}
