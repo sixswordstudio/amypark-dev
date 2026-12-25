@@ -1,0 +1,10 @@
+{
+  "There’s a name for what happens when the same bad lead spoils several otherwise careful investigations. It’s called [correlated error](#margin-note-correlation).": {
+    "id": "correlation",
+    "text": "Three reviewers can work separately and still get tripped up by the same out-of-date page. Knowing where each one looked helps explain the unanimous vote."
+  },
+  "I’d spend the first half hour trying every kind of change in that list. For the second half I’d take a closer look at who supplies the [change type](#margin-note-change-type).": {
+    "id": "change-type",
+    "text": "This field decides which route the edit takes. A person or a separate check has to look at the actual words and decide which label fits."
+  }
+}
