@@ -1,25 +1,32 @@
 ---
 status: published
 date: 2026-08-24
-title: Google just made retrieval quality visible
-summary: This week’s most consequential change is subtle but important: documentation platforms are beginning to expose not just content to AI systems, but retrieval quality, authorization boundaries, and operational health…
+title: The wrong answer came in a very respectable second
+summary: Google has put a number beside the passages a program finds in its manuals. I’ve got a question for the runner-up.
 tags: ["AI Agents", "Retrieval"]
-description: How Google made retrieval quality visible, and what observable documentation means for AI search, access controls, and developer portals.
+description: Google has put a number beside the passages a program finds in its manuals. I’ve got a question for the runner-up.
 ---
 
-This week’s most consequential change is subtle but important: documentation platforms are beginning to expose not just content to AI systems, but **retrieval quality, authorization boundaries, and operational health as first-class data**.
+An employee has lost a laptop. Their manager would quite like to cancel the little electronic pass the computer uses to get into the company’s software.
 
-That moves the field another step beyond “make docs AI-readable.” The harder question is now, “How do we know the agent retrieved the right thing, was allowed to retrieve it, and acted on evidence that is still trustworthy?”
+Ask the help site about the pass and imagine getting these four results back.
 
-For a technical writer who is also studying programming, this is the good stuff. The work is shifting from content production toward **knowledge-system reliability**.
+```text
+0.93  Rotate an API token
+0.78  API token permissions
+0.51  OAuth refresh tokens
+0.37  Password rotation
+```
 
-## Google just made retrieval quality visible
+A very good page on replacing your own key has romped home with a score of .93. The manager would probably be better off opening the one about permissions.
 
-On August 21, Google added a `relevance_score` field to `DocumentChunk` responses in the generally available Developer Knowledge API. The score ranges from 0 to 1 and indicates how relevant a retrieved documentation chunk is to a grounded answer or document-chunk search. Three days earlier, Google also added `gcloud alpha developer-knowledge` commands for grounded answers, document inspection, and chunk search. [Google for Developers](https://developers.google.com/knowledge/release-notes)
+On Friday, [Google](https://developers.google.com/knowledge/release-notes) gave programmers a peek at the marks it awards in a contest like this. Its Developer Knowledge API lets an application search Google’s technical manuals and take away relevant passages. Each passage now comes with a [relevance score](#margin-note-relevance).
 
-That sounds like an API enhancement. It is actually a major documentation-engineering clue.
+I’ve been waiting for somebody to let us see the runners-up.
 
-Until now, many AI documentation systems have treated retrieval as a black box:
+## A day at the races
+
+The old search experiment was a short one.
 
 ```text
 Question
@@ -31,36 +38,7 @@ Some chunks
 AI answer
 ```
 
-Once retrieval scores become visible, the documentation team can begin inspecting the middle of the system.
-
-Suppose a user asks:
-
-> How do I rotate an API token?
-
-The system retrieves:
-
-```text
-0.93  Rotate an API token
-0.78  API token permissions
-0.51  OAuth refresh tokens
-0.37  Password rotation
-```
-
-Now you can ask questions that conventional documentation analytics could not answer.
-
-Why did the third result score 0.51?
-
-Does “rotation” appear inconsistently across related documentation?
-
-Would the correct procedure still rank highly if the user asked “replace credentials” instead of “rotate token”?
-
-Does a deprecated page outrank the current one?
-
-Does the search system retrieve a conceptually related page while missing a critical prerequisite?
-
-This creates a new form of documentation QA: **retrieval testing**.
-
-Traditional docs testing checks:
+Publishing teams already have a fair few questions for a new page. I’d take the first set to the copy desk.
 
 ```text
 Does the page build?
@@ -68,18 +46,14 @@ Are the links valid?
 Does the code example run?
 ```
 
-Retrieval testing adds:
+Then I’d take the second set to the person standing beside the missing laptop’s empty bag.
 
 ```text
 Can the system find the right knowledge
 for realistic user language?
 ```
 
-That distinction matters because AI consumption turns search relevance into part of correctness. A perfectly accurate page that agents routinely fail to retrieve is functionally absent.
-
-The practical skill to learn here is not machine learning. It is evaluation.
-
-You could create a tiny test dataset:
+Let’s run two questions past our imaginary search engine. I’ve written down the page I hope will win each race.
 
 ```js
 const queries = [
@@ -94,7 +68,7 @@ const queries = [
 ];
 ```
 
-Then imagine your knowledge API returns ranked documents:
+Now go down the list until that page turns up.
 
 ```js
 function evaluateRetrieval(results, expectedDocument) {
@@ -104,23 +78,15 @@ function evaluateRetrieval(results, expectedDocument) {
 }
 ```
 
-Now you can measure whether the authoritative document appears first, in the top three, or not at all.
+The first place in this JavaScript list is numbered zero. Minus one is the result that would get me out of my chair. We’ve gone all the way down the list and the page I was hoping to find is missing.
 
-That is documentation engineering because you are evaluating whether users and agents can successfully traverse your knowledge architecture, not merely whether prose exists.
+Before I start rewriting the page, I’d go looking for the person in charge of the counter.
 
-## The next frontier is not “AI-ready docs.” It is **observable docs**
+## A checkup for the checkup
 
-Spotify’s August Backstage release adds another piece to this picture. Soundcheck now has a Health page that surfaces configuration problems and conditions that can affect check accuracy. The July release had already added metrics for MCP invocation status and agentic usage instrumentation. [Backstage](https://backstage.spotify.com/release-notes/)
+[Backstage](https://backstage.spotify.com/release-notes/) started at Spotify as a place for developers to look up the services their colleagues had built. One of its additions is Soundcheck, which inspects those services against a team’s expectations. In August it got a Health page where people can investigate trouble with the checks themselves.
 
-This is the same conceptual move happening somewhere else in the stack.
-
-A mature developer portal does not merely display results:
-
-> Service A passes 17 of 20 standards.
-
-It also needs to know whether the machinery producing that statement is healthy.
-
-Imagine:
+Follow the date on a manual through one of those inspections.
 
 ```text
 Documentation freshness check
@@ -134,9 +100,7 @@ Rate limit reached
 No current data
 ```
 
-A naive system may display yesterday’s green status.
-
-A trustworthy system should distinguish:
+A field that gives us these choices can accommodate quite a range of mornings at the office.
 
 ```text
 PASS
@@ -149,24 +113,6 @@ UNKNOWN
 We could not reliably check.
 ```
 
-That third state is extremely important.
-
-Many weak dashboards collapse **absence of evidence** into evidence of success. This is particularly dangerous in compliance, security, and documentation-health systems.
-
-The same principle applies to knowledge bases.
-
-Suppose your automated freshness check cannot reach the repository that owns a claim. The correct UI should not say:
-
-> ✓ Verified
-
-It should say:
-
-> ⚠ Verification unavailable
-
-because the epistemic state has changed.
-
-That suggests a richer model than a Boolean:
-
 ```ts
 type VerificationStatus =
   | "verified"
@@ -175,29 +121,7 @@ type VerificationStatus =
   | "stale";
 ```
 
-This is a deceptively valuable programming lesson. Real information systems rarely contain only true and false. They contain **known true, known false, unknown, outdated, contradictory, and pending**.
-
-Technical writers already understand these distinctions intuitively. Programming lets you encode them instead of relying on prose to explain them after the fact.
-
-## Developer portals are becoming agent infrastructure
-
-Backstage 1.54 was released this month with further changes around MCP authentication, OAuth metadata, permission schemas, and compatibility with clients such as Codex. Its AI architecture now explicitly treats three things as first-class portal concepts: AI resources in the Software Catalog, MCP actions that agents can invoke, and published skills that teach coding assistants how to perform common Backstage tasks. [Backstage](https://backstage.io/docs/releases/v1.54.0/)
-
-That is worth dwelling on because it changes the conceptual purpose of the developer portal.
-
-The old portal answered:
-
-> What systems exist here?
-
-The emerging portal answers:
-
-> What systems exist here, what can I do with them, and what can an agent safely do on my behalf?
-
-Backstage now models AI-related resources with lifecycle, ownership, and dependency relationships. MCP servers can themselves become catalog entities. Skills can be published as reusable operational knowledge. [Backstage](https://backstage.io/docs/ai/)
-
-This is a very important architectural convergence.
-
-Historically:
+[Backstage 1.54](https://backstage.io/docs/releases/v1.54.0/) also has work underway on how AI tools sign in. I’d put the search assistant in the [directory](https://backstage.io/docs/ai/) alongside the service it uses. That way the manager who gets a peculiar answer has a reasonable chance of finding somebody to call.
 
 ```text
 Software catalog
@@ -206,10 +130,6 @@ Automation
 AI instructions
 Permissions
 ```
-
-were separate systems.
-
-They are now beginning to collapse into one graph:
 
 ```text
 Service
@@ -222,21 +142,7 @@ Service
   └── guided by → Skill
 ```
 
-That graph is much closer to how an experienced engineer actually understands an organization.
-
-For technical writers, the opportunity is information modeling. Someone has to decide whether “payments-service” and “Payments API” represent the same thing, related things, or different layers of abstraction. Someone has to define ownership and lifecycle vocabulary. Someone has to decide what an agent sees when multiple sources conflict.
-
-These look like database and architecture questions because they are. They are also classic information-architecture questions.
-
-The documentation engineer sits exactly between those disciplines.
-
-## B2B developer portals are starting to explicitly serve humans **and agents**
-
-MuleSoft’s current Developer Hub documentation describes the portal as a unified place where “humans and AI agents” can discover and interact with APIs, skills, MCP servers, and Terraform assets. Its August 7 update also improved region-aware configuration so API Try It panels, workflows, and MCP endpoints inherit the selected region. MuleSoft separately publishes an `llms.txt` index for agents. [MuleSoft Documentation](https://docs.mulesoft.com/release-notes/developer-hub/mulesoft-developer-hub-release-notes)
-
-That language is consequential because it formalizes a dual-audience architecture.
-
-A developer portal used to be designed around a browser session:
+At [MuleSoft](https://docs.mulesoft.com/release-notes/developer-hub/mulesoft-developer-hub-release-notes), which helps businesses connect their software, visitors to the developer hub can look for the service itself and the tools an assistant can use to call it. Consider the length of these two journeys.
 
 ```text
 Human
@@ -248,8 +154,6 @@ Page
 Action
 ```
 
-Now the architecture may also include:
-
 ```text
 Agent
   ↓
@@ -260,11 +164,7 @@ MCP / API / Markdown
 Action
 ```
 
-Those two audiences share underlying knowledge but do not necessarily need the same interface.
-
-For a human, region selection might be a dropdown.
-
-For an agent, region needs to become explicit context:
+I’m especially keen to get the region right on the second trip. An Australian customer can have a perfectly good account and a very long morning trying to use it at the wrong address.
 
 ```json
 {
@@ -274,51 +174,7 @@ For an agent, region needs to become explicit context:
 }
 ```
 
-This is why structured state matters so much.
-
-If the region exists only as text in a paragraph saying:
-
-> If you're in Australia, use the AU endpoint.
-
-a human can interpret that.
-
-An automated system has to extract, normalize, and apply it.
-
-If instead the portal stores region as data and the page renders from that data, both humans and agents can receive consistent behavior.
-
-This is the larger pattern behind modern developer portals: **turn implicit context into explicit state**.
-
-That is also one of the most useful programming habits you can cultivate.
-
-Whenever documentation contains phrases such as:
-
-> depending on your region
-
-> if you are an administrator
-
-> for version 3 or later
-
-> unless your organization has disabled this feature
-
-you are looking at potential state.
-
-And once something is state, it can often be modeled.
-
-## Redocly is pushing API documentation toward agent-native delivery
-
-Redocly published an August 14 overview of its recent AI-focused documentation work. Its developer documentation can now expose a built-in MCP endpoint, allowing AI clients to search pages, inspect APIs, and retrieve endpoint details directly from the documentation system. Crucially, Redocly says those requests still respect the documentation system’s RBAC rules. [Redocly](https://redocly.com/blog/ai-features-summer-2026)
-
-That last part matters more than the MCP acronym.
-
-The first wave of AI documentation integration focused on availability:
-
-> Can the agent access the docs?
-
-The second wave is about governance:
-
-> Should this agent, acting for this user, have access to this particular documentation?
-
-Imagine a B2B company with:
+[Redocly](https://redocly.com/blog/ai-features-summer-2026) now lets publishers give assistants an entrance through MCP, a protocol that lets programs discover tools and ask them to do specific jobs. I’d like to know where the search begins for each of these readers.
 
 ```text
 Public API docs
@@ -329,11 +185,7 @@ Security procedures
 Beta feature documentation
 ```
 
-If an AI search layer simply indexes all of them into one vector database, the documentation team has accidentally created an information-exfiltration mechanism.
-
-RBAC-aware retrieval means authorization happens before content reaches the model.
-
-Conceptually:
+Here’s the route I’d give our manager.
 
 ```text
 User
@@ -349,7 +201,7 @@ Retrieval
 AI answer
 ```
 
-Not:
+There’s quite a bit of material I’d rather keep out of the waiting room in the first place.
 
 ```text
 Everything
@@ -358,12 +210,6 @@ AI
   ↓
 "Please remember not to reveal secret things"
 ```
-
-That second architecture is a tiny security horror movie.
-
-This is why a documentation engineer increasingly benefits from understanding authentication and authorization.
-
-You do not need to become an identity specialist, but you should understand the difference between:
 
 ```text
 Authentication
@@ -376,17 +222,9 @@ Retrieval
 Which permitted information is relevant?
 ```
 
-Those are three distinct stages.
+## A disagreement at the copy desk
 
-For knowledge systems, confusing them becomes expensive quickly.
-
-## GitLab provides one of the clearest emerging patterns for AI-assisted docs authoring
-
-GitLab’s documentation now explicitly distinguishes between agent instructions used during local documentation authoring and instructions used during automated review. More importantly, GitLab keeps its documentation style guide as the canonical source and has the AI-facing instruction files point back to, or derive from, that source. [GitLab Docs](https://docs.gitlab.com/development/documentation/agents_md/)
-
-This is a very mature pattern.
-
-The bad version looks like:
+[GitLab](https://docs.gitlab.com/development/documentation/agents_md/) hosts software projects and maintains a rather substantial library of its own. It’s drawn a useful distinction between the instructions an assistant gets while it’s helping someone write and the ones it gets when a draft comes up for inspection.
 
 ```text
 STYLE_GUIDE.md
@@ -400,9 +238,7 @@ COPILOT_INSTRUCTIONS.md
 REVIEW_AGENT.md
 ```
 
-with all five files independently restating documentation rules.
-
-Within months:
+Imagine receiving these two notes about the same heading.
 
 ```text
 Style guide:
@@ -415,9 +251,7 @@ Reviewer:
 Nobody remembers why.
 ```
 
-GitLab instead treats the style guide as authoritative and agent instructions as adapters.
-
-Conceptually:
+I’d keep a single signed copy of the house rules and send everybody back there to settle a dispute.
 
 ```text
 Canonical documentation standard
@@ -433,16 +267,6 @@ Canonical documentation standard
       Review agent
 ```
 
-This is exactly the pattern you should use in any automated documentation system.
-
-Do not maintain five truths.
-
-Maintain one truth and derive context-specific representations.
-
-That principle applies far beyond style guides.
-
-You could have:
-
 ```text
 Canonical product metadata
       ↓
@@ -455,19 +279,7 @@ Support knowledge
 Trust center
 ```
 
-Each representation may differ in detail and tone.
-
-But the underlying fact should not be independently maintained five times.
-
-This distinction between **source** and **projection** is one of the deepest architectural ideas in documentation engineering.
-
-## AI documentation generation is becoming a testing problem, not a prompting problem
-
-Acceldata recently published details about an internal Docs Agent that generates documentation using both the live product UI and the codebase. Their workflow emphasizes guardrails and code testing rather than treating generation as a one-shot prompt. [All Hands On](https://engineering.acceldata.io/accelerating-technical-documentation-with-ai-guardrailed-code-tested-self-improving/)
-
-Whether that particular implementation becomes widely adopted is less important than what it reveals about mature AI documentation workflows.
-
-Early-generation systems looked like:
+[Acceldata](https://engineering.acceldata.io/accelerating-technical-documentation-with-ai-guardrailed-code-tested-self-improving/) helps companies watch what happens to their data. Its own documentation assistant gets to consult the running product as well as the code. Give these two writers the same ticket and see which one discovers a missing menu.
 
 ```text
 Ticket
@@ -476,8 +288,6 @@ LLM
   ↓
 Documentation draft
 ```
-
-The emerging architecture looks more like:
 
 ```text
 Feature intent
@@ -495,66 +305,15 @@ Execution / validation
 Human review
 ```
 
-Notice that the model has stopped being the centre of the system.
-
-The **verification loop** is the centre.
-
-That is a much healthier mental model.
-
-If an AI generates:
-
-> Click **Settings → Authentication → API Tokens**.
-
-a browser-capable validation step can determine whether that path actually exists.
-
-If it generates:
+Especially if they’ve been asked to vouch for a line like this.
 
 ```js
 client.tokens.create(...)
 ```
 
-a code test can determine whether the example executes.
+## Who gets to see the results?
 
-The model proposes.
-
-The environment adjudicates.
-
-That makes AI documentation much more reliable because confidence is shifted away from language-model plausibility and toward observable system behavior.
-
-For your programming studies, this points directly toward learning testing.
-
-React is useful.
-
-TypeScript is useful.
-
-But if you want to become unusually strong in this niche, learn enough testing to understand:
-
-- unit tests
-- integration tests
-- Playwright or another browser-testing framework
-- snapshot tests
-- API contract tests
-- CI pipelines
-
-Testing is how documentation stops being purely declarative.
-
-It lets you ask:
-
-> Can we prove this instruction still works?
-
-That is a powerful sentence.
-
-## Trust centers are becoming living product surfaces
-
-Two recent examples reinforce the shift in compliance documentation.
-
-Context expanded its trust center on August 14 with deeper documentation for deployment models, identity and authorization, data handling, compliance, audit artifacts, and access-controlled reports. Trustible announced a refreshed customer-facing Trust Center on August 18 alongside its renewed SOC 2 Type II report. [Context](https://www.context.ai/trust-center)
-
-What matters here is not that companies have trust pages. That is old news.
-
-The important change is their **operational structure**.
-
-Modern trust centers increasingly contain:
+[Context](https://www.context.ai/trust-center) expanded its trust centre on August 14 with details of where the software runs, how it handles information and who can request the reports behind its security claims. Trustible has been freshening up its own front office too.
 
 ```text
 Public policies
@@ -568,30 +327,6 @@ Change history
 Request-access workflows
 ```
 
-That begins to look less like marketing content and more like a governed documentation product.
-
-Notice the temporal dimension.
-
-A SOC 2 report describes a period.
-
-A bridge letter covers the gap between that period and today.
-
-A subprocessor list changes over time.
-
-A penetration test has a date.
-
-A policy has a revision.
-
-A certificate expires.
-
-Therefore the core problem is not merely “publish security information.”
-
-It is:
-
-> Keep security claims temporally valid.
-
-That suggests data such as:
-
 ```js
 {
   artifact: "SOC 2 Type II",
@@ -603,61 +338,19 @@ That suggests data such as:
 }
 ```
 
-Then your frontend can derive the appropriate state.
-
-This is much safer than manually writing:
-
-> Our current SOC 2 report is available.
-
-“Current” is a derived claim.
-
-Current compared with what date?
-
-And under whose freshness policy?
-
-This is where React, schemas, and compliance writing become unexpectedly harmonious. The frontend does not merely decorate the document library. It can make validity visible.
-
-## React itself is quiet, and that is useful information
-
-There has been no major new React technical release on the official React blog this month. The most recent major organizational announcement remains the launch of the React Foundation in February, while React 19.2 remains the latest major release prominently documented by the React team. [React](https://react.dev/blog)
-
-That means there is no reason this week to chase a shiny new React feature.
-
-Instead, the industry developments above reinforce the React concepts that matter most for documentation engineering:
-
-**state**, because user role, version, region, permission, lifecycle, and freshness all affect what knowledge should be shown;
-
-**derived state**, because properties such as “stale,” “current,” “available,” or “compliant” should often be calculated rather than hardcoded;
-
-**props**, because components should receive authoritative data rather than secretly contain business facts;
-
-**conditional rendering**, because knowledge presentation varies based on context;
-
-and **component boundaries**, because a good documentation component represents a semantic concept rather than an arbitrary rectangle.
-
-For example:
+One benefit of [React](https://react.dev/blog) is that I can give the piece of the page that displays the report its dates and access conditions and have it work out what to show a particular visitor. Here are two job descriptions for that piece. One gives the painter an awful lot of say over the verdict.
 
 ```jsx
 <ArtifactValidity artifact={soc2Report} />
 ```
 
-is a documentation component.
-
 ```jsx
 <GreenCardWithDate />
 ```
 
-is merely paint.
+## The rematch
 
-That difference sounds philosophical until the system grows. Then it becomes maintenance cost.
-
-## What I would build this week: a retrieval-quality lab
-
-I would shift the portfolio project slightly this week because Google's `relevance_score` makes a new exercise especially timely.
-
-Build a tiny React application containing ten documentation records.
-
-Each record has:
+For our own search experiment, make a card for each page. Add a few questions from people doing quite different jobs. Keep the complete running order when the results come in.
 
 ```js
 {
@@ -671,10 +364,6 @@ Each record has:
 }
 ```
 
-Then create five realistic user questions.
-
-For example:
-
 ```js
 const testQueries = [
   {
@@ -687,10 +376,6 @@ const testQueries = [
   }
 ];
 ```
-
-You do not need real embeddings yet.
-
-Fake the retrieval results:
 
 ```js
 const results = [
@@ -709,7 +394,7 @@ const results = [
 ];
 ```
 
-Then build a view showing:
+This time our manager gets a splendid result.
 
 ```text
 QUERY
@@ -724,15 +409,7 @@ RETRIEVED
 0.43  OAuth refresh
 ```
 
-Next add failure cases.
-
-Have a deprecated document rank first.
-
-Have an unauthorized document rank first.
-
-Have the correct document rank fourth.
-
-Now write derived logic:
+I’d fill in the following function and see how many ways we can spoil the day with a page that comes in first.
 
 ```js
 function evaluateResult(test, results, documents) {
@@ -743,8 +420,6 @@ function evaluateResult(test, results, documents) {
 }
 ```
 
-Eventually your dashboard might say:
-
 ```text
 Retrieval tests: 5
 
@@ -752,26 +427,6 @@ Retrieval tests: 5
 1 wrong document ranked first
 1 deprecated document ranked first
 ```
-
-That is a small project.
-
-But conceptually it is quite sophisticated.
-
-You would be testing whether a knowledge system delivers the right truth, not merely whether its pages render.
-
-## The deeper pattern this week
-
-Over the last several briefs, we kept asking:
-
-> Where does truth live?
-
-This week adds another question:
-
-> Can the system reliably find the right truth?
-
-Those are different problems.
-
-A mature knowledge architecture therefore has at least four layers:
 
 ```text
 SOURCE INTEGRITY
@@ -797,24 +452,6 @@ ACTION INTEGRITY
 Does the person or agent act appropriately on what was retrieved?
 ```
 
-Each layer can fail independently.
+Then give the missing laptop’s owner a turn. Same search box. Same words. Very different set of keys.
 
-You can have a correct source and incorrect documentation.
-
-Correct documentation and terrible retrieval.
-
-Correct retrieval and insufficient authorization.
-
-Correct information and an unsafe automated action.
-
-That stack is becoming the real shape of developer documentation in an agentic world.
-
-And it gives “documentation engineer” an increasingly precise meaning.
-
-You are not engineering paragraphs.
-
-You are engineering **knowledge reliability across a chain of transformations**.
-
-That requires writing because someone must define meaning precisely. It requires programming because meaning must increasingly be represented as schemas, state, tests, APIs, permissions, and executable checks. It requires information architecture because systems need to know how concepts relate. And it requires skepticism because a green badge, a high relevance score, or an AI-generated answer is never evidence merely because the interface looks confident.
-
-That combination is becoming a very serious technical discipline. 🧭
+I’m rooting for second place.

@@ -1,0 +1,6 @@
+{
+  "On Friday, [Google](https://developers.google.com/knowledge/release-notes) gave programmers a peek at the marks it awards in a contest like this. Its Developer Knowledge API lets an application search Google’s technical manuals and take away relevant passages. Each passage now comes with a [relevance score](#margin-note-relevance).": {
+    "id": "relevance",
+    "text": "Google returns a number between zero and one for how well the passage matches the question. The .93 in our made-up contest says nothing about the manager’s permissions."
+  }
+}
