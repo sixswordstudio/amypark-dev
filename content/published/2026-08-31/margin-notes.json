@@ -1,0 +1,10 @@
+{
+  "The assistant can talk the engineer through a [key rotation](#margin-note-rotation). The engineer has the final turn of the key. Somebody has to enforce that arrangement in the service doing the signing.": {
+    "id": "rotation",
+    "text": "A team brings a replacement key into service and retires the old one. The tricky bit is getting everyone who checks the signatures ready for the change."
+  },
+  "Programmers call the result [derived state](#margin-note-derived). These two calculations are remarkably close relatives.": {
+    "id": "derived",
+    "text": "The page works out what to show from facts it already keeps. The date can roll over without somebody hunting down another copy of the word “current.”"
+  }
+}
