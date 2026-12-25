@@ -1,0 +1,10 @@
+{
+  "The [canonical](#margin-note-canonical) guide for an old release can be a marvellous source of information for somebody still running it. I’d keep the version number in plain view when I handed it to the assistant.": {
+    "id": "canonical",
+    "text": "If two guides disagree about this version of the product, this is the one the team has designated to settle the question."
+  },
+  "There’s a revision back at the office and a revision hanging on the wall. I’m particularly interested in the last successful [sync](#margin-note-sync).": {
+    "id": "sync",
+    "text": "It’s the last time a fresh copy made it all the way to the directory. The directory can still be open for business after a failed delivery."
+  }
+}

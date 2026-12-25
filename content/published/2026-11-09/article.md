@@ -1,65 +1,55 @@
 ---
 status: published
 date: 2026-11-09
-title: The new problem: who controls the documentation agent?
-summary: The most consequential question for documentation engineering this week is no longer whether AI can generate a useful technical explanation. It is whether an organization can safely allow an agent to investigate…
+title: The computer remembers how we used to do it
+summary: A coding assistant with a good memory is about to meet the oldest page on the company intranet.
 tags: ["AI Agents", "Governance", "Security"]
-description: How to govern documentation agents with explicit authority, provenance, review, and evidence that a change is ready to publish.
+description: A coding assistant with a good memory is about to meet the oldest page on the company intranet.
 ---
 
-The most consequential question for documentation engineering this week is no longer whether AI can generate a useful technical explanation. It is whether an organization can safely allow an agent to investigate product changes, consult internal knowledge, execute tools, and propose updates without confusing access to information with authority to act.
+Somewhere in the archives of our imaginary software company is a very good answer to the question “How do I get into the building after six?”
 
-That distinction has become central to the architecture of modern developer portals. A documentation assistant might retrieve an API reference, inspect a repository, query a service catalog, and create a pull request. Each operation crosses a different trust boundary. A successful retrieval establishes that information was available; it does not establish that the information is authoritative, current, or safe to execute.
+Take the south entrance. Use the silver intercom. Ask for Len.
 
-This edition focuses on five developments worth understanding as documentation platforms become operational systems: agentic docs-as-code workflows, developer portals as governed knowledge infrastructure, the growing importance of provenance in AI-assisted documentation, trust documentation as an evidence lifecycle, and React interfaces that accurately communicate system state.
+Len retired in 2019.
 
-Research note: I could not verify fresh November 2–8 release announcements in this run. The analysis below builds on established developments from the preceding weeks, with primary-source documentation links for follow-up. I am deliberately separating architectural conclusions from claims about newly shipped features.
+I have a soft spot for this particular sort of instruction. Somebody went to the trouble of walking around the building in the dark to find out what colour the intercom was. Give me a choice of ten search results and I’ll probably click on the one with that degree of local knowledge.
 
-## **1. Docs-as-code is becoming workflow engineering**
+I wonder how often a coding assistant makes the same choice.
 
-The traditional docs-as-code model gave technical writers the advantages of software development: version control, pull requests, automated builds, repeatable publishing, and review history. Its underlying assumption was that a human recognized the need for a documentation change and initiated the work.
+## A long memory
 
-Agentic workflows change that starting point. A repository event, issue, API specification change, or failed example can initiate an investigation before a writer has been asked to update anything.
+GitHub stores the working history of software projects. That includes an extraordinary amount of gossip about why things work the way they do. People debate a decision in the comments on a proposed edit, make the change and leave the entire conversation there for posterity.
 
-GitHub's [October 28 announcement of generally available Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) is an important example. The system allows natural-language workflow definitions to be compiled into GitHub Actions workflows, while retaining the execution controls of the Actions environment.
+On October 28 GitHub [described how its assistants can draw on that history](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/) and remember things about a particular repository. I’d find that enormously useful the next time I went to resurrect a forgotten project. I’d also like a way to leave a forwarding address for Len.
 
-The architectural benefit comes from separating two kinds of work.
+Here’s a filing card for a source. My favourite field is the one right at the bottom.
 
-Deterministic operations have known success conditions. A link checker can establish whether a URL responds successfully. A TypeScript compiler can establish whether an example type-checks. A schema validator can determine whether an OpenAPI document conforms to the expected structure.
+```
+type KnowledgeAuthority =
+  | "canonical"
+  | "approved-supporting"
+  | "historical"
+  | "unverified";
 
-Interpretive operations require judgment. Determining whether a changed authentication middleware implementation affects the published authentication guide is one such operation. The answer depends on whether the change alters externally observable behaviour, error conditions, permissions, or supported configurations.
+interface KnowledgeRecord {
+  id: string;
+  title: string;
+  authority: KnowledgeAuthority;
+  productVersion: string;
+  owner: string;
+  verifiedAt?: string;
+  supersededBy?: string;
+}
+```
 
-A reliable workflow assigns these responsibilities deliberately:
+The [canonical](#margin-note-canonical) guide for an old release can be a marvellous source of information for somebody still running it. I’d keep the version number in plain view when I handed it to the assistant.
 
-![A product change triggers impact investigation and a proposed correction. Failed checks or declined approval return findings for revision. Passing checks and human approval lead to merge and publication.](./assets/2026-11-09-agentic-documentation-workflow.png)
+## On the wall in reception
 
-[Open the full-size agentic documentation workflow](./assets/2026-11-09-agentic-documentation-workflow.png)
+Spotify had enough teams building software that finding out who owned a particular service became a job of its own. The company built [Backstage](https://backstage.io/docs/), an internal directory that other organizations can adapt. An entry can point to its owners, their code, and a manual assembled from files the team keeps with the project. The bit that takes care of the manual is called TechDocs.
 
-The crucial design choice is that the agent produces a proposal, not a new authoritative fact. The workflow preserves the distinction between a hypothesis about documentation drift and a confirmed defect.
-
-This matters especially when product changes are conditional. A feature flag may enable a new limit for enterprise customers without changing the behaviour of standard accounts. An agent that replaces every reference to the previous limit could introduce inaccuracies even if its search-and-replace operation is technically flawless.
-
-**Practical takeaway:** Build documentation impact detection before automated rewriting. The first useful output is a reviewable report identifying the changed capability, potentially affected pages, supporting evidence, and unresolved questions. Once that process reliably identifies meaningful changes, add drafting and publication stages.
-
-## **2. Developer portals are becoming knowledge-control planes**
-
-A developer portal is often introduced as a convenient place to find documentation, APIs, service ownership, and engineering tools. That description is increasingly incomplete.
-
-Modern portals coordinate several independently maintained sources. API specifications may originate in application repositories. Service metadata may come from catalog descriptors. Security policies may live in governance systems. Documentation pages may be generated through MkDocs or another framework. Search and AI retrieval systems then create additional representations of that information.
-
-The portal is therefore responsible for preserving relationships among sources that may change independently.
-
-Backstage illustrates this direction through its software catalog, TechDocs integration, and extensible plugin architecture. Its documentation is available at [Backstage Docs](https://backstage.io/docs/).
-
-Consider a service called `billing-api`. The portal might know its owner, repository, lifecycle stage, API specification, and documentation location. Those are different records describing one operational entity.
-
-If the service changes ownership but the documentation metadata does not, a reader may be directed to the wrong team. If the API specification changes but the rendered reference fails to synchronize, the portal may continue serving outdated information. If the portal's search index is older than the published site, an AI assistant may retrieve a different version from the one a human sees.
-
-The important concept is **referential integrity across knowledge systems**.
-
-In a relational database, a foreign key can prevent a record from referring to a nonexistent parent. In a documentation portal, the same principle becomes more complicated because the referenced objects may live in separate repositories, APIs, and deployment systems.
-
-A useful conceptual model is:
+Suppose the team corrected the after-hours instructions last Tuesday. I’d want a look at these two records before I sent anybody round to the south side.
 
 ```
 interface KnowledgeSource {
@@ -80,77 +70,21 @@ interface DocumentationPage {
 }
 ```
 
-This allows a portal to distinguish publication from synchronization.
+There’s a revision back at the office and a revision hanging on the wall. I’m particularly interested in the last successful [sync](#margin-note-sync).
 
-A page may be successfully published while its connection to the authoritative repository has failed. That is not necessarily proof that the content is wrong, but it means the system cannot establish that the content reflects the latest source.
+[GitHub’s Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/), also announced as generally available on October 28, give the team a way to send somebody after a missing delivery. A writer can describe the investigation in ordinary language. A compiler turns the instructions into a job for GitHub Actions, the service that runs automated work on the repository.
 
-The distinction should be visible to maintainers and, where consequential, to readers.
+Here’s the division of labour I’d try. Let an assistant find the pages that sound like they’re talking about the old entrance. Let a link checker try the addresses. Give the list to the person who has keys.
 
-The same principle applies to permissions. A private repository, an authenticated portal, and an MCP retrieval interface may have different authorization mechanisms. The system must ensure that a document's permitted audience does not accidentally expand as the content moves between them.
+![A product change triggers impact investigation and a proposed correction. Failed checks or declined approval return findings for revision. Passing checks and human approval lead to merge and publication.](./assets/2026-11-09-agentic-documentation-workflow.png)
 
-**Practical takeaway:** When evaluating developer portal technology, examine source synchronization, ownership metadata, version relationships, access-control propagation, and search freshness alongside navigation and visual design. These are the mechanisms that determine whether a portal remains trustworthy as it grows.
+[Open the full-size agentic documentation workflow](./assets/2026-11-09-agentic-documentation-workflow.png)
 
-## **3. AI documentation tooling needs provenance, not just retrieval**
+## Last checked by whom?
 
-The emergence of MCP, repository-aware agents, and reusable documentation skills has made it easier for AI systems to retrieve relevant technical material. But retrieval is only the beginning of a trustworthy answer.
+Companies like Drata and Vanta help businesses keep track of the records behind the assurances they give customers. There’s a version of the intercom problem in nearly every security questionnaire. Someone asks whether the company still tests its recovery plan. The most recent drill on file went very well. How recent was it?
 
-Suppose an agent answers a developer's question about rotating API credentials. It finds a runbook, an old support ticket, and a current API reference. All three mention credential rotation, but they may describe different product versions or operational contexts.
-
-A retrieval system optimized solely for semantic similarity can return all three. The agent must still determine which source governs the current answer.
-
-That requires information about authority and provenance.
-
-A mature knowledge record should ideally carry enough metadata to answer: Who owns this information? Which product version does it describe? When was it verified? Is it canonical guidance or supporting discussion? Has it been superseded?
-
-A useful TypeScript representation might be:
-
-```
-type KnowledgeAuthority =
-  | "canonical"
-  | "approved-supporting"
-  | "historical"
-  | "unverified";
-
-interface KnowledgeRecord {
-  id: string;
-  title: string;
-  authority: KnowledgeAuthority;
-  productVersion: string;
-  owner: string;
-  verifiedAt?: string;
-  supersededBy?: string;
-}
-```
-
-The benefit is not that the agent can mechanically determine truth from these fields. Metadata can itself be wrong or outdated.
-
-The benefit is that the system makes its assumptions inspectable.
-
-An agent can be instructed to prefer current canonical documentation over historical support discussion, identify conflicts, and escalate when no authoritative source resolves the question.
-
-This is particularly important for agent memory. GitHub's [October 28 GitHub intelligence announcement](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/) describes repository-aware memory and broader contextual retrieval. These capabilities can improve continuity, but remembered conventions should not silently override current specifications.
-
-The same caution applies to agent-generated documentation feedback. A failed command is evidence that a procedure deserves investigation. It does not independently prove that the documentation is incorrect. The failure may result from a permission problem, an unsupported environment, an outdated client, or an agent's own mistake.
-
-The right output is a structured finding with evidence and uncertainty preserved.
-
-**Practical takeaway:** Treat AI retrieval as evidence gathering. Build a source hierarchy, preserve document version and ownership metadata, and require the agent to distinguish confirmed defects from suspected inconsistencies. A useful answer should reveal the limits of its supporting evidence.
-
-## **4. Trust and compliance documentation is becoming an evidence lifecycle**
-
-B2B trust documentation is often discussed in terms of reports, certifications, security policies, and customer questionnaires. Those artifacts matter, but the underlying system is more interesting.
-
-A security claim has a lifecycle. It is established, supported by evidence, reviewed, distributed, and eventually reverified or superseded.
-
-Consider the statement:
-
-> Production systems undergo regular vulnerability assessment.
-
-The statement may remain unchanged for years. The evidence supporting it does not.
-
-A scanner may run daily. Findings may require triage. A penetration test may have an annual validity period. A compliance framework may change its requirements. A customer may request evidence covering a particular reporting interval.
-
-The knowledge system therefore needs to separate the enduring claim from time-bounded evidence.
+I’d give the drill and the promise separate filing cards.
 
 ```
 interface TrustClaim {
@@ -170,35 +104,7 @@ interface EvidenceRecord {
 }
 ```
 
-This distinction becomes essential during incidents.
-
-A vendor may initially be investigating whether a newly disclosed vulnerability affects its infrastructure. Later, it may confirm exposure, complete remediation, and publish validation results.
-
-Those are not contradictory statements if they are attached to the times at which they were established.
-
-A trust center should preserve that history rather than silently replacing earlier updates with the final conclusion.
-
-The same principle governs framework migrations. Evidence collected under one version of a standard should remain associated with the requirements that governed its collection. A newer framework may introduce different controls or interpretations.
-
-Systems such as Drata and Vanta operate in this broader space, where policy documentation, evidence collection, monitoring, and customer-facing assurance intersect.
-
-For a technical writer, the career opportunity is significant. The work involves translating complex security and governance requirements into maintained information structures. Programming provides the tools to represent control relationships, evidence freshness, approval workflows, and authorization rules explicitly.
-
-**Practical takeaway:** Model trust documentation around claims, controls, evidence, applicability, and time. A published statement should never be treated as permanently verified merely because its supporting evidence was valid when the page was first written.
-
-## **5. React is increasingly useful as a language for expressing knowledge state**
-
-There is a subtle reason React and TypeScript are valuable to technical writers beyond their usefulness for building documentation websites.
-
-They force decisions about what states a system can represent.
-
-Imagine a documentation dashboard with a green status indicator. What does green mean? Does it mean the page exists, that the build passed, that the source synchronized, that the content was reviewed, or that the current product behaviour was verified?
-
-Those are different claims.
-
-A visual interface that collapses them into one status may communicate more certainty than the underlying data supports.
-
-TypeScript makes it possible to define the permitted states explicitly:
+And here’s the little display I’d build in React, the library that decides what shows up on a lot of web pages. I want two lines on it.
 
 ```
 type SourceStatus =
@@ -211,8 +117,6 @@ type VerificationStatus =
   | "stale"
   | "unverified";
 ```
-
-A React component can then present the two dimensions independently.
 
 ```
 function DocumentHealth({
@@ -231,27 +135,11 @@ function DocumentHealth({
 }
 ```
 
-The programming is elementary. The information architecture is not.
+That gives us room to say that the copy on the wall is absolutely up to date and we’re still looking for someone who can vouch for the instructions.
 
-A failed synchronization does not prove that the content is stale. A recent synchronization does not prove that the content is accurate. A successful build does not prove that the procedure works.
+## A night at the door
 
-Separating these states prevents the interface from presenting one observation as proof of another.
-
-This is also where accessibility and documentation design reinforce each other. Semantic HTML communicates structure to assistive technologies and automated testing tools. A status component should expose its meaning through text and accessible names rather than relying exclusively on colour or visual placement.
-
-The most relevant frontend trend is therefore the increasing importance of **component contracts**: defined inputs, valid states, expected interactions, accessibility semantics, and predictable outputs.
-
-Design-system documentation becomes especially valuable when AI tools generate interfaces using existing components. A component description must explain when to use the component, what its states mean, and which combinations are invalid.
-
-**Practical takeaway:** Learn React by building components that communicate real system states. A small, well-modelled status interface teaches more about dependable B2B software than a visually elaborate dashboard whose labels have ambiguous meanings.
-
-## **This week's practical build: a Documentation Evidence Gate**
-
-The strongest small project for this week is a React and TypeScript application that evaluates whether a proposed documentation change is ready for review or publication.
-
-The project should deliberately avoid automatic content generation in its first iteration. The goal is to establish the rules governing a change before introducing an agent capable of proposing one.
-
-Start with a proposal object:
+For a small piece of working software, I’d build the last stop before publication. Give an assistant somewhere to put its proposed fix and give the people doing the review a place to record what they tried.
 
 ```
 interface DocumentationProposal {
@@ -275,7 +163,7 @@ interface DocumentationProposal {
 }
 ```
 
-Then implement a policy evaluator:
+Here’s the first pass at the door policy.
 
 ```
 function canPublish(
@@ -289,62 +177,12 @@ function canPublish(
 }
 ```
 
-The important lesson is that `canPublish` evaluates a defined condition. It does not establish that the proposed content is objectively correct, nor does it perform authorization checks or publication itself.
-
-A production system would also verify that the proposal is based on the current document revision, that the approving identity has appropriate permissions, and that the checks were performed against the exact revision being published.
-
-Those additional requirements are where the exercise becomes a genuine systems-design problem.
-
-### **Try the publication gate**
-
-**Static snapshot of the default state.** The controls are inactive in this draft.
+In this snapshot the links work. The example is still waiting for a test and the editor hasn’t signed off yet.
 
 ![Publication gate blocked. Link validation passed, code example validation is pending, and human review is in Draft. Code examples must pass and human approval is required.](./assets/2026-11-09-publication-gate-snapshot.png)
 
 [Open the full-size publication gate snapshot](./assets/2026-11-09-publication-gate-snapshot.png)
 
-In the original example, change the validation and review states to see how the policy responds.
+Try approving the draft and passing the tests. Then let somebody change the instructions a second time. Our little function has an embarrassing blind spot. It’ll accept yesterday’s approval unless we tie the checks and the reviewer’s signature to the exact edition going out.
 
-Link validation
-
-Passed / Failed / Pending
-
-Code example validation
-
-Passed / Failed / Pending
-
-Human review
-
-Draft
-
-**Publication gate blocked**
-
-The proposal has not satisfied every required condition.
-
-Code examples must pass.
-
-Human approval is required.
-
-Once the deterministic rules work, add unit tests for each combination of validation and review state. Then create a React interface showing the proposal, evidence, and current decision.
-
-The next meaningful step would be connecting the system to GitHub so a draft pull request can supply the proposed revision and CI results. An agent could eventually investigate changes and prepare proposals, while the evidence gate remains independently controlled.
-
-This is a compact project with substantial professional value. It exercises TypeScript interfaces, state modelling, pure functions, React state, automated testing, Git workflows, and the distinction between policy evaluation and authorization.
-
-## **The larger pattern: trustworthy automation requires explicit authority**
-
-The developments shaping documentation engineering are converging on a common architecture.
-
-Software changes generate events. Agents investigate possible documentation consequences. Knowledge systems retrieve supporting information. Automated checks establish narrow facts about proposed changes. Human reviewers resolve uncertainty and approve consequential updates. Publishing systems distribute the result, while monitoring identifies future drift.
-
-The difficult work is maintaining the boundaries among those operations.
-
-An agent can observe a mismatch without knowing which source is correct. A test can pass without proving that an entire procedure is reliable. A document can be published without being synchronized. A compliance claim can remain accurate while its evidence becomes stale.
-
-The documentation engineer's contribution is to ensure those distinctions survive the system.
-
-For a technical writer studying programming, this is a particularly productive direction. TypeScript helps define valid knowledge states. React makes those states understandable. Git preserves revision history. CI/CD validates selected properties of changes. APIs connect documentation to authoritative sources. Security and governance practices determine which actors may move information from one state to another.
-
-**The concept to carry forward this week is authority separation.** The system that discovers a possible correction should not automatically be the system that approves it. The system that retrieves evidence should not silently decide its authority. And the interface that displays a successful operation should communicate exactly what succeeded.
-
-That is how documentation automation becomes a dependable part of B2B software infrastructure, rather than a faster mechanism for producing unverified explanations. 🔬
+For the last test, I’d put my coat on, take a walk around the building at six, and ask whoever answers the intercom what they’d like us to put in the manual.
