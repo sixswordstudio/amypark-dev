@@ -5,7 +5,7 @@ title: Software that checks its own manual
 summary: Three releases from Drata, Redocly, and GitHub show verifiability by design across compliance, API discovery, OpenAPI 3.2 serialization, and docs-as-code review.
 tags: ["API Design", "Developer Portals", "Governance", "Security", "Verification"]
 description: How technical documentation makes claims verifiable through compliance evidence, API discovery, OpenAPI serialization, and automated review.
-homepage_deck: Good documentation gives readers a way to verify what software does. This issue follows that idea through compliance, APIs, and interface design, then turns it into an Evidence Registry lab.
+homepage_deck: A manual can be clear, precise, and out of date. This week’s Evidence Registry lab shows how to link a claim to the records readers can use to check whether it still holds.
 homepage_jumps: {"1-release-of-the-week-drata-ai-for-compliance": "Briefing", "this-weeks-programming-laboratory-the-evidence-registry": "Evidence Registry lab", "the-technical-writers-reading-desk": "Reading desk"}
 homepage_feature: this-weeks-programming-laboratory-the-evidence-registry
 ---
