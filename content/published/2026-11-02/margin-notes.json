@@ -1,0 +1,10 @@
+{
+  "I’d also keep the receipt for the software doing the work. GitHub’s new [lockfile](#margin-note-lockfile) support for Actions lets a team use `gh actions-lock` to record the versions of the jobs it relies on in `.github/workflows/actions.lock`.": {
+    "id": "lockfile",
+    "text": "It’s a shopping list with the exact editions filled in. A second run can pick up the same ingredients even after a newer version goes on sale."
+  },
+  "There’s a new way to follow the assistant around too. Version 1.1.0 of Redocly’s AI assistant component hands back a list of the tools it used when a search finishes. A developer can collect that list in a [callback](#margin-note-callback) called onAISearchComplete.": {
+    "id": "callback",
+    "text": "You leave a function with the search box. When the answer arrives, the box calls the function and hands over the details of the trip."
+  }
+}

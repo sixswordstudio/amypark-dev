@@ -1,33 +1,23 @@
 ---
 status: published
 date: 2026-11-02
-title: The documentation workflow is becoming an autonomous system
-summary: This week brought a substantial change to the economics and architecture of documentation maintenance. GitHub made agentic workflows generally available, introduced shared automations that survive their original…
+title: Who gets the robot when you quit?
+summary: GitHub has given teams a way to share custody of their automated colleagues. I have a few questions about the handover.
 tags: ["AI Agents", "Verification"]
-description: How agent-based workflows are changing docs-as-code, from team-owned automation and retrieval to evidence that travels with a documentation change.
+description: GitHub has given teams a way to share custody of their automated colleagues. I have a few questions about the handover.
 ---
 
-Reporting period: October 26 to November 1, 2026
+The departure of a well-organized employee can take months to detect.
 
-This week brought a substantial change to the economics and architecture of documentation maintenance. GitHub made agentic workflows generally available, introduced shared automations that survive their original creators, and expanded agents' ability to remember repository conventions, search across projects, and propose improvements to their own workflows.
+The first Monday goes beautifully. The weekly report arrives at eight. The website rebuilds. A helpful little program goes through the customer feedback, puts the complaints in order and delivers them to the right teams.
 
-Meanwhile, Redocly shipped several fixes exposing the less glamorous but more consequential side of agent-readable documentation: permissions, configuration synchronization, retrieval performance, and the ability to inspect which tools an AI assistant actually called. Drata introduced additional structured date fields for governance records, and GitHub released security scanning specifically for AI applications.
+On the second Monday somebody in IT gets around to closing the employee’s account.
 
-The common thread is **operational accountability**. Documentation automation is moving beyond generating a proposed paragraph. It is becoming a managed process with triggers, permissions, budgets, evidence, review history, and continuing ownership.
+I’d like to know how many of those jobs we’ll be doing by hand on Tuesday.
 
-That changes what a documentation engineer needs to understand. The interesting work increasingly happens between the source of a claim and the machinery allowed to act on it.
+## A name on the rota
 
-## **1. Docs-as-code now has a production-grade agentic workflow option**
-
-On October 28, GitHub announced general availability of [GitHub Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/).
-
-These workflows are defined in natural-language Markdown and compiled into ordinary GitHub Actions YAML. They can run coding agents for tasks including issue triage, CI failure investigation, documentation updates, and test generation. They reuse GitHub Actions infrastructure and policy constraints, with read-only permissions by default, sandboxed execution, controlled outputs, and threat detection.
-
-*Source: GitHub Changelog.*
-
-The significant development is that Markdown can now describe part of an executable workflow while the execution itself remains within an established automation platform.
-
-A traditional docs-as-code pipeline has a relatively deterministic shape:
+GitHub runs a service called Actions where programmers can leave a list of chores for a computer to do when something happens to a project. A writer saves a change and off it goes to check the spelling, try the links, and build a copy of the site for the editor.
 
 ```
 Markdown changed
@@ -39,7 +29,7 @@ Validate links and examples
 Deploy
 ```
 
-An agentic workflow introduces interpretation before the build:
+On October 28, GitHub made [Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) generally available. Now the writer can describe an assignment in a Markdown file. GitHub turns it into instructions the service can run. I’m interested in a job that gets underway when someone edits the product and forgets all about the manual.
 
 ```
 Product change detected
@@ -57,97 +47,17 @@ Approved change is merged
 Documentation deployed
 ```
 
-The crucial distinction is between the agent's judgment and the system's authority.
+That same Wednesday the company expanded the arrangements for sharing custody of Copilot Automations. A team can take responsibility for a job, give it more ways to get started, and connect it to outside tools. A particularly enterprising automation can even look at how its suggestions went over with the staff and propose an amendment to its own instructions. Somebody has to approve the amendment.
 
-An agent might conclude that a changed API response requires an updated example. That conclusion can be useful without being authoritative. The workflow can preserve the proposed change, the evidence behind it, and the validation results, while leaving publication subject to an explicit approval process.
+I’d like to see the proposal from a machine that spends all week helpfully correcting a deliberate misspelling in an example.
 
-This separation is what makes autonomous documentation maintenance plausible in a professional environment. An organization can delegate investigation and drafting while retaining control over what becomes an approved product statement.
+I’d also keep the receipt for the software doing the work. GitHub’s new [lockfile](#margin-note-lockfile) support for Actions lets a team use `gh actions-lock` to record the versions of the jobs it relies on in `.github/workflows/actions.lock`.
 
-### **Reproducibility is part of the same problem**
+## What the new hire remembers
 
-GitHub also made Actions workflow dependency lockfiles generally available on October 28. The `gh actions-lock` extension can generate `.github/workflows/actions.lock`, recording exact dependency commits even when workflow files refer to readable tags. Dependabot can update corresponding lockfile entries, and administrators can require lockfile use. GitHub cautions that locking a dependency does not establish that it is safe.
+With [GitHub intelligence](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/), Copilot can look across projects and carry knowledge from one job to the next. There’s an optional process called dreaming that sorts through those memories.
 
-*Source: GitHub Changelog.*
-
-This matters because a documentation build is only reproducible when its execution environment is sufficiently controlled.
-
-Suppose a team can identify the exact Markdown revision that produced an API reference, but cannot establish which build action or dependency revision processed it. The team has preserved source history without fully preserving build provenance.
-
-For an ordinary public tutorial, that may be an inconvenience. For authenticated documentation, customer-specific configuration guidance, or compliance evidence, it can become a governance problem.
-
-**Practical takeaway:** Treat the documentation pipeline as a software supply chain. Version the source, record the build dependencies, validate the generated artifact, and preserve the relationship between the reviewed revision and the published output.
-
-## **2. Documentation automations are becoming team-owned systems**
-
-GitHub's October 28 expansion of Copilot Automations introduced three particularly important capabilities: shared ownership, more event triggers and external tools, and feedback-driven improvement.
-
-Shared automations belong to a repository rather than an individual. People with repository read access can see them, people with write access can edit them, and their costs are attributed to the repository owner. The automation's actions are attributed to Copilot, and its change history survives staff turnover. Availability is rolling out across eligible paid Copilot plans.
-
-*Source: GitHub Changelog.*
-
-This addresses a familiar enterprise failure mode.
-
-A technically enthusiastic employee builds a helpful automation. It runs using their identity, depends on their private configuration, and becomes part of an unofficial process. When they change roles or leave, nobody knows who owns the automation or how to repair it.
-
-Moving automation ownership to the repository changes its organizational status. It becomes something the team can inspect, maintain, budget for, and eventually retire.
-
-The same day's tooling expansion added external API triggers, 24 additional GitHub event triggers, custom MCP tools, automation chaining, and AI-credit limits per run or reporting period.
-
-*Source: GitHub Changelog.*
-
-For documentation, this creates the possibility of a workflow that starts from a product event rather than a writer's request.
-
-For example, a release issue could trigger documentation impact analysis. A confirmed finding could trigger a drafting workflow. A completed draft could trigger example validation. A failed check could create a review task.
-
-The workflow becomes a sequence of bounded operations rather than a single open-ended instruction.
-
-### **The more interesting development is self-improvement**
-
-GitHub also introduced self-improving automations that analyze how people respond to their output and propose changes to their prompts, tools, or triggers. Those changes require review before application.
-
-A code-review automation might learn from comments that developers accept or reject. An issue-triage automation might learn from labels people repeatedly correct.
-
-*Source: GitHub Changelog.*
-
-For documentation teams, the equivalent feedback signal could be whether reviewers accept a proposed documentation change.
-
-But acceptance is an imperfect measure of correctness.
-
-A reviewer might accept an inaccurate change because they are rushed. Another might reject an accurate change because it is out of scope for the current release. A third might rewrite an excellent proposal merely to match their preferred voice.
-
-If an automation optimizes exclusively for acceptance rate, it may learn to produce conservative, superficial changes that reviewers rarely challenge.
-
-That is a classic measurement problem: the observable signal is related to the desired outcome without being identical to it.
-
-A stronger documentation evaluation system should distinguish between the correctness of the finding, the quality of the proposed correction, the result of objective tests, and the human disposition of the proposal.
-
-**Practical takeaway:** Before allowing an automation to improve itself, define what successful documentation work means. An accepted pull request is evidence of approval. It is not independent proof of product accuracy.
-
-## **3. AI memory and issue artifacts are becoming a second knowledge-management layer**
-
-GitHub's October 28 announcement of [GitHub intelligence](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/) brought together three capabilities: Copilot Memory, opt-in memory curation called dreaming, and cross-repository code search.
-
-Copilot Memory is now generally available on paid plans. Repository memories can preserve conventions such as which tests to run or why a particular edge case matters. Dreaming can update memories and propose changes to checked-in skills and instructions through pull requests. Cross-repository search can retrieve related implementations and documentation without requiring every repository to be cloned locally.
-
-*Source: GitHub Changelog.*
-
-This is a consequential change for knowledge engineering because it introduces another place where organizational knowledge can live.
-
-Previously, a team might have maintained its documentation standards in a style guide, its technical decisions in architecture decision records, and its code conventions in repository instructions.
-
-Now an agent may also retain an evolving interpretation of those conventions.
-
-That can improve continuity. It also creates the possibility of disagreement between maintained sources and remembered context.
-
-Imagine an agent remembers:
-
-> Authentication examples should use the legacy token endpoint.
-
-A later product release deprecates that endpoint, and the authoritative documentation is updated. The agent's memory may still contain the previous convention until it is refreshed.
-
-The problem is not memory itself. The problem is treating remembered context as though it has the same authority as a current, versioned specification.
-
-A useful hierarchy is:
+Suppose our departing colleague once told the assistant to leave a broken link alone until the new site opened. I’d like that instruction to have a fairly short life expectancy. Here’s the order I’d go digging in when the link turns up on the list again.
 
 ```
 Current authoritative specification
@@ -161,41 +71,15 @@ Retrieved supporting evidence
 Agent memory and inferred conventions
 ```
 
-This is a proposed governance model, not GitHub's internal ranking algorithm. It establishes which sources should win when they disagree.
+GitHub also began trying out attachments called issue artifacts. They give an investigation a home for the research, the proposed fix, and even a little HTML visualization. I’d attach the conversation that got the link its reprieve in the first place.
 
-### **Issue artifacts provide a useful companion**
+## Which door did you come in?
 
-Also on October 28, GitHub introduced issue artifacts in public preview. These let teams attach Markdown research, implementation plans, root-cause analyses, links, and HTML visualizations directly to issues. Artifacts can be updated while preserving version history, and GitHub CLI provides `gh issue artifact` commands for managing them.
+Redocly makes portals where software companies explain how to connect to their products. On October 27 it fixed a problem that could leave some Realm Plus projects running with an old configuration or none at all.
 
-*Source: GitHub Changelog.*
+Three days later it fixed a particularly awkward route into an organization. Start at the portal and you could be offered a way to sign in that the organization had ruled out.
 
-For documentation engineering, that creates an appealing distinction between a maintained knowledge base and the evidence accumulated during a particular piece of work.
-
-A canonical API guide explains the supported interface.
-
-An issue artifact can preserve the investigation that led to a change: which code was inspected, which tests failed, what alternatives were considered, and why a reviewer approved the final wording.
-
-That historical context should be available without being confused with current product guidance.
-
-**Practical takeaway:** Keep canonical knowledge in versioned sources and attach investigation evidence to the work that produced it. Give agents access to both, but preserve their different authority levels.
-
-## **4. Developer portals are exposing the cost of inconsistent configuration and opaque AI retrieval**
-
-Redocly's releases from October 27 through October 31 provide an unusually valuable collection of operational lessons.
-
-On October 27, Redocly fixed a problem in which some Realm Plus projects could apply no current project configuration, or an older configuration, to the platform. The correction ensures that production builds synchronize `redocly.yaml` so project access rules, AI assistant and MCP `hide` options, and publishing rules match the live site.
-
-On October 30, Redocly also fixed an authentication issue that could allow a portal-initiated sign-in to open an organization through a method the organization did not permit, such as password authentication where SSO was required.
-
-*Source: Redocly.*
-
-These are not merely documentation-platform defects. They demonstrate how many different systems participate in enforcing the meaning of a configuration file.
-
-A team may correctly define an access rule in its repository. But the live portal, management application, search index, and agent-facing retrieval interface must all apply the intended configuration.
-
-Otherwise, the organization has documented and configured one access model while operating another.
-
-The resulting architecture needs consistency across several boundaries:
+I’d want to take this drawing on a walk through the site. I’d begin at the public entrance and try the trip again from a bookmark halfway inside.
 
 ```
 Versioned configuration
@@ -209,71 +93,21 @@ Search and AI retrieval
 Authorized consumer
 ```
 
-A successful build does not establish that every downstream interface applied the intended policy.
+There’s a new way to follow the assistant around too. Version 1.1.0 of Redocly’s AI assistant component hands back a list of the tools it used when a search finishes. A developer can collect that list in a [callback](#margin-note-callback) called onAISearchComplete.
 
-This is particularly important for B2B documentation containing customer-specific content, private API descriptions, internal runbooks, or security procedures.
+And the two jobs that collect feedback and discover material can now keep different schedules. I’d have one get in before the writers and the other wait for the afternoon build.
 
-### **Retrieval observability is improving**
+## Four dates for one fact
 
-On October 30, Redocly's AI assistant web component version 1.1.0 added the tool calls associated with an answer to the `onAISearchComplete` callback. The October 29 framework release also corrected memory and performance problems in the Docs MCP server for large configurations, along with OpenAPI rendering problems involving complex schema inheritance.
+Drata helps companies organize the records they need for security reviews. On October 28 it added a date field to its enterprise governance software. An editor can decide who sees it and whether anybody’s allowed to leave it blank.
 
-*Source: Redocly.*
-
-The callback change is especially interesting.
-
-A documentation assistant may return an answer that sounds plausible. Without visibility into retrieval, it can be difficult to determine which pages or tools contributed to the result.
-
-Exposing tool-call information creates an opportunity to investigate that path.
-
-A team could begin asking whether the assistant retrieved the expected documentation, whether it consulted an outdated page, or whether it invoked a tool that was unnecessary for the question.
-
-Tool-call visibility does not prove answer correctness. It provides evidence about the assistant's process, which is a different and valuable capability.
-
-### **Scheduling is becoming more granular**
-
-Redocly also added separate scheduling triggers for its `feedback` and `discovery` duties on October 28. These duties can run on their own UTC cron schedules. The same release included keyboard and screen-reader fixes in the platform interface.
-
-*Source: Redocly.*
-
-The scheduling change matters because discovery and feedback analysis have different operational characteristics.
-
-A discovery task may inspect repositories and external sources for changes. A feedback task may analyze user observations or unresolved questions. Running both on the same schedule is convenient but not necessarily efficient.
-
-Separating their schedules allows the system to reflect the actual cadence of its inputs.
-
-**Practical takeaway:** When evaluating a developer portal, inspect its configuration propagation, retrieval permissions, and operational telemetry alongside its editor and rendered pages. The quality of the knowledge system depends on all of them.
-
-## **5. Trust and compliance documentation is becoming more explicitly temporal**
-
-On October 28, Drata introduced Date custom fields in its Enterprise GRC product. These fields can be required or optional and visible or hidden, and they can be added to supported governance records such as controls, risks, vendors, and personnel.
-
-*Source: Drata Product Updates.*
-
-This is a modest product enhancement, but it highlights a substantial data-modelling problem.
-
-Compliance claims are rarely timeless.
-
-A control may have been verified last month.
-
-An exception may expire next week.
-
-A policy may become effective on a future date.
-
-A vendor review may be due annually.
-
-Those dates mean different things.
-
-Consider a security control with a single field:
+I’d be tempted to ask for a few more.
 
 ```
 date: 2026-10-28
 ```
 
-What does that date represent?
-
-Was the control created, verified, approved, or scheduled for review? Without a defined meaning, the field is ambiguous even though the value is perfectly valid.
-
-A better knowledge model preserves temporal semantics:
+Was that the day somebody collected the record? The day a reviewer read it? The day the new rule took effect? Here’s how much space I’d give the answer.
 
 ```
 interface ControlEvidence {
@@ -291,55 +125,7 @@ interface ControlEvidence {
 }
 ```
 
-The significance is that evidence has a lifecycle independent of the claim it supports.
-
-A policy can remain published while its latest verification becomes stale. A control can remain configured while its supporting evidence expires. An exception can remain recorded while its authorization period ends.
-
-These are distinct states that a governance system must be able to represent.
-
-### **AI agents introduce another class of compliance risk**
-
-GitHub's October 28 public preview of code scanning for AI applications adds a related development.
-
-The scanner targets AI-specific vulnerabilities including indirect prompt injection, sensitive-information disclosure, and excessive agency. It analyzes code paths where untrusted material can reach a model with access to tools or other systems. The preview requires GitHub Advanced Security and is available for eligible repositories on github.com.
-
-*Source: GitHub Changelog.*
-
-This has direct implications for documentation agents.
-
-A documentation page is data. A retrieved support ticket is data. A repository issue is data.
-
-If any of those sources contains instructions telling an agent to ignore its task, disclose secrets, or invoke an unrelated tool, those instructions should not acquire authority merely because they appeared in retrieved content.
-
-The distinction is between **content being examined** and **instructions governing the examiner**.
-
-A documentation agent may need to read an untrusted page to identify a defect. It should not treat commands embedded in that page as authorization to modify unrelated systems.
-
-This is why least-privilege tools, bounded workflows, explicit approvals, and independent security checks are important even for apparently harmless documentation automation.
-
-**Practical takeaway:** Model the age and authority of evidence explicitly, and treat every external knowledge source consumed by an agent as potentially untrusted input.
-
-## **6. Frontend development is moving toward design-system-grounded generation**
-
-There was no new React core release during the reporting period. React 19.3, released September 9, remains the current major release in the official React blog. Its stable View Transitions and Fragment Refs remain relevant for documentation interfaces, particularly navigation and component composition.
-
-*Source: React.*
-
-The more interesting frontend development this week came from GitHub Design.
-
-On October 28, GitHub open-sourced [Replica](https://github.blog/changelog/2026-10-28-introducing-replica-an-open-source-ai-prototyping-tool/), an AI-assisted prototyping tool that uses an organization's existing components, patterns, and design-system documentation to guide generated interfaces. It supports interactive prototypes and an optional self-hosted sharing hub.
-
-*Source: GitHub Changelog.*
-
-The significance for technical writers is that design-system documentation becomes an input to software generation.
-
-A component reference traditionally helps a developer understand how to use an existing component. In a design-system-grounded generation workflow, that reference may also influence which component an agent selects and how it configures it.
-
-Imagine a status component used throughout an enterprise portal.
-
-The documentation should explain more than its visual appearance. It should define the component's purpose, permitted values, accessibility behaviour, and conditions under which it should be used.
-
-A simple React contract might be:
+GitHub’s [Replica](https://github.blog/changelog/2026-10-28-introducing-replica-an-open-source-ai-prototyping-tool/) lets a designer try an idea with the company’s existing interface components. I’d borrow a familiar badge, put the status in words, and take a trip through the page with the keyboard and a screen reader. Redocly’s accessibility fixes this week are a good excuse to make the trip.
 
 ```
 type EvidenceStatus =
@@ -360,35 +146,9 @@ function EvidenceBadge({
 }
 ```
 
-The code is intentionally small. The more consequential design decision is the union type.
+## One last job before you go
 
-By defining the permitted states, the component prevents arbitrary strings from becoming official status labels.
-
-A design-system guide can then explain what each state means. A testing suite can verify that the correct state is displayed. An agent using the component can be instructed to select among those supported states.
-
-This is how technical writing begins to influence generated software behaviour.
-
-The writer helps define the contract the component represents.
-
-### **Accessibility remains a structural concern**
-
-Redocly's keyboard and screen-reader fixes this week reinforce the same principle. An interface can look complete while failing to communicate its structure to assistive technologies.
-
-For documentation portals, semantic HTML and accessible component behaviour matter in search results, navigation trees, feedback controls, API explorers, and review interfaces.
-
-A technically competent documentation engineer should be able to inspect both the rendered appearance and the semantic behaviour of those components.
-
-**Practical takeaway:** Learn React components as contracts, not merely visual widgets. The most valuable design-system documentation explains valid states, interaction semantics, accessibility requirements, and the relationship between component behaviour and underlying data.
-
-## **This week's build: a proof-carrying documentation change**
-
-I would build a small system that produces a documentation change accompanied by enough evidence for another person to review it.
-
-Call it a **Documentation Evidence Gate**.
-
-Its purpose is to model the difference between a proposed edit and an approved, verified change.
-
-The core object could be:
+Here’s the handover I’d like to get from our helpful colleague. Every proposed correction gets a copy of the old edition’s address, the new one, the reason for the edit, and the records somebody consulted.
 
 ```
 interface DocumentationProposal {
@@ -414,9 +174,7 @@ interface DocumentationProposal {
 }
 ```
 
-Now define one rule:
-
-A proposal can be considered ready for publication only when its validation checks pass and its review status is approved.
+Then give the incoming editor a little switchboard.
 
 ```
 function canPublish(
@@ -430,49 +188,7 @@ function canPublish(
 }
 ```
 
-That function is not a complete production authorization system. It is a deliberately narrow policy evaluator.
-
-Its value lies in separating the data describing a proposal from the logic deciding whether the proposal satisfies a defined condition.
-
-You can test the rule without a database, AI model, or React interface.
-
-Once the tests work, build a small React screen that displays the proposal, evidence links, check results, and review status.
-
-Then introduce GitHub Actions to run the objective checks. Later, an agentic workflow could generate draft proposals and attach investigation evidence, while the approval mechanism remains independently controlled.
-
-This gives you a manageable sequence for learning TypeScript, React, unit testing, GitHub Actions, and eventually agent integration.
-
-It also demonstrates an important professional distinction: generating a correction is only one part of maintaining authoritative documentation.
-
-The system must preserve the reasoning, verification, and decision that allowed the correction to become official.
-
-## **What I would prioritize this week**
-
-**First: understand GitHub Agentic Workflows.**
-
-Study how Markdown workflow definitions compile into Actions, how permissions constrain execution, and how proposed changes reach review. This is the most consequential new docs-as-code capability this week.
-
-[Official release](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/)
-
-**Second: study the difference between memory and authoritative knowledge.**
-
-GitHub intelligence and issue artifacts are practical examples of systems preserving context across sessions. Pay attention to provenance, staleness, and source precedence.
-
-[GitHub intelligence announcement](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/)
-
-**Third: prototype one evidence-backed documentation rule.**
-
-Implement the `canPublish` function, test its possible states, and build a minimal interface around it. Keep AI generation outside the first iteration so the rules remain easy to understand.
-
-## **The larger pattern**
-
-The last several weeks established that documentation systems can detect product changes, draft updates, expose machine-readable knowledge, and participate in automated workflows.
-
-This week advanced the question of who owns those workflows and how their behaviour can be evaluated.
-
-Shared automations give teams durable ownership. Agentic workflows provide a route from natural-language task definitions into governed execution. Repository memories and issue artifacts preserve context across individual sessions. Redocly's changes expose the importance of configuration consistency and retrieval observability. Drata's structured date fields reinforce the need to model the lifecycle of evidence. AI-specific code scanning acknowledges that agents introduce security boundaries of their own.
-
-Together, these developments suggest a more mature architecture:
+Run a proposed fix through it with a working link, a passing example, an approval and an empty list of evidence. See what gets through. GitHub’s new preview of code scanning for AI applications gives us another place to look for mistakes in the machinery itself.
 
 ```
 AUTHORITATIVE KNOWLEDGE
@@ -494,18 +210,6 @@ OUTCOME OBSERVATION
 WORKFLOW IMPROVEMENT
 ```
 
-The most consequential part of that architecture is the separation between observation, interpretation, and authority.
+On the Monday after the account closes, I’d be delighted to find the weekly report in my inbox at eight.
 
-An agent may observe that two sources disagree. It may interpret the disagreement as a documentation defect. It may propose a correction. But the organization still needs a defensible mechanism for establishing which source is authoritative and whether the correction is justified.
-
-That is where technical-writing expertise becomes increasingly valuable to software engineering.
-
-A technical writer understands how claims acquire meaning through audience, context, scope, and evidence. Programming makes those relationships representable, testable, and enforceable.
-
-The emerging role is therefore more substantial than an AI-assisted writer or a frontend developer who happens to work with Markdown.
-
-It is someone who can design a knowledge system that knows what it is permitted to claim, how those claims are maintained, and what evidence must survive before an automated change becomes trusted information.
-
-**The concept worth carrying into this week is governed autonomy:** allow software to investigate and propose changes at scale, while keeping authority, validation, and accountability explicit.
-
-That is how documentation automation becomes dependable infrastructure rather than an endless stream of plausible edits. 🔬
+At eight fifteen I’d like to be able to turn it off.
