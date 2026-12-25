@@ -1,0 +1,18 @@
+{
+  "SafeBase takes a snapshot when it [synchronizes](#margin-note-sync). It goes back every 14 days. An editor can send it back sooner.": {
+    "id": "sync",
+    "text": "The library goes back to the original address and fetches a copy for its own use. The website can carry on changing between visits."
+  },
+  "The [React team](https://react.dev/learn/choosing-the-state-structure) has a good guide to spotting these awkward pairings. A library called [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys) puts the month to work in the [query key](#margin-note-query-key) so we can even keep the old figures handy for the trip back.": {
+    "id": "query-key",
+    "text": "It’s the name on the saved answer. Give November and December different keys and the program has a place to keep both results."
+  },
+  "Here’s a much better mailing address for a checkmark. The [revision identifier](#margin-note-revision) is my favourite part.": {
+    "id": "revision",
+    "text": "It picks out the precise edition the reviewer saw. Someone can add another edit to the same branch five minutes later."
+  },
+  "First give each copy a [hash](#margin-note-hash). Here’s the function.": {
+    "id": "hash",
+    "text": "The program runs the page through a calculation that produces a short fingerprint. Even a change to the footer can give the next copy a different one."
+  }
+}
