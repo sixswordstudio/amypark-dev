@@ -1,0 +1,14 @@
+{
+  "An [identity provider](#margin-note-identity-provider) will often have a friendly name for the benefit of the people running the site and a rather less friendly one for the benefit of the database. Let’s call ours Corporate and Customer. Behind the scenes they’re idp_001 and idp_002.": {
+    "id": "identity-provider",
+    "text": "It’s the service that checks who you are when you sign in. The portal can send employees to one service and customers to another."
+  },
+  "Suppose the developers finish the new button on Monday. On Tuesday they put it in production behind a [feature flag](#margin-note-feature-flag). On Wednesday the enterprise customers get it. Everybody else has to wait until January.": {
+    "id": "feature-flag",
+    "text": "A switch in the running application lets the team turn a feature on for a few accounts while everyone else carries on with the old version."
+  },
+  "There’s a particularly interesting decision in this little [state machine](#margin-note-state-machine). What can the next reader do if a fix has gone through review and they’re still stuck?": {
+    "id": "state-machine",
+    "text": "Start at “open” and follow the permitted moves. Each stop has a short list of places the investigation can go next."
+  }
+}
