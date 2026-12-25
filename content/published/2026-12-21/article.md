@@ -102,11 +102,11 @@ The catalog only handles discovery. Each underlying API still enforces its own s
 
 ## **3. OpenAPI 3.2: Documenting how data travels**
 
-Redocly's release also expands support for [OpenAPI 3.2](https://learn.openapis.org/specification/media-types.html), including `prefixEncoding` (encoding by item position) and `itemEncoding` (encoding applied to each item in a sequence). Both fields describe how structured data is serialized inside an HTTP request body.
+Redocly's release also expands support for [OpenAPI 3.2](https://learn.openapis.org/specification/media-types.html), including `prefixEncoding` (encoding by item position) and `itemEncoding` (encoding applied to each item in a sequence). Both fields describe how structured data is [serialized](#margin-note-serialization) inside an HTTP request body.
 
 ### **From OOP model to wire format**
 
-An application's in-memory object and the bytes it sends across a network are two different things. Inside your codebase, an OOP class encapsulates related fields as a single typed unit:
+An application's in-memory object and the bytes it sends across a network are two different things. Inside your codebase, an [OOP class](#margin-note-oop-class) encapsulates related fields as a single typed unit:
 
 ```typescript
 class PhotoSubmission {
@@ -126,11 +126,11 @@ class PhotoSubmission {
 }
 ```
 
-Before that `PhotoSubmission` instance leaves the client, the HTTP library flattens it into a wire format:
+Before that `PhotoSubmission` instance leaves the client, the HTTP library flattens it into a [wire format](#margin-note-wire-format):
 
 ![An application object is serialized into an HTTP request body that the server parses into validated application data](./assets/2026-12-21-http-request-serialization.png)
 
-OpenAPI 3.2's `prefixEncoding` documents the exact media type expected for each positional part of the resulting `multipart/form-data` stream:
+OpenAPI 3.2's `prefixEncoding` documents the exact media type expected for each [positional part](#margin-note-part-order) of the resulting `multipart/form-data` stream:
 
 ```yaml
 requestBody:
@@ -147,7 +147,7 @@ requestBody:
         - contentType: image/jpeg
 ```
 
-On the wire, the server never sees a `PhotoSubmission` class. It receives raw HTTP boundaries and headers that must match the contract:
+On the wire, the server never sees a `PhotoSubmission` class. It receives raw HTTP [boundaries and headers](#margin-note-multipart-labels) that must match the contract:
 
 ```http
 POST /photos HTTP/1.1
@@ -166,7 +166,7 @@ Content-Type: image/jpeg
 -----amypark--
 ```
 
-API integrations often break at this serialization boundary even when every property name and data type in the class is right. Accurate docs explain both the object schema and the wire format.
+API integrations often break at this [serialization boundary](#margin-note-serialization-boundary) even when every property name and data type in the class is right. Accurate docs explain both the object schema and the wire format.
 
 **In practice:** Inspecting raw HTTP payloads alongside the OOP model that produced them shows where a valid data schema still breaks during network transmission.
 

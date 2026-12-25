@@ -7,6 +7,30 @@
     "id": "api-discovery",
     "text": "Think of it as a directory that software can find at a predictable address."
   },
+  "Redocly's release also expands support for [OpenAPI 3.2](https://learn.openapis.org/specification/media-types.html), including `prefixEncoding` (encoding by item position) and `itemEncoding` (encoding applied to each item in a sequence). Both fields describe how structured data is [serialized](#margin-note-serialization) inside an HTTP request body.": {
+    "id": "serialization",
+    "text": "Serialization turns values in your app into a sequence of bytes that can travel in the request body."
+  },
+  "An application's in-memory object and the bytes it sends across a network are two different things. Inside your codebase, an [OOP class](#margin-note-oop-class) encapsulates related fields as a single typed unit:": {
+    "id": "oop-class",
+    "text": "The class is a blueprint. Each photo submission you create from it is an instance with its own caption, tags, and image."
+  },
+  "Before that `PhotoSubmission` instance leaves the client, the HTTP library flattens it into a [wire format](#margin-note-wire-format):": {
+    "id": "wire-format",
+    "text": "This is the layout the server receives. Here, the caption and tags travel together as JSON, followed by the photo’s bytes."
+  },
+  "OpenAPI 3.2's `prefixEncoding` documents the exact media type expected for each [positional part](#margin-note-part-order) of the resulting `multipart/form-data` stream:": {
+    "id": "part-order",
+    "text": "Order matters here. The first rule in prefixEncoding describes the first part (JSON). The second describes the next part (a JPEG)."
+  },
+  "On the wire, the server never sees a `PhotoSubmission` class. It receives raw HTTP [boundaries and headers](#margin-note-multipart-labels) that must match the contract:": {
+    "id": "multipart-labels",
+    "text": "Boundary lines separate the parts. Each part’s headers tell the server its name and what kind of data follows."
+  },
+  "API integrations often break at this [serialization boundary](#margin-note-serialization-boundary) even when every property name and data type in the class is right. Accurate docs explain both the object schema and the wire format.": {
+    "id": "serialization-boundary",
+    "text": "The class allows a PNG, but this example expects a JPEG. A photo can pass the checks in your code and still fail the server’s checks."
+  },
   "An [empty diff](#margin-note-empty-diff) communicates that there are no changes. An unavailable diff communicates that the system cannot display the changes.": {
     "id": "empty-diff",
     "text": "A blank screen can mean two things. Either nothing changed, or the app couldn’t show you what changed."
