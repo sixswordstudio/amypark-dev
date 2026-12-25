@@ -1,0 +1,6 @@
+{
+  "An operation can be [idempotent](#margin-note-repeat) and make quite a dramatic change to the office on its first outing. Here’s a candidate.": {
+    "id": "repeat",
+    "text": "Ask twice and the intended result is the same as asking once. You can still get two entries in the log recording your visits."
+  }
+}
