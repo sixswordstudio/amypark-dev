@@ -1,0 +1,10 @@
+{
+  "Before anybody cancels the new server, I’d have a few questions about the [telemetry](#margin-note-telemetry). Here’s what I’d want back with every figure.": {
+    "id": "telemetry",
+    "text": "These are the observations the software sends home as it runs. A counter in an editor and one at the service can each see a different part of a day’s work."
+  },
+  "A [codemod](#margin-note-codemod) can recognize this old badge.": {
+    "id": "codemod",
+    "text": "The tool reads the structure of a program. It can pick out a particular component and change its arguments while leaving an anecdote about that component alone."
+  }
+}
