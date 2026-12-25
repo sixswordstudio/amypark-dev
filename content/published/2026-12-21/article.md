@@ -1,39 +1,60 @@
 ---
 status: published
 date: 2026-12-21
-title: Software that checks its own manual
-summary: Three releases from Drata, Redocly, and GitHub show verifiability by design across compliance, API discovery, OpenAPI 3.2 serialization, and docs-as-code review.
+title: The edits disappeared. There were too many of them.
+summary: A curious bug in a code review tool got fixed last week. It’s worth a closer look, especially now that AI agents are getting into the business of vouching for other people’s software.
 tags: ["API Design", "Developer Portals", "Governance", "Security", "Verification"]
-description: How technical documentation makes claims verifiable through compliance evidence, API discovery, OpenAPI serialization, and automated review.
-homepage_deck: A manual can be clear, precise, and out of date. This week’s Evidence Registry lab shows how to link a claim to the records readers can use to check whether it still holds.
-homepage_jumps: {"1-release-of-the-week-drata-ai-for-compliance": "Briefing", "this-weeks-programming-laboratory-the-evidence-registry": "Evidence Registry lab", "the-technical-writers-reading-desk": "Reading desk"}
-homepage_feature: this-weeks-programming-laboratory-the-evidence-registry
+description: A curious bug in a code review tool got fixed last week. It’s worth a closer look, especially now that AI agents are getting into the business of vouching for other people’s software.
+homepage_deck: A curious bug in a code review tool got fixed last week. It’s worth a closer look, especially now that AI agents are getting into the business of vouching for other people’s software.
+homepage_jumps: {"the-quarterly-ritual": "The audit", "the-90-minute-build": "Evidence Registry lab", "reading-desk": "Reading desk"}
+homepage_feature: the-90-minute-build
 ---
 
-Good documentation lets readers verify what software actually does. This week, three releases show that shift across compliance, APIs, and code review:
+Make enough changes to a document in Redocly and a peculiar thing used to happen. All the edits would disappear.
 
-* **Drata** launched [Drata AI for Compliance](https://drata.com/updates/drata-ai-for-compliance-is-now-in-open-beta) in open beta, adding agents that map regulatory rules to internal controls and gather audit evidence.
-* **Redocly** updated [Redocly Framework](https://redocly.com/docs/platform/changelog) with standardized, permission-aware API discovery and expanded OpenAPI 3.2 support.
-* **GitHub** made automated security, dependency, and license checks generally available in [Copilot code review](https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/).
+You could still open the file. Whatever you’d written was in there. But the window where a colleague would ordinarily see what you’d added in green and what you’d cut in red came up blank. As far as anyone looking at that window could tell, you’d done absolutely nothing to the place.
 
-This week's central concept is [**verifiability by design**](#margin-note-verifiability): building documentation systems in which important claims can be investigated, tested, and traced back to their supporting evidence.
+You’d actually done quite a lot. Quite possibly several thousand lines’ worth.
 
-## **1. Release of the week: Drata AI for Compliance**
+On Friday, [Redocly](https://redocly.com/docs/platform/changelog) fixed the bug. The company makes tools for teams that publish instructions for developers. Now the window tells you the comparison is too big to display.
 
-**December 16, 2026 · Open beta**
+I went looking through the rest of the week’s software releases with that little window in the back of my mind. By then I’d spent some time reading about a pair of AI agents that Drata had just turned loose on the paperwork companies collect for security audits. One of the agents comes back with a percentage.
 
-Drata released compliance agents in [open beta](https://drata.com/updates/drata-ai-for-compliance-is-now-in-open-beta) that automate framework mapping and evidence collection, alongside updates from [Drataverse NEXT](https://drata.com/blog/drataverse-next-announcements) on continuous vendor monitoring and machine-readable trust centres. Two features stand out:
+I got very interested in what was going to go next to that number.
 
-* **Agentic Framework Mapping:** Upload a regulatory framework or internal standard. The system matches its requirements to your existing security controls, attaches reasoning and a confidence score, and waits for a human to approve or reject each link.
-* **Agentic Evidence Collection:** The system pulls audit evidence from connected tools like AWS and GitHub, checks its relevance, and flags expired items for human review before auditors see them.
+## The quarterly ritual
 
-### **Why this is a database problem**
+Every three months, somebody at a software company gets a list of people who can do consequential things to the company’s computers. They go through the names and check whether everyone on the list still needs the access they’ve got.
 
-One internal security control—such as a quarterly access review—often satisfies rules across SOC 2, ISO 27001, and customer contracts at the same time. In database terms, this is a [**many-to-many relationship**](#margin-note-many-to-many):
+In an ideal world, this is when somebody discovers that a contractor who finished up in August can still get into production in December.
+
+The person doing the review gets the account closed. They record what happened, sign off on the review, and put the paperwork somewhere sensible.
+
+Then a customer sends over a security questionnaire.
+
+Does the company regularly review who has privileged access to its systems? Would it mind providing evidence? The people working on the company’s SOC 2 audit are interested in much the same thing. So is the team looking after ISO 27001, an international standard for managing information security. Somewhere in the sales department, there may be a signed contract spelling out exactly how often one particularly large customer expects this to happen.
+
+That quarterly review is about to have a very busy life.
+
+Drata makes software for companies that have to answer questions like these. On December 16, it opened [two AI tools](https://drata.com/updates/drata-ai-for-compliance-is-now-in-open-beta) to public beta. Give the first one a set of rules and it goes looking through the company’s existing security procedures for a match. It explains why it picked each one, gives the match a confidence score, and leaves it for a person to accept or reject.
+
+The second agent goes digging through connected services like GitHub and Amazon Web Services for records an auditor might want to see. It checks whether the material looks relevant and flags anything that’s gone stale.
+
+Say the first agent comes back 95 percent confident that our quarterly review matches a requirement in the customer’s contract.
+
+I’d love to sit in on the design meeting where somebody has to decide how much room to give that result on a dashboard. There’s a perfectly good reason to make the label quite long.
+
+> How confident are we that this procedure matches the rule? **95%**
+
+Shorten it to “Compliance” and suddenly we’ve got some excellent news for the sales department.
+
+We also have no idea whether anybody closed the contractor’s account.
+
+There’s a lovely bit of database design that comes in handy here. That one access review can do duty for half a dozen rules. Each rule might take several different procedures to satisfy. Draw a line between every pair that belongs together and pretty soon you’ve got a knitting project.
 
 ![A framework contains requirements, control mappings connect requirements to controls, and controls produce evidence](./assets/2026-12-21-framework-to-control-mapping.png)
 
-The link between a rule and a control deserves its own record (a junction table) because it holds the audit trail:
+In a relational database, you can give each of those lines a row of its own. This is how programmers handle what’s called a [many-to-many relationship](#margin-note-many-to-many). What I like about the arrangement is how much room there is on a line once you get it into a table.
 
 ```sql
 CREATE TABLE control_framework_mappings (
@@ -48,33 +69,109 @@ CREATE TABLE control_framework_mappings (
 );
 ```
 
-### **Confidence scores and compliance**
+Take the line connecting our access review to that customer’s contract. We can put the exact version of the contract there. We can keep the name of the person who read it, the reason they decided the review covered it, and a link to the signed record showing which accounts got closed.
 
-If an AI agent rates a control match at `95% confidence`, that number only measures how strongly the model believes two texts relate. It works as a triage signal for a human reviewer. Interface labels should reflect that exact boundary: `Mapping confidence: 95%` stays accurate, while `Compliance: 95%` overstates what the system actually proved.
+Now suppose the customer renegotiates in January. They want privileged accounts reviewed once a month.
 
-**In practice:** Teams treating compliance as a relational database keep the rationale, reviewer identity, and evidence link attached to every control match.
+Somebody’s going to have to go back and look at that line.
 
-## **2. Developer portals: Redocly adds standardized API discovery**
+## A sunset over Lake Ontario
 
-**December 17, 2026 · Redocly Framework 1.0.0**
+I have a photo I’d like to send to a server.
 
-[Redocly](https://redocly.com/docs/platform/changelog) added a default API catalog at `/.well-known/api-catalog`, following [RFC 9727](https://www.rfc-editor.org/rfc/rfc9727.html). The catalog lists every API description and reference page that a given visitor is allowed to see.
+For the purposes of this experiment, it’s a sunset over Lake Ontario. I’ve given it a caption and tagged it “oshawa” and “lake.” It’s a PNG.
 
-### **Why a standard address matters**
+Here’s the [class](#margin-note-oop-class) in our imaginary photo app that keeps all of that together. The app is written in TypeScript, which lets us spell out the kinds of values we’ll accept.
 
-Large organizations often run dozens of APIs across separate teams. Human developers can browse navigation menus to find them, but automated tools need a predictable address to query.
+```typescript
+class PhotoSubmission {
+  constructor(
+    public readonly caption: string,
+    public readonly tags: string[],
+    public readonly imageBytes: Uint8Array,
+    public readonly mimeType: "image/jpeg" | "image/png"
+  ) {}
 
-A standardized [discovery endpoint](#margin-note-api-discovery) establishes a known location at which software can obtain information about available APIs.
+  toMultipartParts(): [object, Uint8Array] {
+    return [
+      { caption: this.caption, tags: this.tags },
+      this.imageBytes
+    ];
+  }
+}
+```
 
-Redocly's catalog also adapts to who is asking. A public developer, an enterprise customer, and an internal engineer can hit the same endpoint and receive different lists:
+Every photo gets its own instance of PhotoSubmission. Mine has a few million bytes of Lake Ontario in it. Yours might have a dog. We both get to use the same little piece of code at the bottom that puts the caption and tags in one pile and the image bytes in another.
 
-| API | Public developer | Enterprise customer | Internal engineer |
-| :--- | :--- | :--- | :--- |
-| Authentication | Visible | Visible | Visible |
-| Enterprise reporting | Hidden | Visible | Visible |
-| Internal diagnostics | Hidden | Hidden | Visible |
+My photo passes every type check in that class.
 
-The catalog only handles discovery. Each underlying API still enforces its own server-side access controls. Under RFC 9727, a request to `/.well-known/api-catalog` returns an `application/linkset+json` document with the `https://www.rfc-editor.org/info/rfc9727` profile, linking each API anchor to its machine-readable specification (`service-desc`), health endpoint (`status`), and human documentation (`service-doc`):
+The server is going to turn it down.
+
+To see why, we have to catch the photo at a particularly interesting point in its travels. It’s just left the comfortable surroundings of the application that knows what a PhotoSubmission is. It’s about to arrive at a machine that’s never heard of one.
+
+![An application object is serialized into an HTTP request body that the server parses into validated application data](./assets/2026-12-21-http-request-serialization.png)
+
+Here’s the [wire format](#margin-note-wire-format) of a successful upload to our fictional service. I’ve spared you the actual contents of the photo.
+
+```http
+POST /photos HTTP/1.1
+Content-Type: multipart/form-data; boundary=---amypark
+
+-----amypark
+Content-Disposition: form-data; name="metadata"
+Content-Type: application/json
+
+{"caption":"Sunset over Lake Ontario","tags":["oshawa","lake"]}
+-----amypark
+Content-Disposition: form-data; name="file"; filename="sunset.jpg"
+Content-Type: image/jpeg
+
+<binary image bytes>
+-----amypark--
+```
+
+That’s somebody else’s sunset.
+
+Look at the filename. Look at the line underneath it. This particular service expects a JPEG.
+
+Our class is quite happy to take either kind of picture. And that little method at the bottom hands back exactly the bytes it received. At no point in our program has anyone volunteered to turn a PNG into a JPEG.
+
+You could change the filename to sunset.jpg and spend another half hour wondering why the upload still fails. The opening bytes of a PNG give the game away.
+
+The work of getting an object into a form that can travel over a network is called [serialization](#margin-note-serialization). In this case, the app and its HTTP library have to turn the caption and tags into JSON, label the two parts of the upload, put a dividing line between them, and send the whole arrangement off to the server.
+
+The [boundaries and headers](#margin-note-multipart-labels) do a fair bit of work for a handful of lines. Take away the blank line after the first set of headers and even the whereabouts of the caption become a matter of some debate.
+
+On December 17, [Redocly](https://redocly.com/docs/platform/changelog) shipped an update to its developer portal software with expanded support for [OpenAPI 3.2](https://learn.openapis.org/specification/media-types.html). OpenAPI gives the people running a service a way to write down what it expects in enough detail that a program can read the instructions too.
+
+One of the fields goes by the deeply unpromising name of prefixEncoding. It lets the person writing the specification describe each [part by position](#margin-note-part-order). Its companion, itemEncoding, lets them describe a rule to apply to each item in a sequence.
+
+Our photo service finally has somewhere to put “JSON first, JPEG second” where the tools building and testing the upload can find it.
+
+```yaml
+requestBody:
+  content:
+    multipart/form-data:
+      schema:
+        type: array
+        prefixItems:
+          - type: object
+          - type: string
+            format: binary
+      prefixEncoding:
+        - contentType: application/json
+        - contentType: image/jpeg
+```
+
+I’d put that little piece of the [specification](https://spec.openapis.org/oas/latest.html) beside the example in the [upload guide](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest_API/Using_FormData_Objects). I’d quite like the next person who comes along with a PNG to get home in time for dinner.
+
+Thanks to another addition in the same release, those tools have somewhere to go looking for the instructions. On a portal using Redocly’s new catalog, a program can start at this address.
+
+```text
+/.well-known/api-catalog
+```
+
+There’s an internet standard for that [discovery address](#margin-note-api-discovery). It’s called [RFC 9727](https://www.rfc-editor.org/rfc/rfc9727.html). Among the things a program can find in a catalog are links to a service’s technical specification, its health check, and the documentation written for the rest of us. Here’s a listing with the first two.
 
 ```json
 {
@@ -98,91 +195,35 @@ The catalog only handles discovery. Each underlying API still enforces its own s
 }
 ```
 
-**In practice:** Serving a permission-filtered catalog at a standard address lets automated tools discover available APIs without exposing private endpoints or weakening server-side authorization.
+I particularly like what happens if three people visit the same address. Here’s one way a company could arrange the listings.
 
-## **3. OpenAPI 3.2: Documenting how data travels**
+| API | Public developer | Enterprise customer | Internal engineer |
+| :--- | :--- | :--- | :--- |
+| Authentication | Visible | Visible | Visible |
+| Enterprise reporting | Hidden | Visible | Visible |
+| Internal diagnostics | Hidden | Hidden | Visible |
 
-Redocly's release also expands support for [OpenAPI 3.2](https://learn.openapis.org/specification/media-types.html), including `prefixEncoding` (encoding by item position) and `itemEncoding` (encoding applied to each item in a sequence). Both fields describe how structured data is [serialized](#margin-note-serialization) inside an HTTP request body.
+The services themselves still check credentials at the door. People do, after all, pass links around.
 
-### **From OOP model to wire format**
+## The person who added the diagram
 
-An application's in-memory object and the bytes it sends across a network are two different things. Inside your codebase, an [OOP class](#margin-note-oop-class) encapsulates related fields as a single typed unit:
+Let’s give our beleaguered photo app a troubleshooting page.
 
-```typescript
-class PhotoSubmission {
-  constructor(
-    public readonly caption: string,
-    public readonly tags: string[],
-    public readonly imageBytes: Uint8Array,
-    public readonly mimeType: "image/jpeg" | "image/png"
-  ) {}
+Somebody’s figured out why the uploads keep failing. They’ve drawn a diagram of the request, found a lovely piece of software that lets readers zoom in on it, and pasted in the command they used to get a successful response from the server.
 
-  toMultipartParts(): [object, Uint8Array] {
-    return [
-      { caption: this.caption, tags: this.tags },
-      this.imageBytes
-    ];
-  }
-}
-```
+In the process, they’ve added a collection of third-party software packages to the company website and published the key to their account.
 
-Before that `PhotoSubmission` instance leaves the client, the HTTP library flattens it into a [wire format](#margin-note-wire-format):
+I think about this every time I hear someone describe a change to a repository as “just docs.”
 
-![An application object is serialized into an HTTP request body that the server parses into validated application data](./assets/2026-12-21-http-request-serialization.png)
+GitHub is where a great many software teams keep their code and look over each other’s work. On December 15, the company made three checks generally available in [Copilot code review](https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/), its AI-assisted second pair of eyes.
 
-OpenAPI 3.2's `prefixEncoding` documents the exact media type expected for each [positional part](#margin-note-part-order) of the resulting `multipart/form-data` stream:
+One looks for credentials people have accidentally left in their work. It uses more than 500 recognizable patterns along with AI detection for the stranger-looking stuff. Another looks up new and updated software packages in GitHub’s database of known vulnerabilities. It can even tell you which version first shipped a fix. The third checks software licences.
 
-```yaml
-requestBody:
-  content:
-    multipart/form-data:
-      schema:
-        type: array
-        prefixItems:
-          - type: object
-          - type: string
-            format: binary
-      prefixEncoding:
-        - contentType: application/json
-        - contentType: image/jpeg
-```
+All three are off by default.
 
-On the wire, the server never sees a `PhotoSubmission` class. It receives raw HTTP [boundaries and headers](#margin-note-multipart-labels) that must match the contract:
+Switch them on under **Settings → Copilot → Code review** and Copilot can leave a comment on the proposed change. There’s still a small matter to settle before everybody goes home for the evening. Can the person who added the diagram publish the page while that comment is sitting there?
 
-```http
-POST /photos HTTP/1.1
-Content-Type: multipart/form-data; boundary=---amypark
-
------amypark
-Content-Disposition: form-data; name="metadata"
-Content-Type: application/json
-
-{"caption":"Sunset over Lake Ontario","tags":["oshawa","lake"]}
------amypark
-Content-Disposition: form-data; name="file"; filename="sunset.jpg"
-Content-Type: image/jpeg
-
-<binary image bytes>
------amypark--
-```
-
-API integrations often break at this [serialization boundary](#margin-note-serialization-boundary) even when every property name and data type in the class is right. Accurate docs explain both the object schema and the wire format.
-
-**In practice:** Inspecting raw HTTP payloads alongside the OOP model that produced them shows where a valid data schema still breaks during network transmission.
-
-Recommended reading: [OpenAPI Specification](https://spec.openapis.org/oas/latest.html) and [MDN: Using FormData objects](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest_API/Using_FormData_Objects).
-
-## **4. Docs-as-code: GitHub expands automated security review**
-
-**December 15, 2026 · Generally available**
-
-GitHub moved three [Copilot code review](https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/) checks to general availability: **Secret Protection AI Scan** (combining 500+ deterministic secret patterns with AI detection for unstructured credentials), **Dependency vulnerabilities** (checking added or updated packages against the GitHub Advisory Database and naming severity plus the first patched version), and **License compliance**. All three are off by default under **Settings → Copilot → Code review**.
-
-### **Why this matters for docs repos**
-
-A modern documentation repository is a full software project. It bundles React frontends, npm packages, Markdown parsers, and deployment scripts. Adding an interactive diagram library pulls in third-party dependencies, and pasting a troubleshooting snippet can accidentally leak an API key.
-
-GitHub's update separates detection from enforcement. Copilot flags risky dependencies, license issues, or exposed keys in pull request comments, leaving repository rulesets, required status checks, and open source license compliance policies to decide whether a merge proceeds. Modeled as a conceptual publication policy, that split looks like this:
+The answer lives elsewhere in the repository settings. That’s where the people who run the site decide which checks have to pass before a change can go through. Here’s how I’d sketch out the house rules for our photo guide.
 
 ```yaml
 publication_policy:
@@ -200,62 +241,73 @@ publication_policy:
     decision: require_correction
 ```
 
-**In practice:** Treating a docs repository with the same branch-protection and secret-scanning rules as application code catches leaked keys and risky packages before they ship to a live portal.
+Things get even more interesting when the person who added the diagram is a scheduled job.
 
-## **5. Workload identity: GitHub Apps can trust Actions workflows**
+On Friday, [GitHub](https://blog.github.com/changelog/) announced a way for GitHub Apps to accept proof of identity from an Actions workflow. Actions is the part of GitHub that runs jobs on a team’s behalf. Picture the job that might publish an edition of this newsletter. Once a week it wakes up, puts a Markdown file in a particular repository, and gets the website to rebuild.
 
-**December 18, 2026**
+You could give that job a copy of a writer’s long-lived access token. Now you’ve got a second copy of a fairly valuable secret to look after. And depending on the permissions attached to it, you may have given the newsletter the run of several other projects.
 
-GitHub's changelog records a new capability allowing GitHub Apps to trust Actions workflows as credentials.
+With [workload-based authentication](#margin-note-workload-authentication), the job can identify itself when it wakes up. The service can check which workflow is calling and issue permission to do a particular piece of work for a limited time.
 
-Source: [GitHub December changelog](https://blog.github.com/changelog/).
+I find it enormously appealing that a newsletter could have its own set of keys to the office. I’d be inclined to try them in a few doors before I went on holiday.
 
-This continues the movement toward [workload-based authentication](#margin-note-workload-authentication) rather than relying exclusively on persistent credentials distributed among automation environments.
+## A very bad time to be vague
 
-For documentation engineering, consider a scheduled workflow that generates a weekly briefing, commits a Markdown file, and triggers a website deployment.
+Last week brought a particularly good example of what happens when the instructions for updating software need an update.
 
-That workflow needs an identity authorized to perform a specific repository operation. It does not inherently need the broad permissions of the human who owns the repository.
+Redis is a database that keeps data close at hand in memory. Plenty of sites use it to save themselves a trip to a slower database every time somebody asks for the same information.
 
-The security design should establish:
+On December 17, [App Developer Magazine](https://appdevelopermagazine.com/redis-security-incident-prompts-key-rotation/) reported that Redis had replaced a package signing key following a security incident. People who’d installed Redis Open Source through the affected package repository needed to replace the old APT or RPM key before subsequent updates.
 
-- Which workload is requesting access.
-- Which repository and operations it may access.
-- How long the authorization remains valid.
-- How its actions are attributed and audited.
+That key is one of the things a Linux [package manager](#margin-note-package-manager) relies on to decide whether it can trust the software it’s about to install.
 
-The distinction becomes increasingly important when agents perform repository operations independently of the person who originally configured them.
+So imagine being the administrator who’s just read that there’s been a security incident. You go to get the latest software. The program in charge of fetching it has questions about the credentials of the people sending it over.
 
-For a weekly briefing, the publishing job needs permission to create or update Markdown in one repository. It can publish the issue without administrative access.
+Quite reasonable under the circumstances.
 
-**In practice:** GitHub Apps and GitHub Actions permissions define what a workflow may do. OpenID Connect and workload identity federation let a service verify which workflow is asking.
+The first thing I’d want to know from Redis is how to tell whether I’m in the group that needs to do something about the key. I might have installed the software a different way entirely. Then I’d want the current instructions for my installation and a way to check that the package manager trusts the right key when I’m finished.
 
-## **6. React and frontend engineering: an empty result is not an unavailable result**
+That’s a lot of important information to fit between the words “update” and “Redis.”
 
-**December 18, 2026 · Redocly platform fixes**
+It’s also why I’d send anyone dealing with an actual installation straight to Redis’s current advisory. An incident team can learn a fair bit between the time a weekly newsletter goes to press and the time somebody finds it through a search engine.
 
-Redocly corrected a defect in which pull requests displayed an empty diff when the actual file diff exceeded the display limit. The interface now explicitly communicates that the diff is too large to display.
+## Show me what you ran
 
-Other fixes addressed preview links pointing to unsuccessful deployments, missing explanations following disallowed sign-in methods, keyboard accessibility, and dark-mode readability.
+Two more things arrived in preview at GitHub last week. One lets people inspect [artifacts attached to a pull request](https://blog.github.com/changelog/). The other brings [interactive apps](https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/) into Copilot through the Model Context Protocol, which gives AI applications a common way to work with other tools and services.
 
-Source: [Redocly December 18 changelog](https://redocly.com/docs/platform/changelog).
+I have a fairly specific request for the AI agent that gets assigned our photo upload guide.
 
-How should a React component show the difference between an unchanged file and a comparison it couldn’t load?
+Send the PNG.
 
-An [empty diff](#margin-note-empty-diff) communicates that there are no changes. An unavailable diff communicates that the system cannot display the changes.
+I’d like to see the request that went out, the response that came back, and what happened when the agent tried again with a JPEG. I’d also quite like a look at the finished page on a phone. That diagram was expensive.
 
-If a reviewer sees an empty diff, they might reasonably conclude that nothing requires inspection. If the diff is unavailable because it exceeds a limit, the reviewer needs another way to investigate the proposed changes.
+A documentation team can already arrange for much of this to happen every time somebody proposes an edit. The same automated process that builds the website can run the examples, check the links, and attach the results to the proposed change. Developers call that series of jobs a [continuous integration pipeline](#margin-note-ci-pipeline).
 
-### **Model permitted states explicitly**
+There’s a small pleasure in opening a piece of technical writing for review and finding the results of an experiment waiting for you alongside it. You can disagree with the author’s interpretation and get straight down to the enjoyable business of figuring out what happened.
 
-One way to store the diff in React is to use a string:
+Which brings me back to that blank window.
+
+## Where the edits went
+
+Redocly calls the comparison between two versions of a file a [diff](#margin-note-empty-diff). Here’s a way to keep one in React, the library a lot of developers use to build the moving parts of a web page.
 
 ```
 const [diff, setDiff] = useState("");
 ```
 
-The problem is that the same empty string can stand for a pending request, an unchanged file, a failed request, or a diff too large to display.
+The pair of quotation marks gives the review window an empty string to start with while it waits for the server.
 
-A [discriminated union](#margin-note-discriminated-union) gives each state a name and specifies which fields belong to it:
+Now the request fails. What’s in the string?
+
+Still nothing.
+
+The request succeeds and the files are identical. Same string. The server reports that the comparison is too big to send. Unless somebody has made arrangements to store that information elsewhere, same string again.
+
+This is an experiment. Redocly’s changelog describes the bug and the fix. It leaves the company’s code out of it.
+
+By the time a writer gets around to deciding what the message on the screen should say, the information they need may already be gone.
+
+Here’s one way to keep it in TypeScript.
 
 ```
 type DiffState =
@@ -266,7 +318,7 @@ type DiffState =
   | { status: "error"; message: string };
 ```
 
-The React component can now handle each condition explicitly.
+It’s called a [discriminated union](#margin-note-discriminated-union). Each possible answer comes with its own little inventory of what the program has to work with. Here’s the [React component](https://react.dev/learn/conditional-rendering) opening the mail.
 
 ```
 function DiffViewer({ state }: { state: DiffState }) {
@@ -285,61 +337,21 @@ function DiffViewer({ state }: { state: DiffState }) {
 }
 ```
 
-The example focuses on how the interface represents each state. Fetching, retries, and alternate ways to retrieve the diff are separate concerns.
+A distinction that might once have lived in a technical writer’s style guide now lives in the programming language. [TypeScript](https://www.typescriptlang.org/docs/handbook/2/narrowing.html) can even catch a developer trying to read the contents of a comparison the application says it never received.
 
-The underlying principle extends far beyond code review. A trust center must distinguish missing evidence from failed evidence. A search interface must distinguish no matching results from a failed search. A permissions interface must distinguish denied access from an unavailable authorization service.
+I’d like to try that trick on a sentence in a manual.
 
-**In practice:** A useful test for the component is to give it two responses with no visible changes, one marked `unchanged` and one marked `too-large`. The messages should tell the reviewer which one needs a second look.
+## The 90-minute build
 
-Recommended reading: [TypeScript: Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html) and [React: Conditional Rendering](https://react.dev/learn/conditional-rendering).
+Somebody has deleted a workspace.
 
-## **7. Security incident documentation: the Redis signing-key example**
+The manual says they can get it back.
 
-**December 17, 2026 · Incident coverage**
+When was the last time anyone tried?
 
-App Developer Magazine reported that Redis's response to a security incident included replacing its package signing key. Users installing Redis Open Source through the affected package repository were instructed to replace the previous APT or RPM signing key before subsequent updates.
+I’ve been thinking about what it would take to put the answer within a click of that sentence. I’m calling the project the Evidence Registry. For a first pass, I’d give it four fictional claims about a piece of software and whatever paperwork we can scrounge up for each one.
 
-Source: [Redis Security Incident Prompts Key Rotation](https://appdevelopermagazine.com/redis-security-incident-prompts-key-rotation/).
-
-A package signing key establishes a relationship between a software distribution and a trusted publisher. When the relevant trust material changes, existing installations may need to update their configuration before they can continue verifying packages.
-
-The documentation challenge is considerable. An effective incident communication must identify affected installation methods, distinguish relevant environments, explain the required remediation, provide authoritative instructions, and establish how administrators can verify successful completion.
-
-A generic instruction to update Redis would be insufficient if the administrator first needs to update the trust configuration used by the package manager.
-
-An advisory needs to say which installations it covers. Different distribution channels can require different actions.
-
-**In practice:** Check the installation method against the current Redis advisory before following any key rotation instructions. The vendor’s guidance is the source for remediation steps.
-
-## **8. AI tooling: interactive MCP applications and review artifacts**
-
-GitHub's December changelog also records public previews of pull-request artifacts on December 15 and interactive MCP Apps in the Copilot application on December 16.
-
-References: [GitHub changelog](https://blog.github.com/changelog/) and [MCP Apps public preview](https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/).
-
-These developments point toward a richer relationship between automated work and the material humans inspect when reviewing that work.
-
-An agent can produce a textual explanation of a proposed documentation change. It can also potentially produce supporting artifacts: a rendered preview, test output, a structured comparison, or an interactive representation of relevant records.
-
-Those artifacts have different evidentiary properties.
-
-A screenshot demonstrates what a particular rendering looked like under particular conditions. A test report records the outcome of specific checks. A generated explanation interprets the significance of the available information.
-
-A reviewer benefits from understanding which kind of artifact they are examining and what it can establish.
-
-For documentation engineers, this suggests an opportunity to improve pull-request review packages. Instead of presenting reviewers with only a Markdown diff, a workflow could associate the change with rendered output, link-check results, example-test results, and evidence supporting altered technical claims.
-
-The goal is to make review more informative rather than merely more automated.
-
-**In practice:** A documentation team can use its [CI pipeline](#margin-note-ci-pipeline) to attach a Markdown validation report or test results to a pull request. Reviewers can then inspect the checks alongside the proposed edits.
-
-# **This week's programming laboratory: the Evidence Registry**
-
-The Evidence Registry brings the reporting into a single project. It uses a database to connect claims to records, TypeScript to evaluate those records, and React to display the results.
-
-The application maintains a collection of technical claims and records the evidence available to support them.
-
-For example:
+Here’s the state of affairs on Monday morning.
 
 | Claim                                   | Supporting evidence                | Status          |
 | --------------------------------------- | ---------------------------------- | --------------- |
@@ -348,23 +360,21 @@ For example:
 | Deleted workspaces can be restored      | No supporting record               | Unverified      |
 | API tokens expire after 90 days         | Configuration and integration test | Current         |
 
-All records in this example are fictional.
+Put all four sentences on the same page and try to decide whether you’d give the page a green checkmark. A single [Boolean](#margin-note-boolean) has a lot of explaining to do.
 
-## **Establish the data model**
+I’d like to give each sentence its own little patch of real estate in a PostgreSQL database. The evidence gets a table too. Then we get to borrow that trick from the people doing the security audit and give the connections between the two a table of their own. A fourth table keeps track of who reviewed those connections and what they decided.
 
 ![Evidence Registry schema linking claims and evidence through claim-evidence mappings that undergo review](./assets/2026-12-21-evidence-registry-data-model.png)
 
-[Open the full-size Evidence Registry data model](./assets/2026-12-21-evidence-registry-data-model.png)
+On Tuesday morning, an engineer comes through with a report from a successful workspace recovery. Things are looking up.
 
-The most important entity is `CLAIM_EVIDENCE`.
+We open the report. The team got all the files back. Nobody checked the comments or the sharing permissions.
 
-Evidence does not necessarily establish every claim to which it appears relevant. The [mapping](#margin-note-evidence-mapping) preserves the reasoning explaining why a particular artifact supports a particular assertion.
+Now we’ve got a pretty good record to attach to a sentence about recovering files. We’ve also got an interesting editorial decision to make about what a customer might reasonably expect to find inside a restored workspace.
 
-Review records then preserve the history of decisions about that relationship.
+I’d put the reviewer’s reasoning on the [record that connects the report to the sentence](#margin-note-evidence-mapping). I suspect the next person to work on that page will be glad of it.
 
-This is a more defensible model than attaching a single `verified` [Boolean](#margin-note-boolean) to every documentation page. A page can contain several claims, and those claims may have different evidence, review histories, and validity periods.
-
-## **Implement the evaluation function**
+There’s one part of the review I’m quite happy to hand over to the computer. Here’s the TypeScript for it.
 
 ```
 type EvidenceStatus =
@@ -400,11 +410,13 @@ function evaluateEvidence(
 }
 ```
 
-The function establishes the status of an individual evidence record under a simplified policy. It does not establish regulatory compliance or prove that the associated technical claim is true.
+My favourite test for this function takes place over lunch.
 
-A test can confirm that an expired record returns `expired`. Whether the record supports the claim is a separate review decision.
+Give it an approved record that expires at noon. At 11:59, the record comes back current. Run the same test at 12 and it comes back expired.
 
-## **A 90-minute development sprint**
+Nobody edited the page. Nobody pushed a software update. The writer could be halfway through a sandwich.
+
+Here’s how I’d spend the 90 minutes.
 
 | Time       | Action                                                                    |
 | ---------- | ------------------------------------------------------------------------- |
@@ -415,11 +427,13 @@ A test can confirm that an expired record returns `expired`. Whether the record 
 | 25 minutes | Build a React table showing claims and their evidence status.             |
 | 10 minutes | Write the README explaining the application's guarantees and limitations. |
 
-The first version keeps the data model and review rules independent of any AI model.
+I’d spend most of those last 10 minutes on the word “current.” In this little application it means someone approved the record and its expiry date is still ahead of us. The question of what came back when the engineer restored that workspace is still very much open.
 
-An agent could later propose evidence mappings while the application independently checks expiration, approval status, and access permissions.
+Later, we could give an AI agent a crack at finding the records. I’d be curious to see what it makes of the missing comments.
 
-# **The technical writer's reading desk**
+## Reading desk
+
+I’d start with the upload in the OpenAPI example and keep an eye on the order of those two parts. For the mystery of the 95 percent, I’d go straight to Drata’s description of what a reviewer gets to approve.
 
 | Priority | Resource                                                                                                                                                                         | What to investigate                                             |
 | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
@@ -430,16 +444,18 @@ An agent could later propose evidence mappings while the application independent
 | 5        | [TypeScript narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)                                                                     | Modelling mutually exclusive application states                 |
 | 6        | [Drataverse NEXT recap](https://drata.com/blog/drataverse-next-announcements)                                                                             | Continuous governance and agent-accessible trust infrastructure |
 
-# **The larger pattern: technical writing as evidence engineering**
+## Wednesday morning
 
-Across the last several editions, we have followed the emergence of proactive documentation maintenance, machine readership analytics, synchronized knowledge sources, and automated publication policies.
+There’s one more thing I’d like to try with the manual.
 
-This week adds another dimension: the systematic relationship between technical assertions and the evidence supporting them.
+Imagine the team has filled in the gaps in the recovery test. They’ve checked the files, the comments, and the permissions. Every night at 2 am, a machine deletes a test workspace, brings it back, and goes through the contents to see how it did.
 
-A technical writer investigating a claim often has to retrace earlier work. Where did the evidence come from, who reviewed it, and when does it need another look?
+For six months, it gets everything back.
 
-A database can retain the relationship between a claim and its supporting records. An API can expose those relationships to authorized consumers. A frontend can communicate uncertainty accurately. An automated workflow can identify expired evidence. An AI agent can propose interpretations for human review.
+Then one Wednesday morning the files come back and the comments are gone.
 
-These capabilities are particularly valuable in enterprise security and compliance, where an apparently minor documentation statement may influence procurement decisions, contractual expectations, or audit findings.
+At 9, a customer opens the manual. They’ve just deleted a workspace their team has been using for a year. There are decisions in those comment threads that nobody thought to write down anywhere else.
 
-**Verifiability by design** gives readers a way to follow that investigation. They can see what the evidence covers, where its limits are, and whether it still supports the claim.
+The last person to edit the page went on holiday two weeks ago.
+
+What does it say?
