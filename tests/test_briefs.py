@@ -147,8 +147,8 @@ class BriefBuildTests(unittest.TestCase):
         self.assertTrue(all(url.startswith("https://amypark.dev/") for url in urls))
         self.assertEqual(self.html("robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: https://amypark.dev/sitemap.xml\n")
 
-    def test_resume_and_knowledge_base_use_right_header_link(self):
-        self.kb.write_text('''''''''<header class="site-header">
+    def test_resume_in_primary_navigation_across_site(self):
+        self.kb.write_text('''<header class="site-header">
       <nav class="primary-nav">
         <a href="/">The Dev Brief</a>
         <a href="/projects">Projects</a>
@@ -158,16 +158,21 @@ class BriefBuildTests(unittest.TestCase):
       <div class="header-actions">
         <button id="theme-toggle" class="theme-btn" type="button">Dark</button>
       </div>
-    </header><main>Knowledge Base fixture</main>''''''''')
-        result = subprocess.run(
-            [sys.executable, str(ROOT / "scripts/build-briefs.py"),
-             "--source", str(self.source), "--public", str(self.public)],
-            capture_output=True, text=True,
-        )
-        self.assertEqual(result.returncode, 0, result.stderr)
-        for page in (self.html("index.html"), self.kb.read_text(), self.html("resume/index.html")):
-            header = page.split('<div class="header-actions">', 1)[1].split("</div>", 1)[0]
-            self.assertIn('href="/resume/" class="resume-link"', header)
+    </header><main>Knowledge Base fixture</main>''')
+        topic = self.kb.parent / "example/index.html"
+        topic.parent.mkdir()
+        topic.write_text(self.kb.read_text().replace('<a href="/resume">Résumé</a>', '')
+                         .replace('</button>', '</button><a href="/resume/" class="resume-link">Résumé</a>'))
+        self.run_build()
+        self.run_build()
+        for page in (self.html("index.html"), self.kb.read_text(), topic.read_text(), self.html("resume/index.html"),
+                     self.html("ideas/index.html"), self.html("briefs/index.html")):
+            header = page.split("</header>", 1)[0]
+            primary = header.split('<nav class="primary-nav"', 1)[1].split("</nav>", 1)[0]
+            self.assertEqual(header.count('href="/resume/"'), 1)
+            self.assertIn('href="/resume/"', primary)
+            self.assertLess(primary.index("Knowledge Base"), primary.index("Résumé"))
+            self.assertNotIn('href="/resume/"', header.split('<div class="header-actions">', 1)[1])
             self.assertNotIn('href="/projects', page)
             self.assertNotIn('href="/about', page)
         self.assertIn("<main>Knowledge Base fixture</main>", self.kb.read_text())
@@ -175,7 +180,7 @@ class BriefBuildTests(unittest.TestCase):
         self.assertFalse((self.public / "about/index.html").exists())
         resume = self.html("resume/index.html")
         self.assertIn('<h1 class="page-title">Amy Park</h1>', resume)
-        self.assertIn('class="resume-link" aria-current="page"', resume)
+        self.assertIn('href="/resume/" class="active" aria-current="page"', resume)
         self.assertIn('class="resume-columns"', resume)
         self.assertIn('<details class="resume-contents">', resume)
         self.assertIn('<summary>On this page</summary>', resume)

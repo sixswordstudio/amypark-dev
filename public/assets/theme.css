@@ -29,8 +29,8 @@
 .header-inner { padding-inline: clamp(1.25rem, 4vw, 4rem); }
 .wordmark { font-size: 1.36rem; letter-spacing: -.04em; }
 .primary-nav { gap: clamp(1rem, 2.5vw, 2.5rem); }
-.primary-nav a, .resume-link { font-size: .91rem; color: var(--ink-muted); }
-.primary-nav a:hover, .resume-link:hover { color: var(--accent); }
+.primary-nav a { font-size: .91rem; color: var(--ink-muted); }
+.primary-nav a:hover { color: var(--accent); }
 .primary-nav a.active { border-bottom-color: var(--accent); }
 .search-trigger, .theme-btn { min-height: 34px; border-radius: 5px; }
 .theme-btn { min-width: 3.55rem; }

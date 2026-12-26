@@ -31,7 +31,12 @@ BRIEF_SEARCH_DESCRIPTION = (
 )
 KB_PATH = "/KnowledgeBase/Programming"
 RESUME_PATH = "/resume/"
-SITE_NAV = (("brief", "/briefs/", "The Dev Brief"), ("ideas", "/ideas/", "Ideas"), ("kb", f"{KB_PATH}/", "Knowledge Base"))
+SITE_NAV = (
+    ("brief", "/briefs/", "The Dev Brief"),
+    ("ideas", "/ideas/", "Ideas"),
+    ("kb", f"{KB_PATH}/", "Knowledge Base"),
+    ("resume", RESUME_PATH, "Résumé"),
+)
 SEARCH_LABEL = '<span class="search-label">Search concepts…</span><span class="search-label-short">Search</span>'
 SVG_NS = "{http://www.w3.org/2000/svg}"
 SVG_TAGS = set("svg g defs title desc path rect circle ellipse line polyline polygon text tspan "
@@ -500,6 +505,19 @@ def navigation_link(href, label, css, *, active=False, current=False):
     return f'<a href="{href}"{classes}{state}>{label}</a>'
 
 
+def primary_navigation(section):
+    active = "brief" if section in ("home", "issue", "archive") else section
+    if section == "idea":
+        active = "ideas"
+    if section == "topic":
+        active = "kb"
+    return "".join(
+        navigation_link(href, label, "", active=key == active,
+                        current=(section == "home" and key == "brief") or section == key)
+        for key, href, label in SITE_NAV
+    )
+
+
 def render_sidebar(catalog, section, selected):
     if section in ("resume", "map", "ideas", "idea"):
         return '<aside id="kb-sidebar" class="sidebar resume-sidebar" aria-label="Site navigation"></aside>'
@@ -530,12 +548,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
     if structured_data:
         payload = json.dumps(structured_data).replace("<", "\\u003c")
         canonical_link += f'\n  <script type="application/ld+json">{payload}</script>'
-    active = "brief" if section in ("home", "issue", "archive") else section
-    if section == "idea":
-        active = "ideas"
-    nav = "".join(navigation_link(href, label, "", active=key == active,
-                                  current=(section == "home" and key == "brief") or section == key)
-                  for key, href, label in SITE_NAV)
+    nav = primary_navigation(section)
     resume = section == "resume"
     banner = ""
     if section == "home":
@@ -547,7 +560,6 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
         "idea": "ideas-site",
         "ideas": "ideas-site ideas-index-site",
     }.get(section, "")
-    resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link", current=resume)
     note_script = '<script src="/assets/margin-notes.js?v=3" defer></script>' if margin_notes else ""
     resume_assets = """<link rel="stylesheet" href="/assets/resume.css?v=5">
   <script src="/assets/resume.js?v=6" defer></script>""" if resume else ""
@@ -585,7 +597,6 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
           <span class="kbd">⌘K</span>
         </button>
         <button id="theme-toggle" class="theme-btn" type="button">Light</button>
-        {resume_link}
       </div>
     </div>
   </header>
@@ -739,7 +750,7 @@ def write(path, content):
     path.write_text(content, encoding="utf-8")
 
 
-SHARED_STYLE = '<link rel="stylesheet" href="/assets/theme.css?v=2">'
+SHARED_STYLE = '<link rel="stylesheet" href="/assets/theme.css?v=3">'
 
 
 THEME_INIT = """<script>
@@ -752,7 +763,9 @@ THEME_INIT = """<script>
 def refresh_knowledge_base_header(public):
     """Apply site navigation and theme defaults to current and freshly exported KB pages."""
     knowledge_base = public / KB_PATH.lstrip("/")
-    resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link")
+    root = knowledge_base / "index.html"
+    topic_nav = primary_navigation("topic")
+    root_nav = primary_navigation("kb")
     for path in knowledge_base.rglob("*.html"):
         html = path.read_text(encoding="utf-8")
         header, separator, content = html.partition("</header>")
@@ -763,23 +776,20 @@ def refresh_knowledge_base_header(public):
             header = header.replace('<html ', '<html data-theme="dark" ', 1)
             header = header.replace('<title>', THEME_INIT + '\n  <title>', 1)
         header = header.replace('theme-btn" type="button">Dark</button>', 'theme-btn" type="button">Light</button>')
-        if 'href="/ideas/"' not in header and '<nav class="primary-nav"' in header:
-            brief_link = '<a href="/">The Dev Brief</a>'
-            header = header.replace(brief_link, brief_link + '\n        <a href="/ideas/">Ideas</a>', 1)
-        header = header.replace('<a href="/">The Dev Brief</a>', '<a href="/briefs/">The Dev Brief</a>')
+        nav = root_nav if path == root else topic_nav
+        header = re.sub(r'(<nav class="primary-nav"[^>]*>).*?</nav>',
+                        lambda match: f"{match[1]}\n        {nav}\n      </nav>",
+                        header, count=1, flags=re.S)
+        header = header.replace('<a href="/resume/" class="resume-link">Résumé</a>', "")
         header = header.replace(f'<a class="wordmark" href="{KB_PATH}/">', '<a class="wordmark" href="/">')
         content = content.replace('/assets/kb.js"', '/assets/kb.js?v=dark-default"')
         if old_resume in header:
-            for link in ('<a href="/projects">Projects</a>', '<a href="/about">About</a>', old_resume):
-                header = header.replace(f"        {link}\n", "")
-            theme = '<button id="theme-toggle" class="theme-btn" type="button">Light</button>'
-            header = header.replace(theme, f"{theme}\n        {resume_link}", 1)
             header = header.replace('<span>Search concepts…</span>', SEARCH_LABEL, 1)
             header = header.replace('id="search-trigger" class="search-trigger" type="button"',
                                     'id="search-trigger" class="search-trigger" type="button" aria-label="Search Knowledge Base"',
                                     1)
             header = header.replace(f'{KB_PATH}/assets/kb.css"', f'{KB_PATH}/assets/kb.css?v=neutral-nav"', 1)
-        if path == knowledge_base / "index.html":
+        if path == root:
             # The export supplies its own heading and breadcrumb above the topic counts.
             content, replaced = re.subn(
                 r'(<main\b[^>]*>)\s*<div class="breadcrumbs">.*?</div>\s*<h1 class="page-title">[^<]*</h1>',
@@ -788,7 +798,7 @@ def refresh_knowledge_base_header(public):
             if replaced:
                 banner = masthead("Knowledge Base", "Programming", "knowledge-base.webp", section=True)
                 content = f"\n{banner}{content}"
-        header = header.replace("/assets/theme.css?v=1", "/assets/theme.css?v=2")
+        header = re.sub(r'<link rel="stylesheet" href="/assets/theme[.]css[?]v=[0-9]+">', SHARED_STYLE, header)
         if "/assets/theme.css" not in header:
             header = header.replace("</head>", SHARED_STYLE + "\n</head>", 1)
         if header + separator + content != html:
