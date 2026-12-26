@@ -7,7 +7,7 @@ import argparse
 from dataclasses import dataclass
 from datetime import date, datetime, time, timezone
 from email.utils import format_datetime
-from html import escape
+from html import escape, unescape
 import json
 from pathlib import Path
 import re
@@ -31,7 +31,7 @@ BRIEF_SEARCH_DESCRIPTION = (
 )
 KB_PATH = "/KnowledgeBase/Programming"
 RESUME_PATH = "/resume/"
-SITE_NAV = (("brief", "/", "The Dev Brief"), ("kb", f"{KB_PATH}/", "Knowledge Base"))
+SITE_NAV = (("brief", "/", "The Dev Brief"), ("ideas", "/ideas/", "Ideas"), ("kb", f"{KB_PATH}/", "Knowledge Base"))
 SEARCH_LABEL = '<span class="search-label">Search concepts…</span><span class="search-label-short">Search</span>'
 SVG_NS = "{http://www.w3.org/2000/svg}"
 SVG_TAGS = set("svg g defs title desc path rect circle ellipse line polyline polygon text tspan "
@@ -61,10 +61,11 @@ class Article:
     homepage_deck: str
     homepage_jumps: dict[str, str]
     homepage_feature: str
+    section: str
 
     @property
     def url(self):
-        return f"/briefs/{self.slug}/"
+        return f"/{self.section}/{self.slug}/"
 
 
 class ArticleCatalog:
@@ -96,7 +97,7 @@ def tag_slug(tag):
     return re.sub(r"[^a-z0-9]+", "-", tag.casefold()).strip("-")
 
 
-def read_article(path):
+def read_article(path, section):
     text = path.read_text(encoding="utf-8-sig")
     if not text.startswith("---\n"):
         return None
@@ -111,6 +112,8 @@ def read_article(path):
         fields[key] = value.strip()
     if fields.get("status") != "published":
         return None
+    if section == "ideas":
+        fields.setdefault("tags", '["Ideas"]')
     required = {"status", "date", "title", "summary", "tags"}
     optional = {"description", "homepage_deck", "homepage_jumps", "homepage_feature"}
     if not required <= fields.keys() or fields.keys() - required - optional:
@@ -145,10 +148,10 @@ def read_article(path):
 
     return Article(path.parent.name, fields["title"], published, fields["summary"], tuple(tags),
                    body, path, fields.get("description") or fields["summary"], margin_notes,
-                   fields.get("homepage_deck", ""), jumps, feature)
+                   fields.get("homepage_deck", ""), jumps, feature, section)
 
 
-def load_articles(source):
+def load_articles(source, section="briefs"):
     if source.is_symlink():
         raise ValueError(f"Use a real directory for {source}")
     articles = {}
@@ -162,7 +165,7 @@ def load_articles(source):
         if not path.is_file():
             continue
         try:
-            article = read_article(path)
+            article = read_article(path, section)
             if article is None:
                 continue
             if article.slug in {"tags", "assets"}:
@@ -223,7 +226,7 @@ def render_body(article, catalog, output, public, domain):
                 raise ValueError(f"Use a reviewed article asset for {target!r}")
             return target
         asset = re.fullmatch(rf"(?:\./)?assets/({IMAGE_FILE})", path, re.I)
-        other = re.fullmatch(rf"(?:\.\./|/briefs/)({SLUG})(?:/(?:article\.md|index\.html)?)?", path)
+        other = re.fullmatch(rf"(?:\.\./|/{article.section}/)({SLUG})(?:/(?:article\.md|index\.html)?)?", path)
         if asset and not url.netloc:
             name = asset[1]
             source = article.source.parent / "assets" / name
@@ -245,7 +248,7 @@ def render_body(article, catalog, output, public, domain):
             if target_article is None:
                 return None
             resolved = target_article.url
-        elif path in {"/", "/briefs/", "/briefs"}:
+        elif path in {"/", "/briefs/", "/briefs", "/ideas/", "/ideas", "/resume/", "/site-map/"}:
             resolved = path.rstrip("/") + "/"
         elif re.fullmatch(r"/KnowledgeBase/Programming/(?:[\w.-]+/)*", path) and not any(
             segment in {".", ".."} for segment in path.split("/")
@@ -263,7 +266,7 @@ def render_body(article, catalog, output, public, domain):
     except (ValueError, ElementTree.ParseError) as exc:
         raise ValueError(f"{article.source}: {exc}") from exc
     intro = f"<p>{escape(article.summary)}</p>"
-    if body.startswith(intro + "\n"):
+    if article.section == "briefs" and body.startswith(intro + "\n"):
         body = body.removeprefix(intro + "\n")
     return body
 
@@ -499,6 +502,12 @@ def navigation_link(href, label, css, *, active=False, current=False):
 def render_sidebar(catalog, section, selected):
     if section == "resume":
         return '<aside id="kb-sidebar" class="sidebar resume-sidebar" aria-label="Site navigation"></aside>'
+    if section in ("ideas", "idea", "map"):
+        return f'''<aside id="kb-sidebar" class="sidebar" aria-label="Site navigation">
+          <div class="sidebar-eyebrow">Amy Park</div>
+          {navigation_link("/ideas/", "Ideas", "sidebar-home", active=section != "map", current=section == "ideas")}
+          {navigation_link("/site-map/", "Site map", "sidebar-home", active=section == "map", current=section == "map")}
+        </aside>'''
     links = []
     for href, label, active in (("/", "Latest issue", section == "home"),
                                 ("/briefs/", "All issues", section == "archive" and not selected)):
@@ -516,6 +525,7 @@ def render_sidebar(catalog, section, selected):
       <div class="sidebar-eyebrow brief-topics-heading">Browse by tag</div>
       {topics}
       <a class="sidebar-home brief-rss" href="/briefs/feed.xml">RSS feed</a>
+      <a class="sidebar-home" href="/site-map/">Site map</a>
     </aside>'''
 
 
@@ -526,6 +536,8 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
         payload = json.dumps(structured_data).replace("<", "\\u003c")
         canonical_link += f'\n  <script type="application/ld+json">{payload}</script>'
     active = "brief" if section in ("home", "issue", "archive") else section
+    if section == "idea":
+        active = "ideas"
     nav = "".join(navigation_link(href, label, "", active=key == active,
                                   current=(section == "home" and key == "brief") or section == key)
                   for key, href, label in SITE_NAV)
@@ -536,17 +548,18 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
   <script src="/assets/resume.js?v=6" defer></script>""" if resume else ""
     rail = '<aside class="right-rail" aria-hidden="true"></aside>'
     return f'''<!doctype html>
-<html lang="en" data-base-path="{KB_PATH}">
+<html lang="en" data-base-path="{KB_PATH}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {THEME_INIT}
   <title>{escape(title)} | {escape(title_suffix)}</title>
   <meta name="description" content="{escape(description)}">
   {canonical_link}
   <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=neutral-nav">
-  <link rel="stylesheet" href="/assets/site.css?v=14">
+  <link rel="stylesheet" href="/assets/site.css?v=15">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
-  <script src="{KB_PATH}/assets/kb.js?v=portfolio" defer></script>
+  <script src="{KB_PATH}/assets/kb.js?v=dark-default" defer></script>
   {note_script}{resume_assets}
 </head>
 <body class="brief-site{" resume-site" if resume else ""}">
@@ -565,7 +578,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
           {SEARCH_LABEL}
           <span class="kbd">⌘K</span>
         </button>
-        <button id="theme-toggle" class="theme-btn" type="button">Dark</button>
+        <button id="theme-toggle" class="theme-btn" type="button">Light</button>
         {resume_link}
       </div>
     </div>
@@ -719,34 +732,125 @@ def write(path, content):
     path.write_text(content, encoding="utf-8")
 
 
+THEME_INIT = """<script>
+    try {
+      if (localStorage.getItem('kb-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>"""
+
+
 def refresh_knowledge_base_header(public):
-    """Update the shared links in the exported Knowledge Base without touching its content."""
+    """Apply site navigation and theme defaults to current and freshly exported KB pages."""
     knowledge_base = public / KB_PATH.lstrip("/")
     resume_link = navigation_link(RESUME_PATH, "Résumé", "resume-link")
     for path in knowledge_base.rglob("*.html"):
         html = path.read_text(encoding="utf-8")
         header, separator, content = html.partition("</header>")
         old_resume = '<a href="/resume">Résumé</a>'
-        if not separator or old_resume not in header:
+        if not separator:
             continue
-        for link in ('<a href="/projects">Projects</a>', '<a href="/about">About</a>', old_resume):
-            header = header.replace(f"        {link}\n", "")
-        theme = '<button id="theme-toggle" class="theme-btn" type="button">Dark</button>'
-        header = header.replace(theme, f"{theme}\n        {resume_link}", 1)
-        header = header.replace('<span>Search concepts…</span>', SEARCH_LABEL, 1)
-        header = header.replace('id="search-trigger" class="search-trigger" type="button"',
-                                'id="search-trigger" class="search-trigger" type="button" aria-label="Search Knowledge Base"',
-                                1)
-        header = header.replace(f'{KB_PATH}/assets/kb.css"', f'{KB_PATH}/assets/kb.css?v=neutral-nav"', 1)
-        write(path, header + separator + content)
+        if 'data-theme=' not in header:
+            header = header.replace('<html ', '<html data-theme="dark" ', 1)
+            header = header.replace('<title>', THEME_INIT + '\n  <title>', 1)
+        header = header.replace('theme-btn" type="button">Dark</button>', 'theme-btn" type="button">Light</button>')
+        if 'href="/ideas/"' not in header and '<nav class="primary-nav"' in header:
+            brief_link = '<a href="/">The Dev Brief</a>'
+            header = header.replace(brief_link, brief_link + '\n        <a href="/ideas/">Ideas</a>', 1)
+        content = content.replace('/assets/kb.js"', '/assets/kb.js?v=dark-default"')
+        if old_resume in header:
+            for link in ('<a href="/projects">Projects</a>', '<a href="/about">About</a>', old_resume):
+                header = header.replace(f"        {link}\n", "")
+            theme = '<button id="theme-toggle" class="theme-btn" type="button">Light</button>'
+            header = header.replace(theme, f"{theme}\n        {resume_link}", 1)
+            header = header.replace('<span>Search concepts…</span>', SEARCH_LABEL, 1)
+            header = header.replace('id="search-trigger" class="search-trigger" type="button"',
+                                    'id="search-trigger" class="search-trigger" type="button" aria-label="Search Knowledge Base"',
+                                    1)
+            header = header.replace(f'{KB_PATH}/assets/kb.css"', f'{KB_PATH}/assets/kb.css?v=neutral-nav"', 1)
+        if header + separator + content != html:
+            write(path, header + separator + content)
+
+    script = knowledge_base / "assets/kb.js"
+    if script.exists():
+        js = script.read_text(encoding="utf-8")
+        start = js.find("  const saved = localStorage.getItem('kb-theme');")
+        if start >= 0:
+            js = js[:start] + js[js.index("  const themeBtn", start):]
+        js = js.replace("      localStorage.setItem('kb-theme', next);",
+                        "      try { localStorage.setItem('kb-theme', next); } catch {}")
+        write(script, js)
+
+
+def build_ideas(catalog, stage, public, domain, origin):
+    rows = []
+    for idea in catalog.ordered:
+        folder = stage / "ideas" / idea.slug
+        folder.mkdir(parents=True)
+        prose = render_body(idea, catalog, folder, public, domain)
+        body = f'''<article>
+          <div class="breadcrumbs"><a href="/ideas/">Ideas</a></div>
+          <h1 class="page-title">{escape(idea.title)}</h1>
+          <div class="page-meta">{date_label(idea)}</div>
+          <div class="prose">{prose}</div>
+          <footer class="issue-footer"><a href="/ideas/">All ideas</a></footer>
+        </article>'''
+        write(folder / "index.html", page(idea.title, idea.description, "idea", body, catalog,
+                                          canonical=origin + idea.url))
+        rows.append(f'''<li class="archive-item">
+          {date_label(idea)}
+          <h2><a href="{idea.url}">{escape(idea.title)}</a></h2>
+          <p>{escape(idea.summary)}</p>
+        </li>''')
+
+    description = "Blog snippets, prose and images by Amy Park."
+    listing = ('<ol class="archive-items">' + "".join(rows) + "</ol>" if rows else
+               '<p class="empty">No posts yet. '
+               '<a href="/briefs/">Read The Dev Brief</a></p>')
+    body = f'''<h1 class="page-title">Ideas</h1>
+      <p class="issue-deck">{description}</p>{listing}'''
+    write(stage / "ideas/index.html", page("Ideas", description, "ideas", body, catalog,
+                                           canonical=origin + "/ideas/"))
+    write(stage / "ideas" / MANAGED, "")
+
+
+def site_map(briefs, ideas, origin, public):
+    def links(items):
+        return "<ul>" + "".join(f'<li><a href="{url}">{escape(label)}</a></li>'
+                                 for url, label in items) + "</ul>"
+
+    body = '<h1 class="page-title">Site map</h1><div class="prose">'
+    body += links([("/", "The Dev Brief"), ("/briefs/", "All issues"), ("/ideas/", "Ideas"),
+                   (KB_PATH + "/", "Knowledge Base"), (RESUME_PATH, "Résumé")])
+    if ideas.ordered:
+        body += "<h2>Ideas</h2>" + links((idea.url, idea.title) for idea in ideas.ordered)
+    if briefs.ordered:
+        body += "<h2>The Dev Brief</h2>" + links((issue.url, issue.title) for issue in briefs.ordered)
+        body += "<h2>Tags</h2>" + links((f"/briefs/tags/{tag_slug(tag)}/", tag) for tag in briefs.tags)
+    topics = []
+    for index in sorted((public / KB_PATH.lstrip("/")).glob("*/index.html")):
+        title = re.search(r"<title>(.*?)</title>", index.read_text(encoding="utf-8"))
+        if title:
+            topics.append((f"{KB_PATH}/{index.parent.name}/", unescape(title[1].split(" · ")[0])))
+    if topics:
+        body += "<h2>Knowledge Base</h2>" + links(topics)
+    body += '</div>'
+    return page("Site map", "Browse Amy Park’s writing, programming reference and résumé.",
+                "map", body, briefs, canonical=origin + "/site-map/")
 
 
 def build(source, public):
     briefs = public / "briefs"
-    if public.is_symlink() or briefs.is_symlink() or (
-        briefs.exists() and not (briefs / MANAGED).is_file()
-    ):
-        raise ValueError("Archive any existing public/briefs tree before generating it")
+    ideas = public / "ideas"
+    idea_source = source.parent / "ideas"
+    ideas_catalog = ArticleCatalog(load_articles(idea_source, "ideas") if idea_source.exists() else {})
+    for directory in (briefs, ideas):
+        if public.is_symlink() or directory.is_symlink() or (
+            directory.exists() and not (directory / MANAGED).is_file()
+        ):
+            raise ValueError(f"Archive any existing public/{directory.name} tree before generating it")
+    map_index = public / "site-map/index.html"
+    if map_index.parent.is_symlink() or map_index.is_symlink():
+        raise ValueError("Use a real directory for the site map")
     cname = public / "CNAME"
     domain = cname.read_text().strip() if cname.is_file() else "amypark.dev"
     if not re.fullmatch(r"[a-z0-9.-]+", domain):
@@ -762,6 +866,8 @@ def build(source, public):
         person_id = f"{resume_url}#amy-park"
         author = {"@type": "Person", "@id": person_id, "name": resume.content["title"], "url": resume_url}
 
+        build_ideas(ideas_catalog, stage, public, domain, canonical_origin)
+        write(stage / "site-map/index.html", site_map(catalog, ideas_catalog, canonical_origin, public))
         latest_body = ""
         for article in catalog.ordered:
             folder = stage / "briefs" / article.slug
@@ -786,14 +892,18 @@ def build(source, public):
                    canonical=resume_url,
                    structured_data=resume.structured_data(resume_url, person_id)))
 
-        if briefs.exists():
-            briefs.rename(stage / "previous")
-        try:
-            (stage / "briefs").rename(briefs)
-        except OSError:
-            if (stage / "previous").exists():
-                (stage / "previous").rename(briefs)
-            raise
+        for directory in (briefs, ideas):
+            previous = stage / f"previous-{directory.name}"
+            if directory.exists():
+                directory.rename(previous)
+            try:
+                (stage / directory.name).rename(directory)
+            except OSError:
+                if previous.exists():
+                    previous.rename(directory)
+                raise
+        map_index.parent.mkdir(exist_ok=True)
+        (stage / "site-map/index.html").replace(map_index)
         (stage / "index.html").replace(public / "index.html")
         destination = public / "resume"
         destination.mkdir(exist_ok=True)
@@ -801,6 +911,7 @@ def build(source, public):
         refresh_knowledge_base_header(public)
         knowledge_pages = update_knowledge_metadata(public, public / KB_PATH.lstrip("/"), canonical_origin)
         published_pages = [public / "index.html", destination / "index.html", *briefs.rglob("index.html"),
+                           map_index, *ideas.rglob("index.html"),
                            *knowledge_pages]
         write_discovery_files(public, canonical_origin, published_pages)
     return len(catalog.ordered)

@@ -83,8 +83,8 @@
 .tag-list a { display: block; padding: .18rem .65rem; border-radius: 999px; background: var(--surface); font-size: .8rem; }
 .archive-items { padding: 0; margin: 0; list-style: none; }
 .archive-item { padding: 1rem 0; border-bottom: 1px solid var(--border); }
-.archive-item h3 { margin: .2rem 0; font: 400 1.3rem/1.25 var(--font-serif); }
-.archive-item h3 a { color: var(--ink); }
+.archive-item :is(h2, h3) { margin: .2rem 0; font: 400 1.3rem/1.25 var(--font-serif); }
+.archive-item :is(h2, h3) a { color: var(--ink); }
 .archive-item p { margin: 0 0 .65rem; color: var(--ink-muted); }
 .archive-item time { color: var(--ink-muted); font-size: .8rem; }
 .issue-footer { margin-top: 2rem; }

@@ -51,6 +51,28 @@ class BriefBuildTests(unittest.TestCase):
     def html(self, relative):
         return (self.public / relative).read_text(encoding="utf-8")
 
+    def test_ideas_with_images_and_drafts(self):
+        folder = self.source.parent / "ideas" / "rain"
+        folder.mkdir(parents=True)
+        article = folder / "article.md"
+        article.write_text("---\nstatus: published\ndate: 2026-04-15\ntitle: Rain & light\n"
+                           "summary: The rain fell.\n---\nThe rain fell.\n\n![Rain](assets/rain.svg)\n")
+        self.diagram(article, "rain.svg")
+        self.build()
+        self.assertIn('href="/ideas/"', self.html("index.html"))
+        self.assertIn('href="/ideas/rain/"', self.html("ideas/index.html"))
+        self.assertIn('Rain &amp; light', self.html("site-map/index.html"))
+        self.assertIn('https://amypark.dev/ideas/rain/', self.html("sitemap.xml"))
+        self.assertNotIn('Rain &amp; light', self.html("briefs/index.html"))
+        post = self.html("ideas/rain/index.html")
+        self.assertIn('<p>The rain fell.</p>', post)
+        self.assertIn('src="/ideas/rain/assets/rain.svg"', post)
+        self.assertEqual(self.html("ideas/rain/assets/rain.svg"), SVG)
+        article.write_text(article.read_text().replace("status: published", "status: draft"))
+        self.build()
+        self.assertFalse((self.public / "ideas/rain").exists())
+        self.assertNotIn("/ideas/rain/", self.html("sitemap.xml"))
+
     def test_empty_site_and_unpublished_issues(self):
         self.issue("case-mismatch", "PRIVATE_STATUS_FIXTURE", status="Published")
         unmarked = self.issue("missing-status", "PRIVATE_MISSING_STATUS")
