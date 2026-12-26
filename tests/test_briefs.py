@@ -51,6 +51,20 @@ class BriefBuildTests(unittest.TestCase):
     def html(self, relative):
         return (self.public / relative).read_text(encoding="utf-8")
 
+    def test_personal_directory_and_publication_routes(self):
+        self.issue("news", "This is the full issue text.")
+        self.build()
+        home = self.html("index.html")
+        self.assertIn("<h1>Amy Park</h1>", home)
+        self.assertIn('rel="canonical" href="https://amypark.dev/"', home)
+        self.assertIn('href="/briefs/news/"', home)
+        self.assertNotIn("This is the full issue text.", home)
+        self.assertIn("This is the full issue text.", self.html("briefs/index.html"))
+        self.assertIn('href="/briefs/archive/"', home)
+        self.assertIn('href="/briefs/news/"', self.html("briefs/archive/index.html"))
+        self.assertIn('content="0;url=/"', self.html("site-map/index.html"))
+        self.assertNotIn("/site-map/", self.html("sitemap.xml"))
+
     def test_ideas_with_images_and_drafts(self):
         folder = self.source.parent / "ideas" / "rain"
         folder.mkdir(parents=True)
@@ -61,7 +75,7 @@ class BriefBuildTests(unittest.TestCase):
         self.build()
         self.assertIn('href="/ideas/"', self.html("index.html"))
         self.assertIn('href="/ideas/rain/"', self.html("ideas/index.html"))
-        self.assertIn('Rain &amp; light', self.html("site-map/index.html"))
+        self.assertIn('Rain &amp; light', self.html("index.html"))
         self.assertIn('https://amypark.dev/ideas/rain/', self.html("sitemap.xml"))
         self.assertNotIn('Rain &amp; light', self.html("briefs/index.html"))
         post = self.html("ideas/rain/index.html")
@@ -78,7 +92,7 @@ class BriefBuildTests(unittest.TestCase):
         unmarked = self.issue("missing-status", "PRIVATE_MISSING_STATUS")
         unmarked.write_text(unmarked.read_text().replace("status: published\n", "", 1))
         self.build()
-        self.assertIn("No articles have been published yet.", self.html("index.html"))
+        self.assertIn("No articles have been published yet.", self.html("briefs/index.html"))
         self.assertIn("Topics appear with the first article.", self.html("briefs/index.html"))
         self.assertFalse((self.public / "briefs/case-mismatch").exists())
         self.assertFalse((self.public / "briefs/missing-status").exists())
@@ -204,12 +218,12 @@ class BriefBuildTests(unittest.TestCase):
     def test_brief_homepage_metadata_refers_to_resume_author(self):
         self.issue("launch", "The latest article.")
         self.build()
-        home = self.html("index.html")
+        home = self.html("briefs/index.html")
         self.assertIn("<title>The Dev Brief: Software &amp; Documentation | Amy Park</title>", home)
         self.assertIn("Read the latest issue or browse the archive.", home)
         blog = json.loads(home.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0])
         self.assertEqual(blog["@type"], "Blog")
-        self.assertEqual(blog["url"], "https://amypark.dev/")
+        self.assertEqual(blog["url"], "https://amypark.dev/briefs/")
         self.assertEqual(blog["blogPost"]["url"], "https://amypark.dev/briefs/launch/")
         self.assertEqual(blog["author"]["url"], "https://amypark.dev/resume/")
 
@@ -222,7 +236,7 @@ class BriefBuildTests(unittest.TestCase):
             "0000000b4944415478da6364f80f00010501012718e3660000000049454e44ae426082"
         ))
         self.build()
-        self.assertIn('loading="lazy" width="1" height="1"', self.html("index.html"))
+        self.assertIn('loading="lazy" width="1" height="1"', self.html("briefs/index.html"))
 
     def test_homepage_only_deck_and_jumps_and_linked_margin_note(self):
         paragraph = "A [**key concept**](#margin-note-concept) within the reporting."
@@ -236,7 +250,7 @@ class BriefBuildTests(unittest.TestCase):
             paragraph: {"id": "concept", "text": "An explanation <in plain English>."},
         }))
         self.build()
-        home = self.html("index.html")
+        home = self.html("briefs/index.html")
         issue = self.html("briefs/feature/index.html")
         self.assertIn('<p class="issue-deck">A thesis for the landing page.</p>', home)
         self.assertIn('<a href="#the-lab">Evidence Registry lab</a>', home)
@@ -255,7 +269,7 @@ class BriefBuildTests(unittest.TestCase):
         notes.write_text(json.dumps({"An **important** paragraph.": "The basic idea <explained>."}))
         self.build()
 
-        for output in ("index.html", "briefs/annotated/index.html"):
+        for output in ("briefs/index.html", "briefs/annotated/index.html"):
             html = self.html(output)
             self.assertIn('<div class="annotated-paragraph"><p>An <strong>important</strong> paragraph.</p>'
                           '<aside class="margin-note" aria-label="Definition">The basic idea &lt;explained&gt;.</aside>',
@@ -272,7 +286,7 @@ class BriefBuildTests(unittest.TestCase):
         self.issue("older", "Old article text.", date="2026-04-15", tags='["Diagrams"]')
         self.build()
 
-        archive = self.html("briefs/index.html")
+        archive = self.html("briefs/archive/index.html")
         tagged = self.html("briefs/tags/diagrams/index.html")
         issue = self.html("briefs/newer/index.html")
         self.assertIn("<title>Past Issues | The Dev Brief</title>", archive)
@@ -286,7 +300,7 @@ class BriefBuildTests(unittest.TestCase):
             for html in (archive, tagged, issue)
         ]
         self.assertEqual(archive_data["@type"], "CollectionPage")
-        self.assertEqual(archive_data["url"], "https://amypark.dev/briefs/")
+        self.assertEqual(archive_data["url"], "https://amypark.dev/briefs/archive/")
         self.assertEqual(archive_data["mainEntity"]["numberOfItems"], 2)
         self.assertEqual([item["name"] for item in archive_data["mainEntity"]["itemListElement"]],
                          ["Example newer", "Example older"])
@@ -314,13 +328,13 @@ class BriefBuildTests(unittest.TestCase):
         view = self.html("briefs/vision/index.html")
         self.assertIn('<figure><img src="/briefs/vision/assets/chart.svg"', view)
         self.assertIn('id="an-example"', view)
-        home = self.html("index.html")
+        home = self.html("briefs/index.html")
         self.assertIn('<h1 class="page-title">Example vision</h1>', home)
         self.assertNotIn('issue-drawer', home)
-        self.assertIn('href="/briefs/"', home)
+        self.assertIn('href="/briefs/archive/"', home)
         self.assertNotIn('issue-drawer', view)
         self.assertIn('src="/briefs/vision/assets/chart.svg"', home)
-        self.assertIn('href="https://amypark.dev/"', home)
+        self.assertIn('href="https://amypark.dev/briefs/"', home)
         self.assertIn('href="https://amypark.dev/briefs/vision/"', view)
         self.assertIn('href="/briefs/related/"><span>Older issue</span>', home)
         self.assertNotIn("Newer issue", home)
@@ -345,7 +359,7 @@ class BriefBuildTests(unittest.TestCase):
         self.assertNotIn('href="/briefs/vision/', related)
         self.assertFalse((self.public / "briefs/vision").exists())
         self.assertFalse((self.public / "briefs/tags/diagrams").exists())
-        for output in ("index.html", "briefs/index.html", "briefs/feed.xml",
+        for output in ("index.html", "briefs/index.html", "briefs/archive/index.html", "briefs/feed.xml",
                        "briefs/tags/architecture/index.html"):
             self.assertNotIn("Example vision", self.html(output))
         self.assertFalse(any(self.public.rglob("chart.svg")))
