@@ -272,7 +272,8 @@ def render_body(article, catalog, output, public, domain):
 
 
 def render_article(article, body, catalog, *, featured=False):
-    label = "Latest issue" if featured else "Issue"
+    breadcrumb = ("Latest issue" if featured else
+                  '<span>The Dev Brief</span><span>/</span><span>Issue</span>')
     permalink = (f'<span aria-hidden="true">·</span><a href="{article.url}" rel="bookmark">Issue permalink</a>'
                  if featured else "")
     deck = (article.homepage_deck if featured else "") or article.summary
@@ -290,7 +291,7 @@ def render_article(article, body, catalog, *, featured=False):
     return f'''
     <article>
       <header>
-        <div class="breadcrumbs"><span>The Dev Brief</span><span>/</span><span>{label}</span></div>
+        <div class="breadcrumbs">{breadcrumb}</div>
         <h1 class="page-title">{escape(article.title)}</h1>
         <div class="page-meta">{date_label(article)}{permalink}</div>
         <p class="issue-deck">{escape(deck)}</p>
@@ -536,6 +537,10 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
                                   current=(section == "home" and key == "brief") or section == key)
                   for key, href, label in SITE_NAV)
     resume = section == "resume"
+    banner = ""
+    if section == "home":
+        banner = masthead("The Dev Brief", "Software development and documentation",
+                          "dev-brief.webp", section=True, page_title=False)
     layout = {
         "resume": "resume-site",
         "map": "directory-site",
@@ -558,7 +563,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
   {canonical_link}
   <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=neutral-nav">
   {SHARED_STYLE}
-  <link rel="stylesheet" href="/assets/site.css?v=17">
+  <link rel="stylesheet" href="/assets/site.css?v=18">
   <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
   <script src="{KB_PATH}/assets/kb.js?v=dark-default" defer></script>
   {note_script}{resume_assets}
@@ -584,6 +589,7 @@ def page(title, description, section, body, catalog, *, canonical="", selected="
       </div>
     </div>
   </header>
+  {banner}
   <div class="shell{" margin-notes-shell" if margin_notes else ""}">
     {render_sidebar(catalog, section, selected)}
     {rail}
@@ -733,7 +739,7 @@ def write(path, content):
     path.write_text(content, encoding="utf-8")
 
 
-SHARED_STYLE = '<link rel="stylesheet" href="/assets/theme.css?v=1">'
+SHARED_STYLE = '<link rel="stylesheet" href="/assets/theme.css?v=2">'
 
 
 THEME_INIT = """<script>
@@ -773,6 +779,16 @@ def refresh_knowledge_base_header(public):
                                     'id="search-trigger" class="search-trigger" type="button" aria-label="Search Knowledge Base"',
                                     1)
             header = header.replace(f'{KB_PATH}/assets/kb.css"', f'{KB_PATH}/assets/kb.css?v=neutral-nav"', 1)
+        if path == knowledge_base / "index.html":
+            # The export supplies its own heading and breadcrumb above the topic counts.
+            content, replaced = re.subn(
+                r'(<main\b[^>]*>)\s*<div class="breadcrumbs">.*?</div>\s*<h1 class="page-title">[^<]*</h1>',
+                r"\1", content, count=1, flags=re.S,
+            )
+            if replaced:
+                banner = masthead("Knowledge Base", "Programming", "knowledge-base.webp", section=True)
+                content = f"\n{banner}{content}"
+        header = header.replace("/assets/theme.css?v=1", "/assets/theme.css?v=2")
         if "/assets/theme.css" not in header:
             header = header.replace("</head>", SHARED_STYLE + "\n</head>", 1)
         if header + separator + content != html:
@@ -789,11 +805,13 @@ def refresh_knowledge_base_header(public):
         write(script, js)
 
 
-def masthead(title, subtitle, image):
-    return f'''<header class="masthead">
+def masthead(title, subtitle, image, *, section=False, page_title=True):
+    tag = "h1" if page_title else "div"
+    style = "masthead section-masthead" if section else "masthead"
+    return f'''<header class="{style}">
       <img src="/assets/{image}" alt="" fetchpriority="high">
       <div>
-        <h1>{escape(title)}</h1>
+        <{tag} class="masthead-title">{escape(title)}</{tag}>
         <p>{escape(subtitle)}</p>
       </div>
     </header>'''

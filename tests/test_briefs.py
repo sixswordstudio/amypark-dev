@@ -39,13 +39,17 @@ class BriefBuildTests(unittest.TestCase):
         return diagram
 
     def build(self, succeeds=True):
+        result = self.run_build(succeeds)
+        self.assertEqual(self.kb.read_text(), "Knowledge Base fixture")
+        return result
+
+    def run_build(self, succeeds=True):
         result = subprocess.run(
             [sys.executable, str(ROOT / "scripts/build-briefs.py"),
              "--source", str(self.source), "--public", str(self.public)],
             capture_output=True, text=True,
         )
         self.assertEqual(result.returncode == 0, succeeds, result.stderr)
-        self.assertEqual(self.kb.read_text(), "Knowledge Base fixture")
         return result
 
     def html(self, relative):
@@ -55,7 +59,7 @@ class BriefBuildTests(unittest.TestCase):
         self.issue("news", "This is the full issue text.")
         self.build()
         home = self.html("index.html")
-        self.assertIn("<h1>Amy Park</h1>", home)
+        self.assertIn('<h1 class="masthead-title">Amy Park</h1>', home)
         self.assertIn('rel="canonical" href="https://amypark.dev/"', home)
         self.assertIn('href="/briefs/news/"', home)
         self.assertNotIn("This is the full issue text.", home)
@@ -64,6 +68,24 @@ class BriefBuildTests(unittest.TestCase):
         self.assertIn('href="/briefs/news/"', self.html("briefs/archive/index.html"))
         self.assertIn('content="0;url=/"', self.html("site-map/index.html"))
         self.assertNotIn("/site-map/", self.html("sitemap.xml"))
+
+    def test_section_mastheads_are_limited_to_landing_pages(self):
+        self.issue("latest", "A short article.")
+        self.kb.write_text('''<html><head><title>Programming</title></head><body>
+          <header class="site-header"></header><div class="shell">
+          <main class="content-col">
+            <div class="breadcrumbs">Programming</div><h1 class="page-title">Programming Knowledge Base</h1>
+            <div class="topic-grid">Topics</div>
+          </main></div></body></html>''')
+        self.run_build()
+        self.run_build()
+        for url, image in (("briefs/index.html", "dev-brief"), ("KnowledgeBase/Programming/index.html", "knowledge-base")):
+            html = self.html(url)
+            self.assertEqual(html.count(f'src="/assets/{image}.webp"'), 1)
+            self.assertEqual(html.count("<h1 "), 1)
+            self.assertLess(html.index("section-masthead"), html.index('class="shell'))
+        self.assertIn('class="topic-grid"', self.kb.read_text())
+        self.assertNotIn("section-masthead", self.html("briefs/latest/index.html"))
 
     def test_ideas_with_images_and_drafts(self):
         folder = self.source.parent / "ideas" / "rain"

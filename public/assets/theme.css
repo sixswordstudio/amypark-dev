@@ -40,8 +40,10 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 @media (max-width: 960px) {
   .header-inner { padding-inline: 1rem; }
   .search-trigger { min-width: 0; }
-  .search-label-short { display: inline; }
   .search-label, .search-trigger .kbd { display: none; }
+}
+@media (min-width: 361px) and (max-width: 960px) {
+  .search-label-short { display: inline; }
 }
 @media (max-width: 510px) {
   .header-inner { padding-inline: .6rem; }
@@ -54,4 +56,73 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+.masthead {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  height: clamp(19rem, 29vw, 27rem);
+  background: #081221;
+  color: #fff7e7;
+}
+.masthead img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right 34%;
+}
+.masthead > div {
+  width: min(82%, 72rem);
+  margin-inline: auto;
+}
+.masthead-title {
+  margin: 0;
+  font: 400 clamp(4rem, 7vw, 6.6rem)/1.05 var(--font-serif);
+  letter-spacing: -.05em;
+}
+.masthead p {
+  font: 400 clamp(1.1rem, 1.8vw, 1.5rem)/1.3 var(--font-serif);
+  color: #f5d3b7;
+  max-width: 26ch;
+  margin: .7rem 0 0;
+  text-wrap: balance;
+}
+@media (max-width: 740px) {
+  .masthead { height: clamp(14rem, 55vw, 18rem); }
+  .masthead img { object-position: 77% center; mask-image: linear-gradient(to right, #0007, #000 70%); }
+  .masthead > div { width: calc(100% - 2.5rem); }
+  .masthead-title { font-size: clamp(2.55rem, 10.6vw, 4rem); }
+  .masthead p { max-width: 21ch; font-size: 1rem; text-shadow: 0 1px 5px #061020; }
+}
+
+.section-masthead {
+  max-width: 1440px;
+  margin-inline: auto;
+  height: clamp(15rem, 29vw, 26rem);
+}
+.section-masthead img { object-position: 60% center; }
+.section-masthead .masthead-title { font-size: clamp(3rem, 6vw, 5.5rem); }
+.section-masthead p { max-width: 30ch; }
+@media (max-width: 740px) {
+  .section-masthead { height: clamp(11rem, 41vw, 14rem); }
+  .section-masthead img {
+    object-position: 58% center;
+    mask-image: linear-gradient(to right, #0004, #0006 40%, #000 66%);
+  }
+  .section-masthead .masthead-title {
+    font-size: clamp(1.85rem, 8.2vw, 3.6rem);
+    max-width: 10ch;
+    text-wrap: balance;
+  }
+  .section-masthead p { max-width: 17ch; font-size: clamp(.9rem, 4vw, 1rem); }
+}
+@media print {
+  .masthead { background: none; height: auto; color: inherit; }
+  .masthead img { display: none; }
+  .masthead p { color: inherit; }
 }
