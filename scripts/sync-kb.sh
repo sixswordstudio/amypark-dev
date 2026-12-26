@@ -27,6 +27,8 @@ echo "==> Syncing static bundle into $TARGET_DIR..."
 rm -rf "$TARGET_DIR"
 mkdir -p "$(dirname "$TARGET_DIR")"
 cp -R "$EXPORT_ROOT/site/KnowledgeBase/Programming" "$TARGET_DIR"
+# The shared layout loads public/assets/site.js, which owns the site menu, search and theme.
+rm -f "$TARGET_DIR/assets/kb.js"
 
 HTML_COUNT=$(find "$TARGET_DIR" -name "*.html" | wc -l | tr -d ' ')
 echo "==> Done! Synced $HTML_COUNT HTML pages into public/KnowledgeBase/Programming/."

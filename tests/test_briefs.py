@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -20,7 +21,7 @@ class BriefBuildTests(unittest.TestCase):
         self.public = self.root / "public"
         self.kb = self.public / "KnowledgeBase/Programming/index.html"
         self.kb.parent.mkdir(parents=True)
-        self.kb.write_text("Knowledge Base fixture")
+        self.kb.write_text("<main>Knowledge Base fixture</main>")
 
     def issue(self, slug, markdown, status="published", tags='["Architecture"]', date="2026-04-15"):
         article = self.source / slug / "article.md"
@@ -40,7 +41,7 @@ class BriefBuildTests(unittest.TestCase):
 
     def build(self, succeeds=True):
         result = self.run_build(succeeds)
-        self.assertEqual(self.kb.read_text(), "Knowledge Base fixture")
+        self.assertIn("Knowledge Base fixture", self.kb.read_text())
         return result
 
     def run_build(self, succeeds=True):
@@ -135,7 +136,7 @@ class BriefBuildTests(unittest.TestCase):
 
         url = "https://amypark.dev/KnowledgeBase/Programming/react/topics/"
         rendered = concept.read_text()
-        self.assertEqual(rendered.partition("</head>")[2], body)
+        self.assertIn(body.removeprefix("<main>").removesuffix("</main>"), rendered)
         self.assertIn(f'rel="canonical" href="{url}"', rendered)
         self.assertIn('content="A React component takes props &amp; returns a JSX tree."', rendered)
         urls = {node.text for node in ElementTree.parse(self.public / "sitemap.xml").findall(".//{*}loc")}
@@ -146,6 +147,58 @@ class BriefBuildTests(unittest.TestCase):
         self.assertNotIn("https://amypark.dev/briefs/draft/", urls)
         self.assertTrue(all(url.startswith("https://amypark.dev/") for url in urls))
         self.assertEqual(self.html("robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: https://amypark.dev/sitemap.xml\n")
+
+    def test_shared_layout_for_every_page_type_and_repeat_exports(self):
+        self.issue("layout", "Issue body.")
+        folder = self.source.parent / "ideas" / "story"
+        folder.mkdir(parents=True)
+        (folder / "article.md").write_text(
+            "---\nstatus: published\ndate: 2026-04-15\ntitle: Story\nsummary: Prose.\n---\nIdea body.\n"
+        )
+        topic = self.kb.parent / "example/index.html"
+        topic.parent.mkdir()
+        topic.write_text('''<title>Topics &amp; concepts</title>
+            <header class="stale-nav">Old header</header>
+            <aside id="kb-sidebar"><details><summary>Topics</summary></details></aside>
+            <main><p>Exported content.</p><aside>A nested note</aside></main>
+            <aside class="right-rail"><nav>Contents</nav><script>window.graph = {};</script></aside>
+            <footer>Old footer</footer>''')
+        self.build()
+        first_pass = topic.read_text()
+        self.build()
+        self.assertEqual(topic.read_text(), first_pass)
+        self.assertIn("<title>Topics &amp; concepts</title>", first_pass)
+        self.assertIn("<details><summary>Topics</summary></details>", first_pass)
+        self.assertIn("<nav>Contents</nav><script>window.graph = {};</script>", first_pass)
+        self.assertIn("<aside>A nested note</aside>", first_pass)
+        self.assertNotIn("Old header", first_pass)
+        self.assertNotIn("Old footer", first_pass)
+
+        pages = list(self.public.rglob("index.html"))
+        self.assertIn(self.public / "ideas/story/index.html", pages)
+        shared = {}
+        for path in pages:
+            html = path.read_text()
+            with self.subTest(page=path.relative_to(self.public)):
+                for marker in ('<header class="site-header">', '<div class="shell', '<main class="content-col" id="main">',
+                               '<footer class="site-footer">', 'id="search-trigger"', 'id="theme-toggle"',
+                               'id="menu-toggle"', 'src="/assets/site.js'):
+                    self.assertEqual(html.count(marker), 1, marker)
+                self.assertLess(html.index('class="site-header"'), html.index('class="shell'))
+                self.assertLess(html.index("</main>"), html.index('class="site-footer"'))
+                for start, end in (('<header class="site-header">', '</header>'),
+                                   ('<nav class="mobile-site-nav"', '</nav>'),
+                                   ('<footer class="site-footer">', '</footer>')):
+                    block = html.split(start, 1)[1].split(end, 1)[0]
+                    normalized = block.replace(' aria-current="page"', '').replace(' class="active"', '')
+                    normalized = normalized.replace(' active"', '"')
+                    self.assertEqual(normalized, shared.setdefault(start, normalized))
+                for landmark in ('<nav class="primary-nav"', '<nav class="mobile-site-nav"', '<nav aria-label="Footer"'):
+                    links = html.split(landmark, 1)[1].split("</nav>", 1)[0]
+                    paths = re.findall(r'href="([^"]+)"', links)
+                    self.assertEqual([href for href in paths if href != "/"],
+                                     ["/briefs/", "/ideas/", "/KnowledgeBase/Programming/", "/resume/"])
+                self.assertNotIn("stale-nav", html)
 
     def test_resume_in_primary_navigation_across_site(self):
         self.kb.write_text('''<header class="site-header">
@@ -175,7 +228,7 @@ class BriefBuildTests(unittest.TestCase):
             self.assertNotIn('href="/resume/"', header.split('<div class="header-actions">', 1)[1])
             self.assertNotIn('href="/projects', page)
             self.assertNotIn('href="/about', page)
-        self.assertIn("<main>Knowledge Base fixture</main>", self.kb.read_text())
+        self.assertIn('<main class="content-col" id="main">Knowledge Base fixture</main>', self.kb.read_text())
         self.assertFalse((self.public / "projects/index.html").exists())
         self.assertFalse((self.public / "about/index.html").exists())
         resume = self.html("resume/index.html")

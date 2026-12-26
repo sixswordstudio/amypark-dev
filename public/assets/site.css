@@ -1,7 +1,7 @@
-/* The common header, shell, theme, and typography are provided by kb.css. */
+/* Shared reading layout and section-specific typography. */
 :root { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
-.brief-site :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.site :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .skip-link {
   position: fixed;
   z-index: 60;
@@ -11,9 +11,9 @@
 }
 .skip-link:not(:focus) { clip-path: inset(50%); }
 
-.brief-site .sidebar { grid-column: 1; grid-row: 1; }
-.brief-site .content-col { grid-column: 2; grid-row: 1; min-width: 0; }
-.brief-site .right-rail { grid-column: 3; grid-row: 1; }
+.site .sidebar { grid-column: 1; grid-row: 1; }
+.site .content-col { grid-column: 2; grid-row: 1; min-width: 0; }
+.site .right-rail { grid-column: 3; grid-row: 1; }
 .brief-topics-heading { margin-top: 1.3rem; }
 .brief-site-topics { padding-left: 0; }
 .brief-site-topics a {
@@ -100,12 +100,12 @@
 .issue-nav .all-issues { grid-column: 1 / -1; }
 
 @media (max-width: 820px) {
-  .brief-site .content-col { grid-column: 1; }
+  .site .content-col { grid-column: 1; }
 }
 @media print {
-  .brief-site .site-header, .brief-site .sidebar, .brief-site .right-rail, .skip-link { display: none; }
-  .brief-site .shell { display: block; }
-  .brief-site .content-col { padding: 0; }
+  .site .site-header, .site .sidebar, .site .right-rail, .skip-link { display: none; }
+  .site .shell { display: block; }
+  .site .content-col { padding: 0; }
 }
 
 .profile-meta { gap: .35rem 1rem; overflow-wrap: anywhere; }
@@ -123,10 +123,6 @@
 .resume-intro .issue-deck { margin-bottom: .65rem; color: var(--ink-muted); }
 .resume-intro .profile-meta { color: var(--ink-muted); }
 .resume-intro .profile-meta a { text-decoration: underline; text-underline-offset: .18em; }
-.resume-site .resume-sidebar { visibility: hidden; }
-@media (max-width: 820px) {
-  .resume-site .resume-sidebar { visibility: visible; }
-}
 .resume-site .toc-list a:hover { color: var(--accent); }
 
 .annotated-paragraph { display: flow-root; position: relative; }
@@ -168,13 +164,11 @@
 }
 
 /* Résumé experience is a timeline with education and skills alongside on wide screens. */
-.resume-site .shell { grid-template-columns: minmax(0, 1fr); }
 .resume-site .content-col {
   grid-column: 1;
   max-width: 80rem;
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
-.resume-site .right-rail { display: none; }
 
 .resume-prose section > h2 { font-family: var(--resume-serif); border-bottom: 1px solid var(--border); padding-bottom: .4rem; }
 .resume-columns > section > h2:first-child, .resume-reference > section:first-child > h2:first-child { margin-top: 0; }
@@ -223,11 +217,11 @@
 }
 
 /* The directory and writing pages use the full shell, with navigation in the mobile drawer. */
-:is(.directory-site, .ideas-site) .shell { grid-template-columns: minmax(0, 1fr); }
-:is(.directory-site, .ideas-site) .content-col { grid-column: 1; }
-:is(.directory-site, .ideas-site) .right-rail { display: none; }
+:is(.directory-site, .ideas-site, .resume-site) .shell { grid-template-columns: minmax(0, 1fr); }
+:is(.directory-site, .ideas-site, .resume-site) .content-col { grid-column: 1; }
+:is(.directory-site, .ideas-site, .resume-site) .right-rail { display: none; }
 @media (min-width: 821px) {
-  :is(.directory-site, .ideas-site) .sidebar { display: none; }
+  .site .mobile-only-sidebar { display: none; }
 }
 :is(.directory-site, .ideas-index-site) .content-col { max-width: none; padding: 0; }
 .directory-columns {

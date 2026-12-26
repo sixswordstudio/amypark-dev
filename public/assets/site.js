@@ -1,8 +1,4 @@
 (() => {
-  const saved = localStorage.getItem('kb-theme');
-  if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }
   const themeBtn = document.getElementById('theme-toggle');
   const syncThemeLabel = () => {
     if (!themeBtn) return;
@@ -14,38 +10,31 @@
     themeBtn.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('kb-theme', next);
+      try { localStorage.setItem('kb-theme', next); } catch {}
       syncThemeLabel();
     });
   }
 
-  const menuBtn = document.getElementById('menu-toggle');
-  const sidebar = document.getElementById('kb-sidebar');
-  if (menuBtn && sidebar) {
-    menuBtn.setAttribute('aria-controls', sidebar.id);
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.addEventListener('click', () => {
-      const open = sidebar.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
-
-    const pathKey = (link) => link.pathname.replace(/\/$/, '');
-    const sidebarPaths = new Set([...sidebar.querySelectorAll('a')].map(pathKey));
-    const mobileNav = document.createElement('nav');
-    mobileNav.className = 'mobile-site-nav';
-    mobileNav.setAttribute('aria-label', 'More on amypark.dev');
-    const label = document.createElement('div');
-    label.className = 'sidebar-eyebrow';
-    label.textContent = 'amypark.dev';
-    mobileNav.append(label);
-    for (const link of document.querySelectorAll('.primary-nav a')) {
-      if (sidebarPaths.has(pathKey(link))) continue;
-      const item = link.cloneNode(true);
-      item.classList.add('sidebar-home');
-      mobileNav.append(item);
-    }
-    if (mobileNav.children.length > 1) sidebar.prepend(mobileNav);
+  const menu = document.getElementById('menu-toggle');
+  const sidebar = document.getElementById(menu.getAttribute('aria-controls'));
+  function setMenu(open) {
+    sidebar.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
   }
+  menu.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+  matchMedia('(max-width: 820px)').addEventListener('change', () => setMenu(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && sidebar.classList.contains('open')) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!sidebar.classList.contains('open')) return;
+    if (event.target.closest('a') || (!menu.contains(event.target) && !sidebar.contains(event.target))) {
+      setMenu(false);
+    }
+  });
 
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', () => {

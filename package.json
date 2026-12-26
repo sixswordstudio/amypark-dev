@@ -7,6 +7,7 @@
   "scripts": {
     "build": "python3 scripts/build-briefs.py",
     "test": "python3 -m unittest discover -s tests",
+    "prestart": "npm run build",
     "start": "node server.js",
     "sync:kb": "bash scripts/sync-kb.sh"
   },

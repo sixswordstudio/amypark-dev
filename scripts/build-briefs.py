@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build The Dev Brief homepage and archive using Python 3 only."""
+"""Build amypark.dev with the shared static layout using Python 3 only."""
 
 from __future__ import annotations
 
@@ -17,7 +17,9 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 from xml.etree import ElementTree
 
 from brief_markdown import render
-from site_seo import update_knowledge_metadata, write_discovery_files
+from knowledge_base import render_knowledge_pages
+from site_layout import KB_PATH, RESUME_PATH, SitePage, masthead, navigation_link
+from site_seo import write_discovery_files
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
@@ -29,15 +31,6 @@ BRIEF_SEARCH_DESCRIPTION = (
     "The Dev Brief is Amy Park’s publication on software development, documentation engineering, deployment, "
     "and security. Read the latest issue or browse the archive."
 )
-KB_PATH = "/KnowledgeBase/Programming"
-RESUME_PATH = "/resume/"
-SITE_NAV = (
-    ("brief", "/briefs/", "The Dev Brief"),
-    ("ideas", "/ideas/", "Ideas"),
-    ("kb", f"{KB_PATH}/", "Knowledge Base"),
-    ("resume", RESUME_PATH, "Résumé"),
-)
-SEARCH_LABEL = '<span class="search-label">Search concepts…</span><span class="search-label-short">Search</span>'
 SVG_NS = "{http://www.w3.org/2000/svg}"
 SVG_TAGS = set("svg g defs title desc path rect circle ellipse line polyline polygon text tspan "
                "marker clipPath linearGradient radialGradient stop use pattern mask".split())
@@ -498,29 +491,9 @@ def render_profile_entry(entry, *, timeline=False):
     return f'<div{attributes}>{heading}{detail}{body}</div>'
 
 
-def navigation_link(href, label, css, *, active=False, current=False):
-    css = " ".join(filter(None, (css, "active" if active else "")))
-    classes = f' class="{css}"' if css else ""
-    state = ' aria-current="page"' if current else ""
-    return f'<a href="{href}"{classes}{state}>{label}</a>'
-
-
-def primary_navigation(section):
-    active = "brief" if section in ("home", "issue", "archive") else section
-    if section == "idea":
-        active = "ideas"
-    if section == "topic":
-        active = "kb"
-    return "".join(
-        navigation_link(href, label, "", active=key == active,
-                        current=(section == "home" and key == "brief") or section == key)
-        for key, href, label in SITE_NAV
-    )
-
-
 def render_sidebar(catalog, section, selected):
-    if section in ("resume", "map", "ideas", "idea"):
-        return '<aside id="kb-sidebar" class="sidebar resume-sidebar" aria-label="Site navigation"></aside>'
+    if section not in ("home", "issue", "archive"):
+        return ""
     links = []
     for href, label, active in (("/briefs/", "Latest issue", section == "home"),
                                 ("/briefs/archive/", "All issues", section == "archive" and not selected)):
@@ -532,92 +505,18 @@ def render_sidebar(catalog, section, selected):
                     f'<span class="topic-count">{len(catalog.tagged(tag))}</span></a></li>')
     topics = ('<ul class="note-list brief-site-topics">' + "".join(tags) + "</ul>" if tags
               else '<p class="brief-empty-topics">Topics appear with the first article.</p>')
-    return f'''<aside id="kb-sidebar" class="sidebar" aria-label="The Dev Brief navigation">
-      <div class="sidebar-eyebrow">The Dev Brief</div>
+    return f'''<div class="sidebar-eyebrow">The Dev Brief</div>
       {"".join(links)}
       <div class="sidebar-eyebrow brief-topics-heading">Browse by tag</div>
       {topics}
-      <a class="sidebar-home brief-rss" href="/briefs/feed.xml">RSS feed</a>
-      <a class="sidebar-home" href="/">Home</a>
-    </aside>'''
+      <a class="sidebar-home brief-rss" href="/briefs/feed.xml">RSS feed</a>'''
 
 
-def page(title, description, section, body, catalog, *, canonical="", selected="",
+def page(title, description, section, body, catalog, *, canonical, banner="", selected="",
          structured_data=None, title_suffix="Amy Park", margin_notes=False):
-    canonical_link = f'<link rel="canonical" href="{escape(canonical)}">' if canonical else ""
-    if structured_data:
-        payload = json.dumps(structured_data).replace("<", "\\u003c")
-        canonical_link += f'\n  <script type="application/ld+json">{payload}</script>'
-    nav = primary_navigation(section)
-    resume = section == "resume"
-    banner = ""
-    if section == "home":
-        banner = masthead("The Dev Brief", "Software development and documentation",
-                          "dev-brief.webp", section=True, page_title=False)
-    layout = {
-        "resume": "resume-site",
-        "map": "directory-site",
-        "idea": "ideas-site",
-        "ideas": "ideas-site ideas-index-site",
-    }.get(section, "")
-    note_script = '<script src="/assets/margin-notes.js?v=3" defer></script>' if margin_notes else ""
-    resume_assets = """<link rel="stylesheet" href="/assets/resume.css?v=5">
-  <script src="/assets/resume.js?v=6" defer></script>""" if resume else ""
-    rail = '<aside class="right-rail" aria-hidden="true"></aside>'
-    return f'''<!doctype html>
-<html lang="en" data-base-path="{KB_PATH}" data-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  {THEME_INIT}
-  <title>{escape(title)} | {escape(title_suffix)}</title>
-  <meta name="description" content="{escape(description)}">
-  {canonical_link}
-  <link rel="stylesheet" href="{KB_PATH}/assets/kb.css?v=neutral-nav">
-  {SHARED_STYLE}
-  <link rel="stylesheet" href="/assets/site.css?v=18">
-  <link rel="alternate" type="application/rss+xml" title="The Dev Brief" href="/briefs/feed.xml">
-  <script src="{KB_PATH}/assets/kb.js?v=dark-default" defer></script>
-  {note_script}{resume_assets}
-</head>
-<body class="brief-site{" " + layout if layout else ""}">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand-group">
-        <button id="menu-toggle" class="menu-btn" type="button" aria-controls="kb-sidebar" aria-label="Toggle navigation">☰</button>
-        <a class="wordmark" href="/">amypark<span class="wordmark-dot">.</span>dev</a>
-      </div>
-      <nav class="primary-nav" aria-label="Primary">
-        {nav}
-      </nav>
-      <div class="header-actions">
-        <button id="search-trigger" class="search-trigger" type="button" aria-label="Search Knowledge Base">
-          {SEARCH_LABEL}
-          <span class="kbd">⌘K</span>
-        </button>
-        <button id="theme-toggle" class="theme-btn" type="button">Light</button>
-      </div>
-    </div>
-  </header>
-  {banner}
-  <div class="shell{" margin-notes-shell" if margin_notes else ""}">
-    {render_sidebar(catalog, section, selected)}
-    {rail}
-    <main class="content-col" id="main">{body}</main>
-  </div>
-  <div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search Knowledge Base">
-    <div class="search-modal">
-      <div class="search-input-row">
-        <input id="search-input" type="search" aria-label="Search concepts" placeholder="Search concepts…" autocomplete="off">
-        <span class="kbd">ESC</span>
-      </div>
-      <div id="search-results" class="search-results"></div>
-    </div>
-  </div>
-</body>
-</html>
-'''
+    sidebar = render_sidebar(catalog, section, selected)
+    return SitePage(title, description, section, body, canonical=canonical, banner=banner, sidebar=sidebar,
+                    title_suffix=title_suffix, structured_data=structured_data, margin_notes=margin_notes).render()
 
 
 def date_label(article):
@@ -740,91 +639,16 @@ def render_brief_landing(catalog, latest_body, origin, author):
         body = render_article(latest, latest_body, catalog, featured=True)
     else:
         body = render_archive(catalog.ordered)
+    banner = masthead("The Dev Brief", "Software development and documentation",
+                            "dev-brief.webp", section=True, page_title=False)
     return page(BRIEF_SEARCH_TITLE, BRIEF_SEARCH_DESCRIPTION, "home", body, catalog,
-                canonical=canonical, structured_data=blog,
+                canonical=canonical, banner=banner, structured_data=blog,
                 margin_notes=bool(latest and latest.margin_notes))
 
 
 def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
-
-
-SHARED_STYLE = '<link rel="stylesheet" href="/assets/theme.css?v=3">'
-
-
-THEME_INIT = """<script>
-    try {
-      if (localStorage.getItem('kb-theme') === 'light') document.documentElement.dataset.theme = 'light';
-    } catch {}
-  </script>"""
-
-
-def refresh_knowledge_base_header(public):
-    """Apply site navigation and theme defaults to current and freshly exported KB pages."""
-    knowledge_base = public / KB_PATH.lstrip("/")
-    root = knowledge_base / "index.html"
-    topic_nav = primary_navigation("topic")
-    root_nav = primary_navigation("kb")
-    for path in knowledge_base.rglob("*.html"):
-        html = path.read_text(encoding="utf-8")
-        header, separator, content = html.partition("</header>")
-        old_resume = '<a href="/resume">Résumé</a>'
-        if not separator:
-            continue
-        if 'data-theme=' not in header:
-            header = header.replace('<html ', '<html data-theme="dark" ', 1)
-            header = header.replace('<title>', THEME_INIT + '\n  <title>', 1)
-        header = header.replace('theme-btn" type="button">Dark</button>', 'theme-btn" type="button">Light</button>')
-        nav = root_nav if path == root else topic_nav
-        header = re.sub(r'(<nav class="primary-nav"[^>]*>).*?</nav>',
-                        lambda match: f"{match[1]}\n        {nav}\n      </nav>",
-                        header, count=1, flags=re.S)
-        header = header.replace('<a href="/resume/" class="resume-link">Résumé</a>', "")
-        header = header.replace(f'<a class="wordmark" href="{KB_PATH}/">', '<a class="wordmark" href="/">')
-        content = content.replace('/assets/kb.js"', '/assets/kb.js?v=dark-default"')
-        if old_resume in header:
-            header = header.replace('<span>Search concepts…</span>', SEARCH_LABEL, 1)
-            header = header.replace('id="search-trigger" class="search-trigger" type="button"',
-                                    'id="search-trigger" class="search-trigger" type="button" aria-label="Search Knowledge Base"',
-                                    1)
-            header = header.replace(f'{KB_PATH}/assets/kb.css"', f'{KB_PATH}/assets/kb.css?v=neutral-nav"', 1)
-        if path == root:
-            # The export supplies its own heading and breadcrumb above the topic counts.
-            content, replaced = re.subn(
-                r'(<main\b[^>]*>)\s*<div class="breadcrumbs">.*?</div>\s*<h1 class="page-title">[^<]*</h1>',
-                r"\1", content, count=1, flags=re.S,
-            )
-            if replaced:
-                banner = masthead("Knowledge Base", "Programming", "knowledge-base.webp", section=True)
-                content = f"\n{banner}{content}"
-        header = re.sub(r'<link rel="stylesheet" href="/assets/theme[.]css[?]v=[0-9]+">', SHARED_STYLE, header)
-        if "/assets/theme.css" not in header:
-            header = header.replace("</head>", SHARED_STYLE + "\n</head>", 1)
-        if header + separator + content != html:
-            write(path, header + separator + content)
-
-    script = knowledge_base / "assets/kb.js"
-    if script.exists():
-        js = script.read_text(encoding="utf-8")
-        start = js.find("  const saved = localStorage.getItem('kb-theme');")
-        if start >= 0:
-            js = js[:start] + js[js.index("  const themeBtn", start):]
-        js = js.replace("      localStorage.setItem('kb-theme', next);",
-                        "      try { localStorage.setItem('kb-theme', next); } catch {}")
-        write(script, js)
-
-
-def masthead(title, subtitle, image, *, section=False, page_title=True):
-    tag = "h1" if page_title else "div"
-    style = "masthead section-masthead" if section else "masthead"
-    return f'''<header class="{style}">
-      <img src="/assets/{image}" alt="" fetchpriority="high">
-      <div>
-        <{tag} class="masthead-title">{escape(title)}</{tag}>
-        <p>{escape(subtitle)}</p>
-      </div>
-    </header>'''
 
 
 def build_ideas(catalog, stage, public, domain, origin):
@@ -851,10 +675,10 @@ def build_ideas(catalog, stage, public, domain, origin):
     description = "Short posts, prose and images"
     listing = ('<ol class="archive-items">' + "".join(rows) + "</ol>" if rows else
                '<p class="empty">No posts yet. <a href="/briefs/">Read The Dev Brief</a></p>')
-    body = masthead("Ideas", description, "notebook.webp")
-    body += f'<div class="ideas-list">{listing}</div>'
+    banner = masthead("Ideas", description, "notebook.webp")
+    body = f'<div class="ideas-list">{listing}</div>'
     write(stage / "ideas/index.html", page("Ideas", description, "ideas", body, catalog,
-                                           canonical=origin + "/ideas/"))
+                                           canonical=origin + "/ideas/", banner=banner))
     write(stage / "ideas" / MANAGED, "")
 
 
@@ -887,8 +711,8 @@ def render_directory(briefs, ideas, origin, public, profile):
     prose = entries(ideas.ordered[:2]) if ideas.ordered else ""
     if len(ideas.ordered) > 2:
         prose += more("Earlier posts", entries(ideas.ordered[2:]))
+    banner = masthead(profile["title"], profile["intro"], "toronto-dusk.webp")
     body = f'''<div class="directory">
-      {masthead(profile["title"], profile["intro"], "toronto-dusk.webp")}
       <div class="directory-columns">
         <section class="writing">
           <h2><a href="/briefs/">The Dev Brief</a></h2>
@@ -911,7 +735,7 @@ def render_directory(briefs, ideas, origin, public, profile):
       </div>
     </div>'''
     return page(profile["title"], "Writing on software and documentation, programming notes and prose by Amy Park.",
-                "map", body, briefs, canonical=origin + "/", title_suffix="amypark.dev")
+                "map", body, briefs, canonical=origin + "/", banner=banner, title_suffix="amypark.dev")
 
 
 def build(source, public):
@@ -946,9 +770,8 @@ def build(source, public):
         directory_page = render_directory(catalog, ideas_catalog, canonical_origin, public, resume.content)
         write(stage / "index.html", directory_page)
         write(stage / "site-map/index.html",
-              f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
-              f'<meta http-equiv="refresh" content="0;url=/"><link rel="canonical" href="{canonical_origin}/">'
-              '<title>Amy Park | amypark.dev</title></head><body><a href="/">Home</a></body></html>')
+              SitePage("Amy Park", "Home", "redirect", '<a href="/">Home</a>',
+                       canonical=canonical_origin + "/", redirect="/").render())
         latest_body = ""
         for article in catalog.ordered:
             folder = stage / "briefs" / article.slug
@@ -973,6 +796,7 @@ def build(source, public):
                    canonical=resume_url,
                    structured_data=resume.structured_data(resume_url, person_id)))
 
+        knowledge_pages = render_knowledge_pages(public, canonical_origin)
         for directory in (briefs, ideas):
             previous = stage / f"previous-{directory.name}"
             if directory.exists():
@@ -989,8 +813,6 @@ def build(source, public):
         destination = public / "resume"
         destination.mkdir(exist_ok=True)
         (stage / "resume/index.html").replace(destination / "index.html")
-        refresh_knowledge_base_header(public)
-        knowledge_pages = update_knowledge_metadata(public, public / KB_PATH.lstrip("/"), canonical_origin)
         published_pages = [public / "index.html", destination / "index.html", *briefs.rglob("index.html"),
                            *ideas.rglob("index.html"),
                            *knowledge_pages]
